@@ -17,9 +17,7 @@
         <div class="dropdown" ngbDropdown>
           <button type="button" class="btn btn-branch-pill d-flex align-items-center justify-content-between px-3.5"
             ngbDropdownToggle id="branchSelectDropdown">
-            <div class="d-flex align-items-center gap-2.5 overflow-hidden text-truncate me-2">
-              <iconify-icon [icon]="selectedBranchId === 'all' ? 'solar:buildings-2-bold' : 'solar:shop-2-bold'"
-                class="fs-18 text-primary flex-shrink-0"></iconify-icon>
+            <div class="d-flex align-items-center overflow-hidden text-truncate me-2">
               <span class="text-truncate">{{ currentSelectedBranch.name }}</span>
             </div>
             <iconify-icon icon="solar:alt-arrow-down-linear" class="fs-14 text-muted flex-shrink-0 ms-2"></iconify-icon>
