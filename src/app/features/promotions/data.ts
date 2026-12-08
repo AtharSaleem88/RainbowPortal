@@ -48,6 +48,8 @@ export interface ProductPromotion {
   // Schedule & Status
   startDate: string;
   endDate: string;
+  startTime?: string;
+  endTime?: string;
   status: 'Active' | 'Scheduled' | 'Expired' | 'Paused';
 
   // Stats

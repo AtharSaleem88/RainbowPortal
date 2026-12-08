@@ -173,52 +173,44 @@
   </div>
   }
 
-  <!-- Products Table (Order: Product, Barcode, Category, Sub Category, Brand, Price, Stock, Actions) -->
+  <!-- Products Table (Order: Picture, Product, Barcode, Category, Sub Category, Brand, Price, Stock, Actions) -->
   <div class="table-responsive">
     <table class="table table-clean product-table table-hover align-middle mb-0">
       <thead>
         <tr>
-          <!-- Expand/Collapse Control Column: Visible below 1400px -->
-          <th class="dtr-control-col d-xxl-none" style="width: 36px;"></th>
-
-          <th style="width: 38px;" class="text-center">
+          <th class="text-center product-check-column">
             <div class="form-check m-0 d-flex justify-content-center">
               <input type="checkbox" class="form-check-input cursor-pointer" [checked]="isAllSelected"
                 (change)="toggleSelectAll($event)">
             </div>
           </th>
+          <th class="product-picture-column">Picture</th>
           <th class="product-name-column">Product</th>
-          <th class="d-none d-xxl-table-cell">Barcode</th>
-          <th class="d-none d-lg-table-cell">Category</th>
-          <th class="d-none d-xxl-table-cell">Sub Category</th>
-          <th class="d-none d-xxl-table-cell">Brand</th>
-          <th class="d-none d-md-table-cell product-price-column">Price</th>
-          <th class="d-none d-lg-table-cell">Branch Stock</th>
-          <th class="d-none d-lg-table-cell text-end product-actions-column">Actions</th>
+          <th class="product-barcode-column">SKU/Barcode</th>
+          <th>Category</th>
+          <th>Sub Category</th>
+          <th>Brand</th>
+          <th class="product-price-column">Price</th>
+          <th class="product-stock-column">Branch Stock</th>
+          <th class="text-end product-actions-column">Actions</th>
         </tr>
       </thead>
       <tbody>
         @for(item of paginatedProducts; track item.id) {
-        <tr class="cat-row" [class.table-light]="isSelected(item.id)" [class.dtr-row-expanded]="isRowExpanded(item.id)">
-
-          <!-- Mobile Expand Toggle (+) / (-) -->
-          <td class="dtr-control-col d-xxl-none text-center">
-            <button type="button" class="dtr-control-btn" [class.expanded]="isRowExpanded(item.id)"
-              (click)="toggleRowExpand(item.id); $event.stopPropagation()" [attr.aria-expanded]="isRowExpanded(item.id)"
-              [title]="isRowExpanded(item.id) ? 'Collapse details' : 'Expand details'">
-              @if (isRowExpanded(item.id)) {
-              <iconify-icon icon="solar:minus-circle-bold" class="fs-18 text-danger align-middle"></iconify-icon>
-              } @else {
-              <iconify-icon icon="solar:add-circle-bold" class="fs-18 text-primary align-middle"></iconify-icon>
-              }
-            </button>
-          </td>
+        <tr class="cat-row" [class.table-light]="isSelected(item.id)">
 
           <!-- Checkbox -->
-          <td class="text-center">
+          <td class="text-center product-check-column">
             <div class="form-check m-0 d-flex justify-content-center">
               <input type="checkbox" class="form-check-input cursor-pointer" [checked]="isSelected(item.id)"
                 (change)="toggleSelect(item.id)">
+            </div>
+          </td>
+
+          <!-- Picture -->
+          <td>
+            <div class="prod-avatar-box">
+              <img [src]="item.image" [alt]="item.imageAltText || item.name" (error)="onImageError($event)">
             </div>
           </td>
 
@@ -228,47 +220,49 @@
               <span class="fw-bold text-dark fs-13 d-block text-truncate" [title]="item.name">
                 {{ item.name }}
               </span>
-              <span class="d-md-none fw-bold text-primary fs-12 font-jost mt-0.5 d-block">
-                Rs. {{ (item.discountPrice || item.sellingPrice || item.price) | number }}
+            </div>
+          </td>
+
+          <!-- 2. SKU / Barcode -->
+          <td>
+            @let productCode = item.barcode || item.sku || '—';
+            <div class="sku-barcode-stack">
+              <span class="sku-barcode-pill" [title]="'SKU: ' + productCode">
+                SKU: {{ productCode }}
+              </span>
+              <span class="sku-barcode-pill" [title]="'Barcode: ' + productCode">
+                Barcode: {{ productCode }}
               </span>
             </div>
           </td>
 
-          <!-- 2. Barcode (Desktop) -->
-          <td class="d-none d-xxl-table-cell">
-            <span class="badge bg-light text-secondary border font-monospace fs-11"
-              [title]="'Barcode: ' + (item.barcode || item.sku)">
-              {{ item.barcode || item.sku }}
-            </span>
-          </td>
-
-          <!-- 3. Category (Desktop) -->
-          <td class="d-none d-lg-table-cell">
+          <!-- 3. Category -->
+          <td>
             <span class="text-dark fs-12 fw-medium d-block text-truncate" [title]="item.category">
               {{ item.category }}
             </span>
           </td>
 
-          <!-- 4. Sub Category (Desktop) -->
-          <td class="d-none d-xxl-table-cell">
+          <!-- 4. Sub Category -->
+          <td>
             <span class="text-dark fs-12 fw-medium d-block text-truncate" [title]="item.subCategory">
               {{ item.subCategory || '—' }}
             </span>
           </td>
 
-          <!-- 5. Brand (Desktop) -->
-          <td class="d-none d-xxl-table-cell">
+          <!-- 5. Brand -->
+          <td>
             <span class="fw-semibold text-dark fs-13 d-block">{{ item.brand }}</span>
           </td>
 
-          <!-- 6. Price (Desktop / Tablet) -->
-          <td class="d-none d-md-table-cell">
+          <!-- 6. Price -->
+          <td>
             <span class="text-dark fw-bold fs-14 font-jost">Rs. {{ (item.discountPrice || item.sellingPrice ||
               item.price) | number }}</span>
           </td>
 
-          <!-- 7. Branch Stock (Geo Fulfillment) (Desktop) -->
-          <td class="d-none d-lg-table-cell">
+          <!-- 7. Branch Stock (Geo Fulfillment) -->
+          <td>
             @let stockStatus = getBranchStockForProduct(item);
             <div>
               <span class="badge"
@@ -278,8 +272,8 @@
             </div>
           </td>
 
-          <!-- 8. Action Buttons (Desktop) -->
-          <td class="text-end d-none d-lg-table-cell">
+          <!-- 8. Action Buttons -->
+          <td class="text-end">
             <div class="d-flex align-items-center justify-content-end gap-1.5">
               <a [routerLink]="['/product/manage']" [queryParams]="{ id: item.id }"
                 class="cat-action-btn cursor-pointer" ngbTooltip="Edit Product">
@@ -299,91 +293,9 @@
           </td>
 
         </tr>
-
-        <!-- Child Details Row (Mobile / Small Screens: Rendered when expanded) -->
-        @if (isRowExpanded(item.id)) {
-        <tr class="dtr-child-row d-xxl-none">
-          <td colspan="100%" class="p-0 border-0">
-            <div class="dtr-child-box">
-              <table class="table dtr-child-table mb-0">
-                <tbody>
-                  <tr>
-                    <th class="dtr-child-title">Barcode</th>
-                    <td class="dtr-child-data">
-                      <span class="badge bg-light text-secondary border font-monospace fs-11">
-                        {{ item.barcode || item.sku }}
-                      </span>
-                    </td>
-                  </tr>
-                  <tr class="d-lg-none">
-                    <th class="dtr-child-title">Category</th>
-                    <td class="dtr-child-data">
-                      <span class="text-dark fs-12 fw-medium">{{ item.category }}</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th class="dtr-child-title">Sub Category</th>
-                    <td class="dtr-child-data">
-                      <span class="text-dark fs-12 fw-medium">{{ item.subCategory || '—' }}</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th class="dtr-child-title">Brand</th>
-                    <td class="dtr-child-data">
-                      <span class="fw-semibold text-dark fs-13">{{ item.brand }}</span>
-                    </td>
-                  </tr>
-                  <tr class="d-lg-none">
-                    <th class="dtr-child-title">Price</th>
-                    <td class="dtr-child-data">
-                      <span class="fw-bold text-dark fs-13 font-jost">
-                        Rs. {{ (item.discountPrice || item.sellingPrice || item.price) | number }}
-                      </span>
-                    </td>
-                  </tr>
-                  <tr class="d-lg-none">
-                    <th class="dtr-child-title">Branch Stock</th>
-                    <td class="dtr-child-data">
-                      @let stockStatusM = getBranchStockForProduct(item);
-                      <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <span class="badge"
-                          [ngClass]="stockStatusM.stock > 30 ? 'bg-success-subtle text-success border border-success-subtle' : (stockStatusM.stock > 0 ? 'bg-warning-subtle text-warning border border-warning-subtle' : 'bg-danger-subtle text-danger border border-danger-subtle')">
-                          {{ stockStatusM.inStock ? 'In Stock (' + stockStatusM.stock + ')' : 'Out of Stock' }}
-                        </span>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="d-lg-none">
-                    <th class="dtr-child-title">Action</th>
-                    <td class="dtr-child-data">
-                      <div class="d-flex align-items-center gap-1.5 flex-wrap">
-                        <a [routerLink]="['/product/manage']" [queryParams]="{ id: item.id }"
-                          class="btn btn-xs btn-primary-subtle d-inline-flex align-items-center gap-1 py-1 px-2 fs-11 cursor-pointer text-decoration-none">
-                          <iconify-icon icon="solar:pen-2-broken" class="fs-13"></iconify-icon>
-                          <span>Edit</span>
-                        </a>
-                        <button type="button" (click)="openBranchStockModal(branchModal, item)"
-                          class="btn btn-xs btn-light border d-inline-flex align-items-center gap-1 py-1 px-2 fs-11 cursor-pointer">
-                          <iconify-icon icon="solar:point-on-map-bold" class="fs-13 text-primary"></iconify-icon>
-                          <span>Stock</span>
-                        </button>
-                        <button type="button" (click)="deleteProduct(item)"
-                          class="btn btn-xs btn-danger-subtle d-inline-flex align-items-center gap-1 py-1 px-2 fs-11 cursor-pointer">
-                          <iconify-icon icon="solar:trash-bin-minimalistic-2-broken" class="fs-13"></iconify-icon>
-                          <span>Delete</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </td>
-        </tr>
-        }
         } @empty {
         <tr>
-          <td colspan="9" class="text-center py-5">
+          <td colspan="10" class="text-center py-5">
             <div class="d-flex flex-column align-items-center justify-content-center">
               <div class="rounded-circle p-3 bg-light text-muted mb-2">
                 <iconify-icon icon="solar:box-minimalistic-linear" class="fs-32"></iconify-icon>

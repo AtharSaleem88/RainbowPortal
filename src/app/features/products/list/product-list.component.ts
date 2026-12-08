@@ -52,21 +52,6 @@ export class ProductListComponent implements OnInit {
   // Selection
   selectedIds: Set<string> = new Set<string>();
 
-  // Responsive row expand state (mobile child rows)
-  expandedRowIds = new Set<string>();
-
-  toggleRowExpand(id: string): void {
-    if (this.expandedRowIds.has(id)) {
-      this.expandedRowIds.delete(id);
-    } else {
-      this.expandedRowIds.add(id);
-    }
-  }
-
-  isRowExpanded(id: string): boolean {
-    return this.expandedRowIds.has(id);
-  }
-
   // Toast feedback
   toastMessage: string | null = null;
   toastType: 'success' | 'info' | 'warning' = 'success';
@@ -396,7 +381,7 @@ export class ProductListComponent implements OnInit {
   }
 
   onImageError(event: any): void {
-    event.target.src = 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=200&auto=format&fit=crop&q=80';
+    event.target.src = 'assets/images/products/prd-olpers-milk.jpg';
   }
 }
 
