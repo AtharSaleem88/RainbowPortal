@@ -1,0 +1,306 @@
+@if (expandedCard !== null) {
+<div class="insight-backdrop" (click)="expandedCard = null"></div>
+}
+
+<div class="d-flex align-items-center justify-content-between mb-2.5 px-1 dashboard-section-heading">
+  <span class="section-label">Abandoned HeatMap, Trending Items &amp; Search Insights</span>
+</div>
+
+<div class="row g-3 mb-4 dashboard-operations-row align-items-stretch">
+  <!-- ========================================================
+       Col 1: Abandoned Heatmap
+       ======================================================== -->
+  <div class="col-xl-4 col-md-12 col-12 d-flex">
+    <div class="op-card w-100 d-flex flex-column insight-card"
+      [class.insight-card-expanded]="expandedCard === 'abandonedMap'">
+      <div class="insight-card-header">
+        <div class="insight-card-title-wrap">
+          <div class="insight-card-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">
+            <iconify-icon icon="solar:cart-cross-bold-duotone" class="fs-16"></iconify-icon>
+          </div>
+          <h5 class="fw-bold text-dark mb-0 fs-15 font-jost">Abandoned Heatmap</h5>
+        </div>
+
+        <div class="insight-card-actions">
+          <button type="button" class="insight-icon-btn" (click)="abandonedMapCollapsed = !abandonedMapCollapsed"
+            [ngbTooltip]="abandonedMapCollapsed ? 'Expand' : 'Collapse'" [attr.aria-expanded]="!abandonedMapCollapsed">
+            <iconify-icon [icon]="abandonedMapCollapsed ? 'solar:alt-arrow-down-linear' : 'solar:alt-arrow-up-linear'"
+              class="fs-14"></iconify-icon>
+          </button>
+          <button type="button" class="insight-icon-btn" (click)="toggleExpand('abandonedMap')"
+            [ngbTooltip]="expandedCard === 'abandonedMap' ? 'Exit Fullscreen' : 'Fullscreen'">
+            <iconify-icon
+              [icon]="expandedCard === 'abandonedMap' ? 'solar:minimize-square-linear' : 'solar:maximize-square-linear'"
+              class="fs-14"></iconify-icon>
+          </button>
+          <button type="button" class="insight-icon-btn" (click)="refreshCard('abandonedMap')" ngbTooltip="Refresh"
+            aria-label="Refresh Abandoned Heatmap">
+            <iconify-icon icon="solar:restart-bold" class="fs-14"
+              [class.spin-refresh]="refreshingCard === 'abandonedMap'"></iconify-icon>
+          </button>
+        </div>
+      </div>
+
+      @if (!abandonedMapCollapsed) {
+      <div class="insight-controls-row">
+        <div class="insight-periods">
+          <button type="button" class="insight-period-pill" [class.active]="mapZone === 'all'"
+            (click)="focusZone('all')">All Zones</button>
+          <button type="button" class="insight-period-pill" [class.active]="mapZone === 'nazimabad'"
+            (click)="focusZone('nazimabad')">Nazimabad</button>
+        </div>
+
+        <select class="insight-select" [(ngModel)]="abandonedMapMonthIndex" (ngModelChange)="updateAbandonedSpots()"
+          aria-label="Abandoned Heatmap Month">
+          @for (m of monthsList; track m.value) {
+          <option [value]="m.value">{{ m.label }} 2026</option>
+          }
+        </select>
+      </div>
+
+      <div class="abandoned-map-viewport flex-grow-1" [class.is-dragging]="isDraggingMap"
+        (mousedown)="onMapPointerDown($event)" (touchstart)="onMapTouchStart($event)"
+        (touchmove)="onMapTouchMove($event)" (touchend)="onMapTouchEnd()" (wheel)="onMapWheel($event)">
+
+        <div class="abandoned-map-stage" [style.transform]="mapTransform">
+          <!-- Self-Contained Neighborhood Street Vector Map -->
+          <svg class="abandoned-map-svg" viewBox="0 0 440 320" preserveAspectRatio="xMidYMid slice">
+            <!-- Base Urban Blocks -->
+            <rect x="0" y="0" width="440" height="320" fill="#f3f5f7" />
+
+            <!-- Neighborhood Green Parks -->
+            <polygon points="18,44 68,40 72,96 22,102" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1" />
+            <polygon points="295,112 365,104 374,158 302,164" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1" />
+            <polygon points="148,185 186,180 192,216 154,222" fill="#e2f6ea" />
+
+            <!-- Secondary Street Grid -->
+            <g stroke="#e2e8f0" stroke-width="2">
+              <line x1="0" y1="55" x2="440" y2="62" />
+              <line x1="0" y1="115" x2="440" y2="108" />
+              <line x1="0" y1="175" x2="440" y2="168" />
+              <line x1="0" y1="235" x2="440" y2="242" />
+              <line x1="78" y1="0" x2="92" y2="320" />
+              <line x1="158" y1="0" x2="174" y2="320" />
+              <line x1="252" y1="0" x2="262" y2="320" />
+              <line x1="342" y1="0" x2="352" y2="320" />
+            </g>
+
+            <!-- Primary Arterial Roads -->
+            <path d="M -10 285 L 145 245 L 285 228 L 450 250" fill="none" stroke="#93c5fd" stroke-width="6"
+              stroke-linecap="round" />
+            <path d="M 110 -10 L 142 125 L 195 255 L 210 330" fill="none" stroke="#ffffff" stroke-width="7"
+              stroke-linecap="round" />
+            <path d="M 110 -10 L 142 125 L 195 255 L 210 330" fill="none" stroke="#cbd5e1" stroke-width="1.5" />
+            <path d="M -10 142 L 180 135 L 330 145 L 450 128" fill="none" stroke="#ffffff" stroke-width="6"
+              stroke-linecap="round" />
+            <path d="M -10 142 L 180 135 L 330 145 L 450 128" fill="none" stroke="#cbd5e1" stroke-width="1.3" />
+            <path d="M 278 -10 L 268 145 L 315 245 L 348 330" fill="none" stroke="#ffffff" stroke-width="5.5"
+              stroke-linecap="round" />
+            <path d="M 278 -10 L 268 145 L 315 245 L 348 330" fill="none" stroke="#cbd5e1" stroke-width="1.2" />
+
+            <!-- Neighborhood Labels -->
+            <g font-family="Poppins, sans-serif" fill="#475569">
+              <text x="235" y="74" font-size="9.5" font-weight="600" letter-spacing="0.5">NORTH NAZIMABAD</text>
+              <text x="58" y="182" font-size="9" font-weight="600" letter-spacing="0.4">MOMINABAD</text>
+              <text x="36" y="232" font-size="9" font-weight="600" letter-spacing="0.4">METROVILLE</text>
+              <text x="195" y="246" font-size="9.5" font-weight="600" letter-spacing="0.5">NAZIMABAD</text>
+              <text x="292" y="290" font-size="9" font-weight="600" letter-spacing="0.4">LIAQUATABAD</text>
+              <text x="12" y="294" font-size="8" fill="#64748b">SINDH INDUSTRIAL ESTATE</text>
+              <text x="95" y="122" font-size="8.5" fill="#64748b">Board Office</text>
+              <text x="210" y="198" font-size="8.5" fill="#1d4ed8" font-weight="600">Main Superstore Corridor</text>
+            </g>
+          </svg>
+
+          <!-- Abandoned Cart Hotspots -->
+          @for (spot of abandonedSpots; track spot.id) {
+          <div class="abandoned-hotspot" [class.active]="activeSpotId === spot.id" [style.left.%]="spot.xPct"
+            [style.top.%]="spot.yPct" (mouseenter)="activeSpotId = spot.id" (mouseleave)="activeSpotId = null"
+            (click)="focusSpot(spot, $event)">
+            <div class="abandoned-aura" [style.width.px]="spot.auraSize" [style.height.px]="spot.auraSize"></div>
+            <span class="abandoned-pin" [style.transform]="'scale(' + (1 / mapZoomScale) + ')'">
+              {{ spot.carts }}
+            </span>
+
+            @if (activeSpotId === spot.id) {
+            <div class="abandoned-tooltip-card" [class.flip-down]="spot.yPct < 42" [class.edge-left]="spot.xPct < 35"
+              [class.edge-right]="spot.xPct > 65"
+              [style.transform]="(spot.xPct >= 35 && spot.xPct <= 65 ? 'translateX(-50%) ' : '') + 'scale(' + (1 / mapZoomScale) + ')'">
+              <div class="fw-bold text-dark fs-12 mb-0.5">{{ spot.zone }}</div>
+              <div class="text-muted fs-11">{{ spot.city }}</div>
+              <div class="mt-1 pt-1 border-top d-flex align-items-center justify-content-between fs-11">
+                <span class="text-muted">Abandoned Carts</span>
+                <span class="fw-bold text-danger">{{ spot.carts }}</span>
+              </div>
+            </div>
+            }
+          </div>
+          }
+        </div>
+
+        <!-- Zoom Controls -->
+        <div class="abandoned-zoom-controls" (mousedown)="$event.stopPropagation()"
+          (touchstart)="$event.stopPropagation()">
+          <button type="button" (click)="zoomIn()" [disabled]="mapZoomScale >= 2" title="Zoom in">+</button>
+          <button type="button" (click)="zoomOut()" [disabled]="mapZoomScale <= 1" title="Zoom out">&minus;</button>
+        </div>
+
+        <div class="abandoned-legend-badge">
+          <span><span class="legend-dot danger"></span>High Drop-off</span>
+          <span><span class="legend-dot warn"></span>Moderate</span>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- ========================================================
+       Col 2: Trending Items
+       ======================================================== -->
+  <div class="col-xl-4 col-md-6 col-12 d-flex">
+    <div class="op-card w-100 d-flex flex-column insight-card"
+      [class.insight-card-expanded]="expandedCard === 'trendingItems'">
+      <div class="insight-card-header">
+        <div class="insight-card-title-wrap">
+          <div class="insight-card-icon" style="background: rgba(46, 49, 146, 0.08); color: #0351bd;">
+            <iconify-icon icon="solar:cup-star-bold" class="fs-16"></iconify-icon>
+          </div>
+          <h5 class="fw-bold text-dark mb-0 fs-15 font-jost">Trending Items</h5>
+        </div>
+
+        <div class="insight-card-actions">
+          <button type="button" class="insight-icon-btn" (click)="trendingCollapsed = !trendingCollapsed"
+            [ngbTooltip]="trendingCollapsed ? 'Expand' : 'Collapse'" [attr.aria-expanded]="!trendingCollapsed">
+            <iconify-icon [icon]="trendingCollapsed ? 'solar:alt-arrow-down-linear' : 'solar:alt-arrow-up-linear'"
+              class="fs-14"></iconify-icon>
+          </button>
+          <button type="button" class="insight-icon-btn" (click)="toggleExpand('trendingItems')"
+            [ngbTooltip]="expandedCard === 'trendingItems' ? 'Exit Fullscreen' : 'Fullscreen'">
+            <iconify-icon
+              [icon]="expandedCard === 'trendingItems' ? 'solar:minimize-square-linear' : 'solar:maximize-square-linear'"
+              class="fs-14"></iconify-icon>
+          </button>
+          <button type="button" class="insight-icon-btn" (click)="refreshCard('trendingItems')" ngbTooltip="Refresh"
+            aria-label="Refresh Trending Items">
+            <iconify-icon icon="solar:restart-bold" class="fs-14"
+              [class.spin-refresh]="refreshingCard === 'trendingItems'"></iconify-icon>
+          </button>
+        </div>
+      </div>
+
+      @if (!trendingCollapsed) {
+      <div class="insight-controls-row">
+        <span class="badge bg-light text-muted border fs-11 fw-semibold px-2 py-1">Top {{ trendingItemsList.length }}
+          Products</span>
+
+        <select class="insight-select" [(ngModel)]="trendingMonthIndex" (ngModelChange)="updateTrendingItems()"
+          aria-label="Trending Items Month">
+          @for (m of monthsList; track m.value) {
+          <option [value]="m.value">{{ m.label }} 2026</option>
+          }
+        </select>
+      </div>
+
+      <div class="insight-table-scroll flex-grow-1">
+        <table class="table insight-table align-middle">
+          <thead>
+            <tr>
+              <th>Item Name</th>
+              <th class="text-end">No. of Time Ordered</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of trendingItemsList; track item.name) {
+            <tr>
+              <td>
+                <div class="fw-semibold text-dark fs-12">{{ item.name }}</div>
+                <small class="text-muted fs-11">{{ item.unit }}</small>
+              </td>
+              <td class="text-end">
+                <span class="fw-bold text-dark font-jost fs-13">{{ item.orderedCount | number }}</span>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- ========================================================
+       Col 3: Most Search Terms
+       ======================================================== -->
+  <div class="col-xl-4 col-md-6 col-12 d-flex">
+    <div class="op-card w-100 d-flex flex-column insight-card"
+      [class.insight-card-expanded]="expandedCard === 'searchTerms'">
+      <div class="insight-card-header">
+        <div class="insight-card-title-wrap">
+          <div class="insight-card-icon" style="background: rgba(37, 170, 225, 0.1); color: #25aae1;">
+            <iconify-icon icon="solar:magnifer-linear" class="fs-16"></iconify-icon>
+          </div>
+          <h5 class="fw-bold text-dark mb-0 fs-15 font-jost">Most Search Terms</h5>
+        </div>
+
+        <div class="insight-card-actions">
+          <button type="button" class="insight-icon-btn" (click)="searchTermsCollapsed = !searchTermsCollapsed"
+            [ngbTooltip]="searchTermsCollapsed ? 'Expand' : 'Collapse'" [attr.aria-expanded]="!searchTermsCollapsed">
+            <iconify-icon [icon]="searchTermsCollapsed ? 'solar:alt-arrow-down-linear' : 'solar:alt-arrow-up-linear'"
+              class="fs-14"></iconify-icon>
+          </button>
+          <button type="button" class="insight-icon-btn" (click)="toggleExpand('searchTerms')"
+            [ngbTooltip]="expandedCard === 'searchTerms' ? 'Exit Fullscreen' : 'Fullscreen'">
+            <iconify-icon
+              [icon]="expandedCard === 'searchTerms' ? 'solar:minimize-square-linear' : 'solar:maximize-square-linear'"
+              class="fs-14"></iconify-icon>
+          </button>
+          <button type="button" class="insight-icon-btn" (click)="refreshCard('searchTerms')" ngbTooltip="Refresh"
+            aria-label="Refresh Most Search Terms">
+            <iconify-icon icon="solar:restart-bold" class="fs-14"
+              [class.spin-refresh]="refreshingCard === 'searchTerms'"></iconify-icon>
+          </button>
+        </div>
+      </div>
+
+      @if (!searchTermsCollapsed) {
+      <div class="insight-controls-row">
+        <div class="insight-search-wrap">
+          <iconify-icon icon="solar:magnifer-linear" class="insight-search-icon"></iconify-icon>
+          <input type="text" class="insight-search-input" [(ngModel)]="searchFilter"
+            placeholder="Filter search terms..." aria-label="Filter search terms" />
+        </div>
+        <span class="badge bg-light text-muted border fs-11 fw-semibold px-2 py-1">{{ filteredSearchTerms.length }}
+          Terms</span>
+      </div>
+
+      <div class="insight-table-scroll flex-grow-1">
+        <table class="table insight-table align-middle">
+          <thead>
+            <tr>
+              <th>Search Term</th>
+              <th class="text-end">Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (entry of filteredSearchTerms; track entry.term) {
+            <tr>
+              <td>
+                <span class="fw-medium text-dark fs-12">{{ entry.term }}</span>
+              </td>
+              <td class="text-end">
+                <span class="fw-bold text-dark font-jost fs-13">{{ entry.count | number }}</span>
+              </td>
+            </tr>
+            } @empty {
+            <tr>
+              <td colspan="2" class="text-center text-muted py-4 fs-12">
+                No matching search terms found.
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      }
+    </div>
+  </div>
+</div>

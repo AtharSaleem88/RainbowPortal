@@ -198,6 +198,19 @@ export const MENU: MenuItem[] = [
     roles: ['Admin', 'Branch Manager'],
   },
   {
+    key: 'reporting-title',
+    label: 'REPORTING',
+    isTitle: true,
+    roles: ['Admin', 'Branch Manager', 'Moderator'],
+  },
+  {
+    key: 'reporting',
+    icon: 'solar:chart-square-bold-duotone',
+    label: 'Reporting',
+    link: '/reports',
+    roles: ['Admin', 'Branch Manager', 'Moderator'],
+  },
+  {
     key: 'admin-title',
     label: 'PORTAL ADMINISTRATION',
     isTitle: true,

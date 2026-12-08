@@ -28,7 +28,7 @@ import { ThemedNativeSelectDirective } from '../../products/themed-select/themed
       font-size: 13px;
       padding: 6px 12px;
       &:focus {
-        border-color: #2e3192;
+        border-color: #0351bd;
         box-shadow: 0 0 0 3px rgba(46, 49, 146, 0.1);
       }
     }
@@ -68,7 +68,7 @@ import { ThemedNativeSelectDirective } from '../../products/themed-select/themed
       }
       &.active {
         background: #ffffff;
-        color: #2e3192;
+        color: #0351bd;
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
       }
     }

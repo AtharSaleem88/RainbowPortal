@@ -1,0 +1,187 @@
+<div class="reporting-page-root">
+  <!-- Filter & Controls Strip -->
+  <div class="rep-toolbar-card mb-3">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2.5">
+      <!-- Category Tabs -->
+      <div class="filter-segmented-control">
+        <button type="button" class="segment-btn" [class.active]="selectedCategory === 'All'"
+          (click)="setCategory('All')">
+          <span>All</span>
+          <span class="count-pill">{{ categoryCounts.All }}</span>
+        </button>
+        <button type="button" class="segment-btn" [class.active]="selectedCategory === 'Customers'"
+          (click)="setCategory('Customers')">
+          <span>Customers</span>
+          <span class="count-pill">{{ categoryCounts.Customers }}</span>
+        </button>
+        <button type="button" class="segment-btn" [class.active]="selectedCategory === 'Operations'"
+          (click)="setCategory('Operations')">
+          <span>Operations</span>
+          <span class="count-pill">{{ categoryCounts.Operations }}</span>
+        </button>
+        <button type="button" class="segment-btn" [class.active]="selectedCategory === 'System'"
+          (click)="setCategory('System')">
+          <span>System</span>
+          <span class="count-pill">{{ categoryCounts.System }}</span>
+        </button>
+        <button type="button" class="segment-btn" [class.active]="selectedCategory === 'Performance'"
+          (click)="setCategory('Performance')">
+          <span>Performance</span>
+          <span class="count-pill">{{ categoryCounts.Performance }}</span>
+        </button>
+      </div>
+
+      <!-- Branch, Dates & Search -->
+      <div class="d-flex flex-wrap align-items-center gap-2 ms-auto rep-filters-group">
+        <div style="min-width: 215px;">
+          <app-themed-select ariaLabel="Filter by branch" [options]="branchOptions" [(ngModel)]="selectedBranch" />
+        </div>
+
+        <div class="d-inline-flex align-items-center gap-1 bg-light border rounded-2 px-2" style="height: 36px;">
+          <input type="date" [(ngModel)]="startDate"
+            class="form-control form-control-sm border-0 bg-transparent p-0 fs-12 fw-medium" style="width: 112px;"
+            aria-label="Start date">
+          <iconify-icon icon="solar:arrow-right-linear" class="fs-13 text-muted"></iconify-icon>
+          <input type="date" [(ngModel)]="endDate"
+            class="form-control form-control-sm border-0 bg-transparent p-0 fs-12 fw-medium" style="width: 112px;"
+            aria-label="End date">
+        </div>
+
+        <div class="search-box-wrapper">
+          <iconify-icon icon="solar:magnifer-linear" class="search-icon"></iconify-icon>
+          <input type="text" [(ngModel)]="searchTerm" class="form-control search-input shadow-none"
+            placeholder="Search reports...">
+          @if (searchTerm) {
+          <button type="button" class="clear-search-btn" (click)="searchTerm = ''" title="Clear search">
+            <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+          </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if (toastMessage) {
+  <div
+    class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 py-2 px-3 mb-3 border fs-12 shadow-sm">
+    <iconify-icon icon="solar:check-circle-bold" class="fs-16 flex-shrink-0"></iconify-icon>
+    <div class="flex-grow-1 fw-medium">{{ toastMessage }}</div>
+    <button type="button" class="btn-close p-2 fs-10" (click)="toastMessage = null"></button>
+  </div>
+  }
+
+  <!-- 4-Column Reporting Grid -->
+  <div class="row g-3 mb-4">
+    @for (report of filteredReports; track report.id) {
+    <div class="col-xxl-3 col-lg-4 col-md-6 col-12">
+      <div class="report-card">
+        <div class="report-card-top">
+          <div class="report-icon-box" [ngClass]="'cat-' + report.category.toLowerCase()">
+            <iconify-icon [icon]="report.icon"></iconify-icon>
+          </div>
+          <span class="report-cat-badge" [ngClass]="'cat-' + report.category.toLowerCase()">
+            {{ report.category }}
+          </span>
+        </div>
+
+        <div class="report-card-title-row">
+          <h6 class="report-card-title" [title]="report.title">{{ report.title }}</h6>
+          @if (report.infoTooltip) {
+          <iconify-icon icon="solar:info-circle-linear" class="fs-14 text-muted flex-shrink-0 cursor-pointer"
+            [ngbTooltip]="report.infoTooltip"></iconify-icon>
+          }
+        </div>
+
+        <div class="report-card-footer">
+          @if (report.hasAllOrdersSwitch) {
+          <label class="all-orders-toggle cursor-pointer" title="Toggle between All Orders and Delivered Only">
+            <input type="checkbox" class="d-none" [(ngModel)]="allOrdersForInvoices">
+            <span class="toggle-knob"></span>
+            <span>{{ allOrdersForInvoices ? 'All Orders' : 'Delivered' }}</span>
+          </label>
+          }
+
+          @if (report.actionType === 'download') {
+          <button type="button" class="report-action-btn ms-auto" (click)="downloadReport(report)">
+            <iconify-icon icon="solar:download-minimalistic-linear" class="fs-14"></iconify-icon>
+            <span>Download</span>
+          </button>
+          } @else {
+          <button type="button" class="report-action-btn is-details ms-auto"
+            (click)="openDetailsModal(report, reportDetailsModal)">
+            <iconify-icon icon="solar:eye-linear" class="fs-14"></iconify-icon>
+            <span>View Details</span>
+          </button>
+          }
+        </div>
+      </div>
+    </div>
+    } @empty {
+    <div class="col-12">
+      <div class="rep-toolbar-card text-center py-5">
+        <iconify-icon icon="solar:document-text-linear" class="fs-36 text-muted mb-2"></iconify-icon>
+        <h6 class="fw-bold text-dark mb-1">No Matching Reports</h6>
+        <p class="text-muted fs-12 mb-3">Try clearing your search filter or choosing another category.</p>
+        <button type="button" class="btn btn-sm btn-outline-primary fs-12" (click)="resetFilters()">Reset
+          Filters</button>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+
+<!-- ========================================================
+     Modal: View Report Details (Summary Reports)
+     ======================================================== -->
+<ng-template #reportDetailsModal let-modal>
+  <div class="modal-header border-bottom py-2.5 px-3.5 bg-white d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-2">
+      @if (activeReport) {
+      <div class="report-icon-box sm" [ngClass]="'cat-' + activeReport.category.toLowerCase()">
+        <iconify-icon [icon]="activeReport.icon"></iconify-icon>
+      </div>
+      <div>
+        <h5 class="modal-title fw-bold text-dark mb-0 fs-15">{{ activeReport.title }}</h5>
+        <small class="text-muted fs-11">{{ startDate }} to {{ endDate }}</small>
+      </div>
+      }
+    </div>
+    <button type="button" class="btn-close cursor-pointer" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+
+  @if (activeReport) {
+  <div class="modal-body p-3">
+    <p class="text-muted fs-12 mb-3">{{ activeReport.description }}</p>
+
+    <div class="table-responsive border rounded-3">
+      <table class="table table-sm table-hover align-middle mb-0">
+        <thead class="bg-light">
+          <tr>
+            @for (col of activeReport.columns; track col) {
+            <th class="fs-11 fw-bold text-uppercase text-muted py-2 px-3">{{ col }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of activeReport.sampleRows; track $index) {
+          <tr>
+            @for (cell of row; track $index) {
+            <td class="fs-12.5 text-dark py-2 px-3">{{ cell }}</td>
+            }
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="modal-footer border-top py-2.5 px-3.5 bg-light d-flex justify-content-end gap-2">
+    <button type="button" class="btn btn-sm btn-outline-secondary fs-12 px-3" (click)="modal.dismiss()">Close</button>
+    <button type="button" class="btn btn-sm btn-primary fs-12 px-3 d-inline-flex align-items-center gap-1.5"
+      style="background: #0351bd; border-color: #0351bd;" (click)="downloadReport(activeReport)">
+      <iconify-icon icon="solar:download-minimalistic-linear" class="fs-15"></iconify-icon>
+      <span>Export CSV</span>
+    </button>
+  </div>
+  }
+</ng-template>

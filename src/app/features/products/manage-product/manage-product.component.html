@@ -6,8 +6,9 @@
     <a routerLink="/product/list" class="btn btn-sm btn-outline-secondary fs-12 px-3 cursor-pointer">
       Cancel
     </a>
-    <button type="button" (click)="saveProduct()" class="btn btn-sm btn-primary fs-12 px-3 cursor-pointer shadow-sm d-flex align-items-center gap-1.5"
-            style="background: #2e3192; border-color: #2e3192;">
+    <button type="button" (click)="saveProduct()"
+      class="btn btn-sm btn-primary fs-12 px-3 cursor-pointer shadow-sm d-flex align-items-center gap-1.5"
+      style="background: #0351bd; border-color: #0351bd;">
       <iconify-icon icon="solar:check-circle-bold" class="fs-16"></iconify-icon>
       <span>{{ isEditMode ? 'Update Product' : 'Save & Publish Product' }}</span>
     </button>
@@ -16,7 +17,7 @@
 
 <div class="row g-3">
   <div class="col-12">
-    
+
     <!-- Card 1: Department, Subcategory & Brand -->
     <div class="manage-card">
       <div class="card-header-sleek">
@@ -30,20 +31,32 @@
       <div class="card-body-sleek">
         <div class="row g-3">
           <!-- Master Category -->
-          <div class="col-md-4">
-            <label class="form-label fs-12 fw-semibold text-dark mb-1">Master Category <span class="text-danger">*</span></label>
-            <app-themed-select ariaLabel="Master category" [options]="categoryOptions" [(ngModel)]="product.category" (ngModelChange)="onCategoryChange()" />
+          <div class="col-lg-3 col-md-6">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Master Category <span
+                class="text-danger">*</span></label>
+            <app-themed-select ariaLabel="Master category" [options]="categoryOptions" [(ngModel)]="product.category"
+              (ngModelChange)="onCategoryChange()" />
           </div>
 
           <!-- Sub Category -->
-          <div class="col-md-4">
-            <label class="form-label fs-12 fw-semibold text-dark mb-1">Sub Category <span class="text-danger">*</span></label>
-            <app-themed-select ariaLabel="Sub category" [options]="subCategoryOptions" [(ngModel)]="product.subCategory" (ngModelChange)="onSubCategoryChange()" />
+          <div class="col-lg-3 col-md-6">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Sub Category <span
+                class="text-danger">*</span></label>
+            <app-themed-select ariaLabel="Sub category" [options]="subCategoryOptions" [(ngModel)]="product.subCategory"
+              (ngModelChange)="onSubCategoryChange()" />
+          </div>
+
+          <!-- Sub Sub Category -->
+          <div class="col-lg-3 col-md-6">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Sub Sub Category</label>
+            <app-themed-select ariaLabel="Sub sub category" [options]="subSubCategoryOptions"
+              [(ngModel)]="product.subSubCategory" />
           </div>
 
           <!-- Associated Brand -->
-          <div class="col-md-4">
-            <label class="form-label fs-12 fw-semibold text-dark mb-1">Associated Brand <span class="text-danger">*</span></label>
+          <div class="col-lg-3 col-md-6">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Associated Brand <span
+                class="text-danger">*</span></label>
             <app-themed-select ariaLabel="Associated brand" [options]="brandOptions" [(ngModel)]="product.brand" />
           </div>
         </div>
@@ -63,21 +76,54 @@
       </div>
       <div class="card-body-sleek">
         <div class="row g-3">
-          <!-- Product Name -->
+          <!-- Product Name + Generate with AI -->
           <div class="col-md-7">
-            <label class="form-label fs-12 fw-semibold text-dark mb-1">Product Name <span class="text-danger">*</span></label>
-            <input type="text" [(ngModel)]="product.name" class="form-control form-control-sm form-control-sleek" placeholder="e.g. Olper's Full Cream Milk 1L, Chicken Shashlik">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Product Name <span
+                class="text-danger">*</span></label>
+            <div class="input-group input-group-sm mp-input-group">
+              <input type="text" [(ngModel)]="product.name" (ngModelChange)="onProductNameChange($event)"
+                class="form-control form-control-sleek" placeholder="e.g. Olper's Full Cream Milk 1L, Chicken Shashlik">
+              <button type="button" class="btn ai-generate-btn d-inline-flex align-items-center gap-1 px-2.5"
+                (click)="generateAiName()">
+                <iconify-icon icon="solar:magic-stick-3-bold" class="fs-14"></iconify-icon>
+                <span>Generate with AI</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item Slug -->
+          <div class="col-md-5">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Item Slug</label>
+            <input type="text" [(ngModel)]="product.slug" (input)="onSlugInput()"
+              class="form-control form-control-sm form-control-sleek bg-light-subtle font-monospace"
+              placeholder="e.g. chicken-shashlik">
           </div>
 
           <!-- Product Barcode -->
-          <div class="col-md-5">
-            <label class="form-label fs-12 fw-semibold text-dark mb-1">Product Barcode <span class="text-danger">*</span></label>
+          <div class="col-md-4">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Product Barcode <span
+                class="text-danger">*</span></label>
             <div class="input-group input-group-sm">
               <span class="input-group-text bg-light text-muted border-end-0">
                 <iconify-icon icon="solar:barcode-linear"></iconify-icon>
               </span>
-              <input type="text" [(ngModel)]="product.barcode" class="form-control form-control-sleek border-start-0 font-monospace" placeholder="e.g. 8964000123456">
+              <input type="text" [(ngModel)]="product.barcode"
+                class="form-control form-control-sleek border-start-0 font-monospace" placeholder="e.g. 8964000123456">
             </div>
+          </div>
+
+          <!-- SKU -->
+          <div class="col-md-4">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">SKU</label>
+            <input type="text" [(ngModel)]="product.sku"
+              class="form-control form-control-sm form-control-sleek font-monospace" placeholder="e.g. RW-FRZ-SH01">
+          </div>
+
+          <!-- UOM -->
+          <div class="col-md-4">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">UOM</label>
+            <input type="text" [(ngModel)]="product.uom" class="form-control form-control-sm form-control-sleek"
+              placeholder="e.g. 500g, 1Kg, Pack, Pcs">
           </div>
 
           <!-- Large Product Image Showcase & Upload Section -->
@@ -85,71 +131,97 @@
             <label class="form-label fs-12 fw-semibold text-dark mb-2">Product Photo & Media</label>
             <div class="product-media-wrapper p-3 p-md-4 rounded-3 border">
               <div class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-4">
-                
+
                 <!-- Left: Large Product Image Preview Box (165x165px, clean cover fit, NO Ready badge) -->
                 <div class="product-image-preview-card flex-shrink-0" [class.has-image]="!!product.image">
                   @if (product.image) {
-                    <img [src]="product.image" alt="Product Preview" (error)="onImageError($event)">
-                    <div class="image-hover-actions">
-                      <button type="button" class="btn btn-sm btn-light shadow-sm text-dark px-2.5 py-1.5 d-inline-flex align-items-center gap-1.5 cursor-pointer"
-                              (click)="fileInput.click()" title="Change Image">
-                        <iconify-icon icon="solar:camera-bold" class="fs-14"></iconify-icon>
-                        <span class="fs-11 fw-semibold">Change</span>
-                      </button>
-                      <button type="button" class="btn btn-sm btn-danger shadow-sm px-2.5 py-1.5 d-inline-flex align-items-center gap-1.5 cursor-pointer"
-                              (click)="removeImage()" title="Remove Image">
-                        <iconify-icon icon="solar:trash-bin-minimalistic-bold" class="fs-14"></iconify-icon>
-                        <span class="fs-11 fw-semibold">Remove</span>
-                      </button>
-                    </div>
+                  <img [src]="product.image" alt="Product Preview" (error)="onImageError($event)">
+                  <div class="image-hover-actions">
+                    <button type="button"
+                      class="btn btn-sm btn-light shadow-sm text-dark px-2.5 py-1.5 d-inline-flex align-items-center gap-1.5 cursor-pointer"
+                      (click)="fileInput.click()" title="Change Image">
+                      <iconify-icon icon="solar:camera-bold" class="fs-14"></iconify-icon>
+                      <span class="fs-11 fw-semibold">Change</span>
+                    </button>
+                    <button type="button"
+                      class="btn btn-sm btn-danger shadow-sm px-2.5 py-1.5 d-inline-flex align-items-center gap-1.5 cursor-pointer"
+                      (click)="removeImage()" title="Remove Image">
+                      <iconify-icon icon="solar:trash-bin-minimalistic-bold" class="fs-14"></iconify-icon>
+                      <span class="fs-11 fw-semibold">Remove</span>
+                    </button>
+                  </div>
                   } @else {
-                    <div class="no-image-placeholder text-center p-3 cursor-pointer" (click)="fileInput.click()">
-                      <div class="placeholder-icon mb-2">
-                        <iconify-icon icon="solar:gallery-add-bold-duotone" class="fs-32 text-muted opacity-75"></iconify-icon>
-                      </div>
-                      <span class="fs-12 fw-semibold text-dark d-block">No Product Image</span>
-                      <span class="fs-11 text-muted d-block mt-0.5">Click to upload photo</span>
+                  <div class="no-image-placeholder text-center p-3 cursor-pointer" (click)="fileInput.click()">
+                    <div class="placeholder-icon mb-2">
+                      <iconify-icon icon="solar:gallery-add-bold-duotone"
+                        class="fs-32 text-muted opacity-75"></iconify-icon>
                     </div>
+                    <span class="fs-12 fw-semibold text-dark d-block">No Product Image</span>
+                    <span class="fs-11 text-muted d-block mt-0.5">Click to upload photo</span>
+                  </div>
                   }
                 </div>
 
                 <!-- Right: Action Buttons, Drag & Drop Upload Zone & URL Input with generous spacing -->
                 <div class="flex-grow-1">
-                  
-                  <!-- Top Row: Upload / Change & Remove Buttons + File Specs -->
+
+                  <!-- Top Row: Upload / Change, Gallery & Remove Buttons + File Specs -->
                   <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                    <div class="d-flex align-items-center gap-2">
-                      <button type="button" class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1.5 px-3 py-1.5 cursor-pointer shadow-sm"
-                              style="background: #2e3192; border-color: #2e3192;"
-                              (click)="fileInput.click()">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                      <button type="button"
+                        class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1.5 px-3 py-1.5 cursor-pointer shadow-sm"
+                        style="background: #0351bd; border-color: #0351bd;" (click)="fileInput.click()">
                         <iconify-icon icon="solar:upload-track-2-bold" class="fs-16"></iconify-icon>
-                        <span class="fw-semibold">{{ product.image ? 'Change Product Photo' : 'Upload Product Photo' }}</span>
+                        <span class="fw-semibold">{{ product.image ? 'Change Product Photo' : 'Upload Product Photo'
+                          }}</span>
+                      </button>
+
+                      <button type="button"
+                        class="btn btn-sm gallery-select-btn d-inline-flex align-items-center gap-1.5 px-3 py-1.5 cursor-pointer"
+                        (click)="showGallery = !showGallery">
+                        <iconify-icon icon="solar:gallery-bold-duotone" class="fs-15"></iconify-icon>
+                        <span>Select From Gallery</span>
                       </button>
 
                       @if (product.image) {
-                        <button type="button" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1 px-2.5 py-1.5 cursor-pointer"
-                                (click)="removeImage()">
-                          <iconify-icon icon="solar:trash-bin-trash-bold" class="fs-15"></iconify-icon>
-                          <span>Remove</span>
-                        </button>
+                      <button type="button"
+                        class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1 px-2.5 py-1.5 cursor-pointer"
+                        (click)="removeImage()">
+                        <iconify-icon icon="solar:trash-bin-trash-bold" class="fs-15"></iconify-icon>
+                        <span>Remove</span>
+                      </button>
                       }
 
                       <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" class="d-none">
                     </div>
 
-                    <span class="text-muted fs-11">Recommended: 600&times;600 px &bull; PNG, JPG, WEBP (Max 5MB)</span>
+                    <span class="text-muted fs-11">Max Resolution: 800&times;800 px &bull; Size &le; 200 KB</span>
                   </div>
 
+                  @if (imageWarning) {
+                  <div class="text-warning-emphasis fs-11 mb-2">{{ imageWarning }}</div>
+                  }
+
+                  @if (showGallery) {
+                  <div class="mp-gallery-grid mb-3">
+                    @for (g of galleryImages; track g.url) {
+                    <button type="button" class="mp-gallery-thumb-btn" [class.selected]="product.image === g.url"
+                      (click)="selectGalleryImage(g)">
+                      <img [src]="g.url" [alt]="g.label">
+                      <small class="d-block text-truncate fs-10 text-muted mt-1">{{ g.label }}</small>
+                    </button>
+                    }
+                  </div>
+                  }
+
                   <!-- Middle: Drag & Drop Dropzone Box with comfortable breathing room -->
-                  <div class="image-dropzone-box py-3 px-3.5 mb-3 cursor-pointer"
-                       (click)="fileInput.click()"
-                       (dragover)="onDragOver($event)"
-                       (dragleave)="onDragLeave($event)"
-                       (drop)="onDropFile($event)"
-                       [class.dragover]="isDraggingOver">
+                  <div class="image-dropzone-box py-3 px-3.5 mb-3 cursor-pointer" (click)="fileInput.click()"
+                    (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDropFile($event)"
+                    [class.dragover]="isDraggingOver">
                     <div class="d-flex align-items-center gap-3">
                       <div class="dropzone-icon-circle flex-shrink-0">
-                        <iconify-icon icon="solar:cloud-upload-bold-duotone" class="fs-22 text-primary" style="color: #2e3192 !important;"></iconify-icon>
+                        <iconify-icon icon="solar:cloud-upload-bold-duotone" class="fs-22 text-primary"
+                          style="color: #0351bd !important;"></iconify-icon>
                       </div>
                       <div class="flex-grow-1">
                         <div class="fs-12 fw-semibold text-dark">
@@ -164,17 +236,62 @@
 
                   <!-- Bottom: Direct Image URL Input (clearly separated with pt-3 and border-top) -->
                   <div class="url-input-section pt-3">
-                    <label class="form-label fs-11 fw-semibold text-muted text-uppercase mb-2 d-flex align-items-center gap-1.5">
+                    <label
+                      class="form-label fs-11 fw-semibold text-muted text-uppercase mb-2 d-flex align-items-center gap-1.5">
                       <iconify-icon icon="solar:link-minimalistic-2-linear" class="fs-13 text-primary"></iconify-icon>
                       <span>Or specify direct image URL</span>
                     </label>
-                    <div class="input-group input-group-sm">
+                    <div class="input-group input-group-sm mb-3">
                       <span class="input-group-text bg-light border-end-0 text-muted">
                         <iconify-icon icon="solar:link-linear" class="fs-14"></iconify-icon>
                       </span>
-                      <input type="text" [(ngModel)]="product.image" class="form-control form-control-sm form-control-sleek border-start-0" 
-                             placeholder="https://images.unsplash.com/... or hosted CDN image link">
+                      <input type="text" [(ngModel)]="product.image"
+                        class="form-control form-control-sm form-control-sleek border-start-0"
+                        placeholder="https://images.unsplash.com/... or hosted CDN image link">
                     </div>
+
+                    <div class="row g-2.5">
+                      <div class="col-md-5">
+                        <label class="form-label fs-11 fw-semibold text-dark mb-1">Image Alt Text</label>
+                        <input type="text" [(ngModel)]="product.imageAltText"
+                          class="form-control form-control-sm form-control-sleek"
+                          placeholder="e.g. Fresh Chicken Shashlik 500g pack">
+                      </div>
+                      <div class="col-md-7">
+                        <label class="form-label fs-11 fw-semibold text-dark mb-1">Additional Images (Optional)</label>
+                        <div class="input-group input-group-sm mp-input-group">
+                          <input type="text" class="form-control form-control-sleek bg-white" readonly
+                            [value]="(product.additionalImages?.length || 0) ? (product.additionalImages?.length + ' image(s) selected') : 'Select files ...'">
+                          <button type="button" class="btn btn-primary px-3 d-inline-flex align-items-center gap-1"
+                            style="background: #0351bd; border-color: #0351bd;" (click)="additionalFileInput.click()">
+                            <iconify-icon icon="solar:folder-open-bold" class="fs-14"></iconify-icon>
+                            <span>Browse</span>
+                          </button>
+                          <input type="file" #additionalFileInput multiple accept="image/*" class="d-none"
+                            (change)="onAdditionalFilesSelected($event)">
+                        </div>
+                        <small class="text-muted fs-10 d-block mt-1">
+                          Max 800&times;800 px &bull; Size &le; 200 KB &bull; Maximum 5 additional images allowed.
+                        </small>
+                        @if (additionalImageWarning) {
+                        <small class="text-warning-emphasis fs-10 d-block mt-0.5">{{ additionalImageWarning }}</small>
+                        }
+                      </div>
+                    </div>
+
+                    @if (product.additionalImages && product.additionalImages.length > 0) {
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                      @for (extraImg of product.additionalImages; track $index) {
+                      <div class="mp-extra-thumb">
+                        <img [src]="extraImg" alt="Additional image">
+                        <button type="button" class="mp-extra-remove" (click)="removeAdditionalImage($index)"
+                          title="Remove image">
+                          <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+                        </button>
+                      </div>
+                      }
+                    </div>
+                    }
                   </div>
 
                 </div>
@@ -183,11 +300,40 @@
             </div>
           </div>
 
-          <!-- Product Description -->
+          <!-- Product Description + Generate with AI -->
           <div class="col-12">
-            <label class="form-label fs-12 fw-semibold text-dark mb-1">Description</label>
-            <textarea [(ngModel)]="product.description" rows="3" class="form-control form-control-sm form-control-sleek" 
-                      placeholder="Product details, packaging specifications, and manufacturer information..."></textarea>
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <label class="form-label fs-12 fw-semibold text-dark mb-0">Description</label>
+              <button type="button"
+                class="btn btn-xs ai-generate-btn d-inline-flex align-items-center gap-1 px-2.5 py-1"
+                (click)="generateAiDescription()">
+                <iconify-icon icon="solar:magic-stick-3-bold" class="fs-13"></iconify-icon>
+                <span>Generate with AI</span>
+              </button>
+            </div>
+            <textarea [(ngModel)]="product.description" rows="3" class="form-control form-control-sm form-control-sleek"
+              placeholder="Product details, packaging specifications, and manufacturer information..."></textarea>
+          </div>
+
+          <!-- SEO: Meta Title + Generate with AI -->
+          <div class="col-12">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Meta Title</label>
+            <div class="input-group input-group-sm mp-input-group">
+              <input type="text" [(ngModel)]="product.metaTitle" class="form-control form-control-sleek"
+                placeholder="Meta Title for search engines">
+              <button type="button" class="btn ai-generate-btn d-inline-flex align-items-center gap-1 px-2.5"
+                (click)="generateAiSeo()">
+                <iconify-icon icon="solar:magic-stick-3-bold" class="fs-14"></iconify-icon>
+                <span>Generate with AI</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SEO: Meta Description -->
+          <div class="col-12">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Meta Description</label>
+            <textarea [(ngModel)]="product.metaDescription" rows="2"
+              class="form-control form-control-sm form-control-sleek" placeholder="Meta Description for SEO"></textarea>
           </div>
         </div>
       </div>
@@ -204,25 +350,236 @@
         </div>
       </div>
       <div class="card-body-sleek">
-        <div class="row g-3">
+        <div class="row g-3 align-items-start">
+          <!-- Price Type -->
+          <div class="col-md-4">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1 d-block">Price Type</label>
+            <div class="mp-radio-box">
+              <div class="form-check form-check-inline mb-0">
+                <input class="form-check-input cursor-pointer" type="radio" name="priceTypeRadio" id="priceTypeFixed"
+                  value="Price" [(ngModel)]="product.priceType">
+                <label class="form-check-label fs-12 fw-medium text-dark cursor-pointer"
+                  for="priceTypeFixed">Price</label>
+              </div>
+              <div class="form-check form-check-inline mb-0">
+                <input class="form-check-input cursor-pointer" type="radio" name="priceTypeRadio" id="priceTypeStarting"
+                  value="Starting From" [(ngModel)]="product.priceType">
+                <label class="form-check-label fs-12 fw-medium text-dark cursor-pointer"
+                  for="priceTypeStarting">Starting From</label>
+              </div>
+            </div>
+          </div>
+
           <!-- Selling Price -->
-          <div class="col-md-6">
-            <label class="form-label fs-12 fw-semibold text-dark mb-1">Selling Price (Rs.) <span class="text-danger">*</span></label>
+          <div class="col-md-4">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Selling Price (Rs.) <span
+                class="text-danger">*</span></label>
             <div class="input-group input-group-sm">
               <span class="input-group-text bg-light text-muted fw-semibold">PKR</span>
-              <input type="number" [(ngModel)]="product.sellingPrice" class="form-control form-control-sleek fs-13 fw-bold text-dark font-jost" placeholder="e.g. 850">
+              <input type="number" [(ngModel)]="product.sellingPrice"
+                class="form-control form-control-sleek fs-13 fw-bold text-dark font-jost" placeholder="e.g. 850">
             </div>
             <small class="text-muted fs-11 mt-1 d-block">Regular customer selling price.</small>
           </div>
 
           <!-- Discount Price (if any) -->
-          <div class="col-md-6">
-            <label class="form-label fs-12 fw-semibold text-dark mb-1">Discount Price (Rs.) <span class="text-muted fw-normal fs-11">(Optional)</span></label>
+          <div class="col-md-4">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Discount Price (Rs.) <span
+                class="text-muted fw-normal fs-11">(Optional)</span></label>
             <div class="input-group input-group-sm">
               <span class="input-group-text bg-light text-muted fw-semibold">PKR</span>
-              <input type="number" [(ngModel)]="product.discountPrice" class="form-control form-control-sleek fs-13 fw-bold text-danger font-jost" placeholder="e.g. 780 (leave blank if none)">
+              <input type="number" [(ngModel)]="product.discountPrice"
+                class="form-control form-control-sleek fs-13 fw-bold text-danger font-jost"
+                placeholder="e.g. 780 (leave blank if none)">
             </div>
             <small class="text-muted fs-11 mt-1 d-block">Promotional discounted price if active on sale.</small>
+          </div>
+
+          <!-- Tax Price for Free Promo Item Only -->
+          <div class="col-md-6">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Tax Price for Free Promo Dish Only <span
+                class="text-muted fw-normal fs-11">(Optional)</span></label>
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-light text-muted fw-semibold">PKR</span>
+              <input type="number" min="0" [(ngModel)]="product.promoTaxPrice"
+                class="form-control form-control-sleek fs-12 text-dark font-jost" placeholder="0">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3B: Item Settings, Availability & Metadata -->
+    <div class="manage-card">
+      <div class="card-header-sleek">
+        <div class="header-title-wrap">
+          <div class="header-icon">
+            <iconify-icon icon="solar:tuning-2-bold-duotone"></iconify-icon>
+          </div>
+          <h5>Item Settings, Availability &amp; Discovery</h5>
+        </div>
+        <span class="header-desc">Operational toggles, order channels, tags &amp; cross-sell items</span>
+      </div>
+      <div class="card-body-sleek">
+        <!-- 6 Operational Toggles -->
+        <div class="row g-2.5 mb-3">
+          <div class="col-md-6 col-12">
+            <div class="mp-toggle-box">
+              <span class="fs-12 fw-semibold text-dark d-inline-flex align-items-center gap-1">
+                <span>Deal</span>
+                <iconify-icon icon="solar:info-circle-linear" class="fs-14 text-muted"
+                  title="Mark item as a featured store deal"></iconify-icon>
+              </span>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="itemDealToggle"
+                  [(ngModel)]="product.isDeal">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12">
+            <div class="mp-toggle-box">
+              <span class="fs-12 fw-semibold text-dark">Available</span>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="itemAvailableToggle"
+                  [(ngModel)]="product.isAvailable">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12">
+            <div class="mp-toggle-box">
+              <span class="fs-12 fw-semibold text-dark">Promo Code Only</span>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="itemPromoOnlyToggle"
+                  [(ngModel)]="product.promoCodeOnly">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12">
+            <div class="mp-toggle-box">
+              <span class="fs-12 fw-semibold text-dark">App Only</span>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="itemAppOnlyToggle"
+                  [(ngModel)]="product.appOnly">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12">
+            <div class="mp-toggle-box">
+              <span class="fs-12 fw-semibold text-dark">Online Payment Only</span>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="itemOnlinePayToggle"
+                  [(ngModel)]="product.onlinePaymentOnly">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12">
+            <div class="mp-toggle-box">
+              <span class="fs-12 fw-semibold text-dark">Upselling Item</span>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="itemUpsellToggle"
+                  [(ngModel)]="product.upsellingItem">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operational & SEO Metadata Grid -->
+        <div class="row g-3">
+          <div class="col-md-3 col-6">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Priority</label>
+            <input type="number" min="1" [(ngModel)]="product.priority"
+              class="form-control form-control-sm form-control-sleek" placeholder="1">
+          </div>
+
+          <div class="col-md-3 col-6">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Order Type</label>
+            <app-themed-select ariaLabel="Order Type" [options]="orderTypeOptions" [(ngModel)]="product.orderType" />
+          </div>
+
+          <div class="col-md-3 col-6">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Preparation Time Mins</label>
+            <input type="number" min="0" [(ngModel)]="product.prepTimeMins"
+              class="form-control form-control-sm form-control-sleek" placeholder="0">
+          </div>
+
+          <div class="col-md-3 col-6">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Calories</label>
+            <input type="number" min="0" [(ngModel)]="product.calories"
+              class="form-control form-control-sm form-control-sleek" placeholder="0">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Search Tags</label>
+            <input type="text" [(ngModel)]="product.searchTags" class="form-control form-control-sm form-control-sleek"
+              placeholder="e.g. chicken, halal, frozen, dinner">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fs-12 fw-semibold text-dark mb-1">Custom Tag</label>
+            <input type="text" [(ngModel)]="product.customTag"
+              class="form-control form-control-sm form-control-sleek mb-2" placeholder="Type or pick a quick tag below">
+            <div class="d-flex flex-wrap align-items-center gap-1.5">
+              @if (product.customTag) {
+              <button type="button" class="mp-clear-tag-btn" (click)="clearCustomTag()" title="Clear custom tag">
+                <iconify-icon icon="solar:close-circle-bold" class="fs-14"></iconify-icon>
+              </button>
+              }
+              @for (qTag of quickCustomTags; track qTag) {
+              <button type="button" class="mp-quick-tag-pill" [class.active]="product.customTag === qTag"
+                (click)="selectQuickCustomTag(qTag)">
+                {{ qTag }}
+              </button>
+              }
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <label class="form-label fs-12 fw-semibold text-dark mb-0">Frequently Bought Together</label>
+              <button type="button" class="btn btn-xs btn-outline-secondary fs-11 py-0.5 px-2 cursor-pointer"
+                (click)="showFbtPicker = !showFbtPicker">
+                {{ showFbtPicker ? 'Done' : 'Select Items' }}
+              </button>
+            </div>
+
+            <div class="mp-fbt-selected-bar" (click)="showFbtPicker = !showFbtPicker">
+              @if (product.frequentlyBoughtTogether && product.frequentlyBoughtTogether.length > 0) {
+              <div class="d-flex flex-wrap gap-1.5">
+                @for (fbtId of product.frequentlyBoughtTogether; track fbtId) {
+                <span class="label-chip-modern py-0.5 px-2 fs-11">
+                  <span>{{ getFrequentlyBoughtName(fbtId) }}</span>
+                  <button type="button" class="chip-remove-btn"
+                    (click)="toggleFrequentlyBought(fbtId); $event.stopPropagation()">
+                    <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+                  </button>
+                </span>
+                }
+              </div>
+              } @else {
+              <span class="text-muted fs-12">Select Items</span>
+              }
+              <iconify-icon [icon]="showFbtPicker ? 'solar:alt-arrow-up-linear' : 'solar:alt-arrow-down-linear'"
+                class="fs-14 text-muted ms-auto"></iconify-icon>
+            </div>
+
+            @if (showFbtPicker) {
+            <div class="mp-fbt-dropdown mt-1.5">
+              @for (cand of frequentlyBoughtCandidates; track cand.id) {
+              <button type="button" class="mp-fbt-option" [class.selected]="isFrequentlyBought(cand.id)"
+                (click)="toggleFrequentlyBought(cand.id)">
+                <span class="text-truncate">{{ cand.name }}</span>
+                <iconify-icon
+                  [icon]="isFrequentlyBought(cand.id) ? 'solar:check-circle-bold' : 'solar:add-circle-linear'"
+                  class="fs-15 flex-shrink-0"></iconify-icon>
+              </button>
+              }
+            </div>
+            }
           </div>
         </div>
       </div>
@@ -238,8 +595,8 @@
           <h5>Competitor Price Match Guarantee</h5>
         </div>
         <div class="form-check form-switch m-0 cursor-pointer">
-          <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="priceMatchToggle" 
-                 [(ngModel)]="product.priceMatch">
+          <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="priceMatchToggle"
+            [(ngModel)]="product.priceMatch">
           <label class="form-check-label fs-12 fw-semibold text-dark cursor-pointer ms-1" for="priceMatchToggle">
             {{ product.priceMatch ? 'Price Match Enabled' : 'Disabled' }}
           </label>
@@ -247,24 +604,25 @@
       </div>
 
       @if (product.priceMatch) {
-        <div class="card-body-sleek">
-          <label class="form-label fs-12 fw-semibold text-dark mb-2 d-block">
-            Guaranteed Lower Price than Competitor Superstores:
-          </label>
-          <div class="d-flex flex-wrap gap-2">
-            @for(comp of competitors; track comp){
-              <div class="competitor-pill-modern" 
-                   [class.active]="isCompetitorSelected(comp)"
-                   (click)="toggleCompetitor(comp)">
-                <iconify-icon [icon]="isCompetitorSelected(comp) ? 'solar:check-circle-bold' : 'solar:shop-linear'" class="fs-14"></iconify-icon>
-                <span>{{ comp }}</span>
-              </div>
-            }
+      <div class="card-body-sleek">
+        <label class="form-label fs-12 fw-semibold text-dark mb-2 d-block">
+          Guaranteed Lower Price than Competitor Superstores:
+        </label>
+        <div class="d-flex flex-wrap gap-2">
+          @for(comp of competitors; track comp){
+          <div class="competitor-pill-modern" [class.active]="isCompetitorSelected(comp)"
+            (click)="toggleCompetitor(comp)">
+            <iconify-icon [icon]="isCompetitorSelected(comp) ? 'solar:check-circle-bold' : 'solar:shop-linear'"
+              class="fs-14"></iconify-icon>
+            <span>{{ comp }}</span>
           </div>
-          <small class="text-muted fs-11 d-block mt-2">
-            Customers will see a verified badge indicating Rainbow guarantees a lower or matched price against the selected competitors.
-          </small>
+          }
         </div>
+        <small class="text-muted fs-11 d-block mt-2">
+          Customers will see a verified badge indicating Rainbow guarantees a lower or matched price against the
+          selected competitors.
+        </small>
+      </div>
       }
     </div>
 
@@ -282,11 +640,11 @@
       <div class="card-body-sleek">
         <!-- Text Input to add new label -->
         <div class="input-group input-group-sm mb-3">
-          <input type="text" [(ngModel)]="newLabelInput" (keydown.enter)="addLabel($event)" 
-                 class="form-control form-control-sleek" placeholder="Type custom label (e.g. 100% Halal, Pre-Cut & Cleaned, Farm Fresh, Deal of the Day)...">
-          <button type="button" class="btn btn-primary fs-12 px-3 cursor-pointer d-inline-flex align-items-center gap-1" 
-                  style="background: #2e3192; border-color: #2e3192;"
-                  (click)="addLabel()">
+          <input type="text" [(ngModel)]="newLabelInput" (keydown.enter)="addLabel($event)"
+            class="form-control form-control-sleek"
+            placeholder="Type custom label (e.g. 100% Halal, Pre-Cut & Cleaned, Farm Fresh, Deal of the Day)...">
+          <button type="button" class="btn btn-primary fs-12 px-3 cursor-pointer d-inline-flex align-items-center gap-1"
+            style="background: #0351bd; border-color: #0351bd;" (click)="addLabel()">
             <iconify-icon icon="solar:add-circle-bold" class="fs-15"></iconify-icon>
             <span>Add Label</span>
           </button>
@@ -295,18 +653,20 @@
         <!-- Active Labels Modern Chip List (Clean, proportional layout) -->
         <div class="d-flex flex-wrap align-items-center gap-2">
           @for(lbl of product.labels; track lbl){
-            <span class="label-chip-modern">
-              <iconify-icon icon="solar:tag-linear" class="fs-12 text-muted"></iconify-icon>
-              <span>{{ lbl }}</span>
-              <button type="button" class="chip-remove-btn" (click)="removeLabel(lbl)" title="Remove label">
-                <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
-              </button>
-            </span>
+          <span class="label-chip-modern">
+            <iconify-icon icon="solar:tag-linear" class="fs-12 text-muted"></iconify-icon>
+            <span>{{ lbl }}</span>
+            <button type="button" class="chip-remove-btn" (click)="removeLabel(lbl)" title="Remove label">
+              <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+            </button>
+          </span>
           } @empty {
-            <div class="text-muted fs-12 fst-italic py-1">No custom badges added yet. Type a label above and press Enter or click Add Label.</div>
+          <div class="text-muted fs-12 fst-italic py-1">No custom badges added yet. Type a label above and press Enter
+            or click Add Label.</div>
           }
         </div>
-        <small class="text-muted fs-11 d-block mt-2.5">These badges highlight key product benefits on the customer storefront and cart drawer.</small>
+        <small class="text-muted fs-11 d-block mt-2.5">These badges highlight key product benefits on the customer
+          storefront and cart drawer.</small>
       </div>
     </div>
 
@@ -339,77 +699,79 @@
             </thead>
             <tbody>
               @for(stock of product.branchStock; track stock.branchId){
-                <tr [ngClass]="{ 'bg-light-subtle opacity-75': !stock.inStock }">
-                  <!-- 0. Mobile expand/collapse control -->
-                  <td class="dtr-control-col d-lg-none text-center">
-                    <button type="button" 
-                            class="dtr-control-btn border-0 bg-transparent p-0" 
-                            (click)="toggleBranchExpand(stock.branchId)" 
-                            [attr.aria-expanded]="isBranchExpanded(stock.branchId)"
-                            [title]="isBranchExpanded(stock.branchId) ? 'Collapse details' : 'Expand details'">
-                      <iconify-icon [icon]="isBranchExpanded(stock.branchId) ? 'solar:minus-circle-bold' : 'solar:add-circle-bold'" 
-                                    [class.text-danger]="isBranchExpanded(stock.branchId)" 
-                                    [class.text-primary]="!isBranchExpanded(stock.branchId)" 
-                                    class="fs-18"></iconify-icon>
-                    </button>
-                  </td>
-                  <td class="ps-3">
-                    <strong class="text-dark fs-12 d-block">{{ stock.branchName }}</strong>
-                    <small class="text-muted font-monospace fs-10">ID: {{ stock.branchId }}</small>
-                  </td>
-                  <td class="d-none d-lg-table-cell">
-                    <span class="badge bg-light text-dark border fs-11">{{ stock.city }}</span>
-                  </td>
-                  <td class="d-none d-lg-table-cell">
-                    <small class="text-muted font-monospace fs-11">{{ stock.latitude }}, {{ stock.longitude }}</small>
-                    <span class="badge bg-info-subtle text-info border border-info-subtle d-block mt-0.5" style="width: fit-content; font-size: 10px;">
-                      Radius: {{ stock.deliveryRadiusKm }} km
+              <tr [ngClass]="{ 'bg-light-subtle opacity-75': !stock.inStock }">
+                <!-- 0. Mobile expand/collapse control -->
+                <td class="dtr-control-col d-lg-none text-center">
+                  <button type="button" class="dtr-control-btn border-0 bg-transparent p-0"
+                    (click)="toggleBranchExpand(stock.branchId)" [attr.aria-expanded]="isBranchExpanded(stock.branchId)"
+                    [title]="isBranchExpanded(stock.branchId) ? 'Collapse details' : 'Expand details'">
+                    <iconify-icon
+                      [icon]="isBranchExpanded(stock.branchId) ? 'solar:minus-circle-bold' : 'solar:add-circle-bold'"
+                      [class.text-danger]="isBranchExpanded(stock.branchId)"
+                      [class.text-primary]="!isBranchExpanded(stock.branchId)" class="fs-18"></iconify-icon>
+                  </button>
+                </td>
+                <td class="ps-3">
+                  <strong class="text-dark fs-12 d-block">{{ stock.branchName }}</strong>
+                  <small class="text-muted font-monospace fs-10">ID: {{ stock.branchId }}</small>
+                </td>
+                <td class="d-none d-lg-table-cell">
+                  <span class="badge bg-light text-dark border fs-11">{{ stock.city }}</span>
+                </td>
+                <td class="d-none d-lg-table-cell">
+                  <small class="text-muted font-monospace fs-11">{{ stock.latitude }}, {{ stock.longitude }}</small>
+                  <span class="badge bg-info-subtle text-info border border-info-subtle d-block mt-0.5"
+                    style="width: fit-content; font-size: 10px;">
+                    Radius: {{ stock.deliveryRadiusKm }} km
+                  </span>
+                </td>
+                <td class="text-center">
+                  <input type="number" [(ngModel)]="stock.stockQty" (input)="recalculateTotalStock()"
+                    [disabled]="!stock.inStock"
+                    class="form-control form-control-sm form-control-sleek text-center fw-bold mx-auto fs-12 font-jost"
+                    style="width: 72px; height: 32px;" min="0">
+                </td>
+                <td class="text-end pe-3">
+                  <div class="form-check form-switch cursor-pointer d-inline-block m-0">
+                    <input class="form-check-input cursor-pointer" type="checkbox" role="switch"
+                      [checked]="stock.inStock" (change)="toggleBranchAvailability(stock)">
+                    <span class="badge ms-1 fs-10"
+                      [ngClass]="stock.inStock ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-danger-subtle text-danger border border-danger-subtle'">
+                      {{ stock.inStock ? 'Active' : 'Off' }}
                     </span>
-                  </td>
-                  <td class="text-center">
-                    <input type="number" 
-                           [(ngModel)]="stock.stockQty" 
-                           (input)="recalculateTotalStock()" 
-                           [disabled]="!stock.inStock" 
-                           class="form-control form-control-sm form-control-sleek text-center fw-bold mx-auto fs-12 font-jost" 
-                           style="width: 72px; height: 32px;" min="0">
-                  </td>
-                  <td class="text-end pe-3">
-                    <div class="form-check form-switch cursor-pointer d-inline-block m-0">
-                      <input class="form-check-input cursor-pointer" type="checkbox" role="switch" [checked]="stock.inStock" (change)="toggleBranchAvailability(stock)">
-                      <span class="badge ms-1 fs-10" [ngClass]="stock.inStock ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-danger-subtle text-danger border border-danger-subtle'">
-                        {{ stock.inStock ? 'Active' : 'Off' }}
-                      </span>
-                    </div>
-                  </td>
-                </tr>
+                  </div>
+                </td>
+              </tr>
 
-                <!-- Mobile Child Row -->
-                @if (isBranchExpanded(stock.branchId)) {
-                  <tr class="dtr-child-row d-lg-none">
-                    <td colspan="100%" class="p-0 border-0">
-                      <div class="dtr-child-box">
-                        <table class="table dtr-child-table mb-0">
-                          <tbody>
-                            <tr>
-                              <th class="dtr-child-title">City / Zone</th>
-                              <td class="dtr-child-data"><span class="badge bg-light text-dark border fs-11">{{ stock.city }}</span></td>
-                            </tr>
-                            <tr>
-                              <th class="dtr-child-title">Coordinates & Radius</th>
-                              <td class="dtr-child-data">
-                                <small class="text-muted font-monospace fs-11">{{ stock.latitude }}, {{ stock.longitude }}</small>
-                                <span class="badge bg-info-subtle text-info border border-info-subtle d-block mt-0.5" style="width: fit-content; font-size: 10px;">
-                                  Radius: {{ stock.deliveryRadiusKm }} km
-                                </span>
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </td>
-                  </tr>
-                }
+              <!-- Mobile Child Row -->
+              @if (isBranchExpanded(stock.branchId)) {
+              <tr class="dtr-child-row d-lg-none">
+                <td colspan="100%" class="p-0 border-0">
+                  <div class="dtr-child-box">
+                    <table class="table dtr-child-table mb-0">
+                      <tbody>
+                        <tr>
+                          <th class="dtr-child-title">City / Zone</th>
+                          <td class="dtr-child-data"><span class="badge bg-light text-dark border fs-11">{{ stock.city
+                              }}</span></td>
+                        </tr>
+                        <tr>
+                          <th class="dtr-child-title">Coordinates & Radius</th>
+                          <td class="dtr-child-data">
+                            <small class="text-muted font-monospace fs-11">{{ stock.latitude }}, {{ stock.longitude
+                              }}</small>
+                            <span class="badge bg-info-subtle text-info border border-info-subtle d-block mt-0.5"
+                              style="width: fit-content; font-size: 10px;">
+                              Radius: {{ stock.deliveryRadiusKm }} km
+                            </span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </td>
+              </tr>
+              }
               }
             </tbody>
           </table>
@@ -420,8 +782,9 @@
     <!-- Action Buttons Bar -->
     <div class="p-3 bg-white border rounded-3 shadow-sm mb-4 d-flex justify-content-end gap-2">
       <a routerLink="/product/list" class="btn btn-sm btn-outline-secondary px-3 cursor-pointer">Cancel</a>
-      <button type="button" (click)="saveProduct()" class="btn btn-sm btn-primary px-4 cursor-pointer shadow-sm d-flex align-items-center gap-1.5"
-              style="background: #2e3192; border-color: #2e3192;">
+      <button type="button" (click)="saveProduct()"
+        class="btn btn-sm btn-primary px-4 cursor-pointer shadow-sm d-flex align-items-center gap-1.5"
+        style="background: #0351bd; border-color: #0351bd;">
         <iconify-icon icon="solar:check-circle-bold" class="fs-16"></iconify-icon>
         <span>{{ isEditMode ? 'Update Product' : 'Save & Publish Product' }}</span>
       </button>

@@ -50,7 +50,7 @@ import { ThemedNativeSelectDirective } from '../../products/themed-select/themed
       }
       &.active {
         background: #ffffff;
-        color: #2e3192;
+        color: #0351bd;
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
       }
     }

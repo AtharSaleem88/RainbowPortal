@@ -11,6 +11,7 @@
 
 .cat-row {
   transition: background-color 0.15s ease;
+
   &:hover {
     background-color: #f8fafc !important;
   }
@@ -47,7 +48,7 @@
   &:hover {
     background: #e0f2fe;
     border-color: #25aae1;
-    color: #2e3192;
+    color: #0351bd;
   }
 }
 
@@ -88,7 +89,7 @@
 
   &:hover {
     background: #f8fafc;
-    color: #2e3192;
+    color: #0351bd;
     border-color: #25aae1;
   }
 
@@ -131,7 +132,7 @@
 
   &.active {
     background: #ffffff;
-    color: #2e3192;
+    color: #0351bd;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   }
 }
@@ -146,7 +147,7 @@
 
   .active & {
     background: #eef2ff;
-    color: #2e3192;
+    color: #0351bd;
   }
 }
 
@@ -173,7 +174,7 @@
 
   &.active {
     background: #ffffff;
-    color: #2e3192;
+    color: #0351bd;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   }
 }
@@ -206,7 +207,7 @@
     transition: all 0.15s ease;
 
     &:focus {
-      border-color: #2e3192;
+      border-color: #0351bd;
       box-shadow: 0 0 0 3px rgba(46, 49, 146, 0.1);
     }
   }
@@ -247,7 +248,7 @@
   transition: all 0.15s ease;
 
   &:focus {
-    border-color: #2e3192;
+    border-color: #0351bd;
     box-shadow: 0 0 0 3px rgba(46, 49, 146, 0.1);
   }
 }
@@ -285,7 +286,7 @@
     cursor: pointer;
 
     &:focus {
-      border-color: #2e3192;
+      border-color: #0351bd;
       box-shadow: 0 0 0 2px rgba(46, 49, 146, 0.1);
     }
   }
@@ -469,6 +470,7 @@
     font-size: 11px;
     padding: 9px 10px;
   }
+
   .table-clean td {
     padding: 9px 10px;
     font-size: 12.5px;
@@ -479,6 +481,7 @@
     background-color: #fafbfc;
   }
 }
+
 .category-header-action {
   display: inline-flex;
   align-items: center;
@@ -499,4 +502,6 @@
   line-height: 1;
 }
 
-.category-header-action span { line-height: 1; }
+.category-header-action span {
+  line-height: 1;
+}

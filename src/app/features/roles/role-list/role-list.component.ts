@@ -99,7 +99,7 @@ import { ThemedNativeSelectDirective } from '../../products/themed-select/themed
 
       &.active {
         background: #ffffff;
-        color: #2e3192;
+        color: #0351bd;
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
       }
     }
@@ -113,7 +113,7 @@ import { ThemedNativeSelectDirective } from '../../products/themed-select/themed
 
       .active & {
         background: #eef2ff;
-        color: #2e3192;
+        color: #0351bd;
       }
     }
 
@@ -145,7 +145,7 @@ import { ThemedNativeSelectDirective } from '../../products/themed-select/themed
         transition: all 0.15s ease;
 
         &:focus {
-          border-color: #2e3192;
+          border-color: #0351bd;
           box-shadow: 0 0 0 3px rgba(46, 49, 146, 0.1);
         }
       }
@@ -202,7 +202,7 @@ import { ThemedNativeSelectDirective } from '../../products/themed-select/themed
         cursor: pointer;
 
         &:focus {
-          border-color: #2e3192;
+          border-color: #0351bd;
           box-shadow: 0 0 0 2px rgba(46, 49, 146, 0.1);
         }
       }
@@ -252,7 +252,7 @@ import { ThemedNativeSelectDirective } from '../../products/themed-select/themed
 
       &:hover {
         background: #f1f5f9;
-        color: #2e3192;
+        color: #0351bd;
         border-color: #cbd5e1;
       }
 
@@ -285,8 +285,8 @@ import { ThemedNativeSelectDirective } from '../../products/themed-select/themed
       font-size: 12.5px;
       font-weight: 600;
       border-radius: 7px;
-      border: 1px solid #2e3192;
-      background: #2e3192;
+      border: 1px solid #0351bd;
+      background: #0351bd;
       color: #ffffff;
       cursor: pointer;
       display: inline-flex;

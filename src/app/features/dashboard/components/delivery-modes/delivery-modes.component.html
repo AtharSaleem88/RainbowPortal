@@ -1,0 +1,112 @@
+<div class="op-card p-3 p-md-4 h-100 d-flex flex-column">
+  <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+    <div class="d-flex align-items-center gap-2.5 min-w-0">
+      <div class="mode-icon-box">
+        <iconify-icon icon="solar:delivery-bold-duotone" class="fs-18"></iconify-icon>
+      </div>
+      <div class="min-w-0">
+        <h5 class="fw-bold text-dark mb-0 fs-15 font-jost text-truncate">Delivery / Pickup</h5>
+        <small class="text-muted fs-11 d-block text-truncate">Order distribution across fulfillment modes</small>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-1 flex-shrink-0">
+      <button type="button" class="mode-icon-btn" (click)="isCollapsed = !isCollapsed"
+              [ngbTooltip]="isCollapsed ? 'Expand' : 'Collapse'"
+              [attr.aria-expanded]="!isCollapsed">
+        <iconify-icon [icon]="isCollapsed ? 'solar:alt-arrow-down-linear' : 'solar:alt-arrow-up-linear'" class="fs-14"></iconify-icon>
+      </button>
+
+      <button type="button" class="mode-icon-btn" (click)="refresh()"
+              ngbTooltip="Refresh" aria-label="Refresh Fulfillment Modes">
+        <iconify-icon icon="solar:restart-bold" class="fs-14" [class.spin-refresh]="isRefreshing"></iconify-icon>
+      </button>
+    </div>
+  </div>
+
+  @if (!isCollapsed) {
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <div class="mode-periods">
+        <button type="button" class="mode-period-pill"
+                [class.active]="selectedPeriod === 'Day'"
+                (click)="setPeriod('Day')">Day</button>
+        <button type="button" class="mode-period-pill"
+                [class.active]="selectedPeriod === 'Month'"
+                (click)="setPeriod('Month')">Month</button>
+        <button type="button" class="mode-period-pill"
+                [class.active]="selectedPeriod === 'Year'"
+                (click)="setPeriod('Year')">Year</button>
+      </div>
+
+      <select class="mode-select"
+              [(ngModel)]="selectedYear"
+              (ngModelChange)="updateModeStats()"
+              aria-label="Fulfillment Modes Year">
+        @for (y of availableYears; track y) {
+          <option [value]="y">{{ y }}</option>
+        }
+      </select>
+
+      @if (selectedPeriod !== 'Year') {
+        <select class="mode-select"
+                [(ngModel)]="selectedMonthIndex"
+                (ngModelChange)="updateModeStats()"
+                aria-label="Fulfillment Modes Month">
+          @for (m of monthsList; track m.value) {
+            <option [value]="m.value">{{ m.label }}</option>
+          }
+        </select>
+      }
+    </div>
+
+    <div class="row g-3 align-items-center my-auto">
+      <!-- Left: Donut Chart -->
+      <div class="col-sm-6 col-12">
+        @if (modeChart) {
+          <div class="py-1">
+            <apx-chart
+              [series]="modeChart.series!"
+              [chart]="modeChart.chart!"
+              [labels]="modeChart.labels!"
+              [colors]="modeChart.colors!"
+              [plotOptions]="modeChart.plotOptions!"
+              [legend]="modeChart.legend!"
+              [dataLabels]="modeChart.dataLabels!"
+              [tooltip]="modeChart.tooltip!">
+            </apx-chart>
+          </div>
+        }
+      </div>
+
+      <!-- Right: Mode Breakdown -->
+      <div class="col-sm-6 col-12">
+        <div class="d-flex flex-column gap-2.5">
+          @for (m of modeStats; track m.name) {
+            <div class="mode-row-card">
+              <div class="d-flex align-items-center justify-content-between mb-1.5">
+                <div class="d-flex align-items-center gap-2 min-w-0">
+                  <span class="d-inline-block rounded-circle flex-shrink-0"
+                        [style.backgroundColor]="m.color"
+                        style="width: 8px; height: 8px;"></span>
+                  <span class="fw-semibold text-dark fs-12.5 text-truncate">{{ m.name }}</span>
+                </div>
+                <span class="badge bg-white text-dark border fs-11 fw-bold">{{ m.percentage }}%</span>
+              </div>
+
+              <div class="progress mb-1.5" style="height: 6px; background-color: #e2e8f0;">
+                <div class="progress-bar rounded-pill" role="progressbar"
+                     [style.width.%]="m.percentage"
+                     [style.backgroundColor]="m.color"></div>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between fs-11 text-muted">
+                <span>Orders</span>
+                <span class="fw-bold text-dark font-jost">{{ m.count | number }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

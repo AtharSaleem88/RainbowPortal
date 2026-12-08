@@ -5,9 +5,15 @@ import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NgbModal, NgbModalModule, NgbPaginationModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
-import { MASTER_CATEGORIES, SUB_CATEGORIES, SubCategory, MasterCategory } from '../data';
+import { MASTER_CATEGORIES, SUB_CATEGORIES, SubCategory, SubCategoryDays, MasterCategory } from '../data';
 import { SubCategoryMetricsComponent } from './components/sub-category-metrics/sub-category-metrics.component';
 import { ThemedSelectComponent, ThemedSelectOption } from '../../products/themed-select/themed-select.component';
+import {
+  CATEGORY_ORDER_TYPE_OPTIONS,
+  GalleryImageOption,
+  generateCategorySeo,
+  getCategoryGalleryImages,
+} from '../category-form.helpers';
 
 @Component({
   selector: 'app-sub-category',
@@ -36,6 +42,17 @@ export class SubCategoryComponent implements OnInit {
   ];
   statusOptions: ThemedSelectOption[] = [
     { value: 'Active', label: 'Active' }, { value: 'Inactive', label: 'Inactive' },
+  ];
+  orderTypeOptions: ThemedSelectOption[] = CATEGORY_ORDER_TYPE_OPTIONS;
+  galleryImages: GalleryImageOption[] = getCategoryGalleryImages();
+  readonly weekDays: Array<{ key: keyof SubCategoryDays; label: string }> = [
+    { key: 'sunday', label: 'Sunday' },
+    { key: 'monday', label: 'Monday' },
+    { key: 'tuesday', label: 'Tuesday' },
+    { key: 'wednesday', label: 'Wednesday' },
+    { key: 'thursday', label: 'Thursday' },
+    { key: 'friday', label: 'Friday' },
+    { key: 'saturday', label: 'Saturday' },
   ];
   get categoryOptions(): ThemedSelectOption[] {
     return this.masterCategories.map(category => ({ value: category.id, label: category.name }));
@@ -82,12 +99,37 @@ export class SubCategoryComponent implements OnInit {
 
   // Add/Edit SubCategory Model
   modalMode: 'add' | 'edit' = 'add';
-  subCategoryForm: Partial<SubCategory> = {
+  showGallery = false;
+  selectedFileName = '';
+  imageWarning = '';
+  subCategoryForm: Partial<SubCategory> & { activeDays: SubCategoryDays } = {
     name: '',
     parentCategoryId: 'CAT-02',
     status: 'Active',
+    description: '',
+    metaTitle: '',
+    metaDescription: '',
+    priority: 1,
+    orderType: 'Delivery & Take-Away',
+    availableFrom: '00:00',
+    availableTo: '23:59',
+    appOnly: false,
+    customLabel: '',
+    activeDays: this.createDefaultDays(),
     image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=160&auto=format&fit=crop&q=80'
   };
+
+  private createDefaultDays(): SubCategoryDays {
+    return {
+      sunday: true,
+      monday: true,
+      tuesday: true,
+      wednesday: true,
+      thursday: true,
+      friday: true,
+      saturday: true,
+    };
+  }
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
@@ -245,47 +287,116 @@ export class SubCategoryComponent implements OnInit {
   // Modal Handlers
   openAddModal(content: any) {
     this.modalMode = 'add';
+    this.showGallery = false;
+    this.selectedFileName = '';
+    this.imageWarning = '';
     this.subCategoryForm = {
       name: '',
       parentCategoryId: this.selectedCategoryId !== 'all' ? this.selectedCategoryId : 'CAT-02',
       status: 'Active',
+      description: '',
+      metaTitle: '',
+      metaDescription: '',
+      priority: 1,
+      orderType: 'Delivery & Take-Away',
+      availableFrom: '00:00',
+      availableTo: '23:59',
+      appOnly: false,
+      customLabel: '',
+      activeDays: this.createDefaultDays(),
       image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=160&auto=format&fit=crop&q=80'
     };
-    this.modalService.open(content, { centered: true });
+    this.modalService.open(content, { size: 'lg', centered: true, scrollable: true, backdrop: 'static' });
   }
 
   openEditModal(sub: SubCategory, content: any) {
     this.modalMode = 'edit';
+    this.showGallery = false;
+    this.selectedFileName = '';
+    this.imageWarning = '';
     this.subCategoryForm = {
       id: sub.id,
       name: sub.name,
       parentCategoryId: sub.parentCategoryId,
       status: sub.status,
+      description: sub.description || '',
+      metaTitle: sub.metaTitle || '',
+      metaDescription: sub.metaDescription || '',
+      priority: sub.priority ?? 1,
+      orderType: sub.orderType || 'Delivery & Take-Away',
+      availableFrom: sub.availableFrom || '00:00',
+      availableTo: sub.availableTo || '23:59',
+      appOnly: !!sub.appOnly,
+      customLabel: sub.customLabel || '',
+      activeDays: sub.activeDays ? { ...sub.activeDays } : this.createDefaultDays(),
       image: sub.image
     };
-    this.modalService.open(content, { centered: true });
+    this.modalService.open(content, { size: 'lg', centered: true, scrollable: true, backdrop: 'static' });
+  }
+
+  generateAiSeo(): void {
+    const seo = generateCategorySeo(this.subCategoryForm.name, this.subCategoryForm.description);
+    this.subCategoryForm.metaTitle = seo.metaTitle;
+    this.subCategoryForm.metaDescription = seo.metaDescription;
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    this.selectedFileName = file.name;
+    this.imageWarning = file.size > 200 * 1024
+      ? 'Selected file exceeds 200 KB. Recommended max size is 200 KB (400x400 px).'
+      : '';
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        this.subCategoryForm.image = reader.result;
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  selectGalleryImage(item: GalleryImageOption): void {
+    this.subCategoryForm.image = item.url;
+    this.selectedFileName = `${item.label} (Gallery)`;
+    this.imageWarning = '';
+    this.showGallery = false;
   }
 
   saveSubCategory(modal: any) {
-    if (!this.subCategoryForm.name) {
+    if (!this.subCategoryForm.name?.trim()) {
       void showSaveValidation('Please enter a subcategory name.');
       return;
     }
     const parentCat = this.masterCategories.find(c => c.id === this.subCategoryForm.parentCategoryId);
     const parentName = parentCat ? parentCat.name : 'Master Department';
+    const trimmedName = this.subCategoryForm.name.trim();
 
     if (this.modalMode === 'add') {
       const newEntry: SubCategory = {
         id: `SUB-${Date.now().toString().slice(-4)}`,
-        name: this.subCategoryForm.name,
-        slug: this.subCategoryForm.name.toLowerCase().replace(/[^a-z0-9]/g, '-'),
+        name: trimmedName,
+        slug: trimmedName.toLowerCase().replace(/[^a-z0-9]/g, '-'),
         parentCategoryId: this.subCategoryForm.parentCategoryId || 'CAT-02',
         parentCategoryName: parentName,
         image: this.subCategoryForm.image || 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=160&auto=format&fit=crop&q=80',
         icon: 'solar:box-bold-duotone',
         subSubCategoryCount: 0,
         totalProducts: 0,
-        status: (this.subCategoryForm.status as 'Active' | 'Inactive') || 'Active'
+        status: (this.subCategoryForm.status as 'Active' | 'Inactive') || 'Active',
+        description: this.subCategoryForm.description || '',
+        metaTitle: this.subCategoryForm.metaTitle || '',
+        metaDescription: this.subCategoryForm.metaDescription || '',
+        priority: Number(this.subCategoryForm.priority) || 1,
+        orderType: this.subCategoryForm.orderType || 'Delivery & Take-Away',
+        availableFrom: this.subCategoryForm.availableFrom || '00:00',
+        availableTo: this.subCategoryForm.availableTo || '23:59',
+        appOnly: !!this.subCategoryForm.appOnly,
+        customLabel: this.subCategoryForm.customLabel || '',
+        activeDays: { ...this.subCategoryForm.activeDays },
       };
       this.allSubCategories.unshift(newEntry);
       void showSaveSuccess(`Subcategory "${newEntry.name}" created successfully`);
@@ -294,14 +405,24 @@ export class SubCategoryComponent implements OnInit {
       if (index !== -1) {
         this.allSubCategories[index] = {
           ...this.allSubCategories[index],
-          name: this.subCategoryForm.name,
-          slug: this.subCategoryForm.name.toLowerCase().replace(/[^a-z0-9]/g, '-'),
+          name: trimmedName,
+          slug: trimmedName.toLowerCase().replace(/[^a-z0-9]/g, '-'),
           parentCategoryId: this.subCategoryForm.parentCategoryId || this.allSubCategories[index].parentCategoryId,
           parentCategoryName: parentName,
           image: this.subCategoryForm.image || this.allSubCategories[index].image,
-          status: (this.subCategoryForm.status as 'Active' | 'Inactive') || 'Active'
+          status: (this.subCategoryForm.status as 'Active' | 'Inactive') || 'Active',
+          description: this.subCategoryForm.description || '',
+          metaTitle: this.subCategoryForm.metaTitle || '',
+          metaDescription: this.subCategoryForm.metaDescription || '',
+          priority: Number(this.subCategoryForm.priority) || 1,
+          orderType: this.subCategoryForm.orderType || 'Delivery & Take-Away',
+          availableFrom: this.subCategoryForm.availableFrom || '00:00',
+          availableTo: this.subCategoryForm.availableTo || '23:59',
+          appOnly: !!this.subCategoryForm.appOnly,
+          customLabel: this.subCategoryForm.customLabel || '',
+          activeDays: { ...this.subCategoryForm.activeDays },
         };
-        void showSaveSuccess(`Subcategory "${this.subCategoryForm.name}" updated successfully`);
+        void showSaveSuccess(`Subcategory "${trimmedName}" updated successfully`);
       }
     }
 

@@ -1,0 +1,273 @@
+@if (expandedCard !== null) {
+<div class="trend-backdrop" (click)="expandedCard = null"></div>
+}
+
+<div class="d-flex align-items-center justify-content-between mb-2.5 px-1 dashboard-section-heading">
+  <span class="section-label">Order Trends &amp; Geographic HeatMap</span>
+</div>
+
+<div class="row g-3 mb-4 dashboard-operations-row align-items-stretch">
+  <!-- ========================================================
+       Col 1: Order Trend
+       ======================================================== -->
+  <div class="col-xl-4 col-md-6 col-12 d-flex">
+    <div class="op-card w-100 d-flex flex-column trend-card"
+      [class.trend-card-expanded]="expandedCard === 'orderTrend'">
+      <div class="trend-card-header">
+        <div class="trend-card-title-wrap">
+          <div class="trend-card-icon" style="background: rgba(46, 49, 146, 0.08); color: #0351bd;">
+            <iconify-icon icon="solar:chart-2-bold" class="fs-16"></iconify-icon>
+          </div>
+          <h5 class="fw-bold text-dark mb-0 fs-15 font-jost">Order Trend</h5>
+        </div>
+
+        <div class="trend-card-actions">
+          <button type="button" class="trend-icon-btn" (click)="exportOrderTrendCsv()" ngbTooltip="Export CSV"
+            aria-label="Export Order Trend CSV">
+            <iconify-icon icon="solar:download-linear" class="fs-14"></iconify-icon>
+          </button>
+          <button type="button" class="trend-icon-btn" (click)="orderTrendCollapsed = !orderTrendCollapsed"
+            [ngbTooltip]="orderTrendCollapsed ? 'Expand' : 'Collapse'" [attr.aria-expanded]="!orderTrendCollapsed">
+            <iconify-icon [icon]="orderTrendCollapsed ? 'solar:alt-arrow-down-linear' : 'solar:alt-arrow-up-linear'"
+              class="fs-14"></iconify-icon>
+          </button>
+          <button type="button" class="trend-icon-btn" (click)="toggleExpand('orderTrend')"
+            [ngbTooltip]="expandedCard === 'orderTrend' ? 'Exit Fullscreen' : 'Fullscreen'">
+            <iconify-icon
+              [icon]="expandedCard === 'orderTrend' ? 'solar:minimize-square-linear' : 'solar:maximize-square-linear'"
+              class="fs-14"></iconify-icon>
+          </button>
+          <button type="button" class="trend-icon-btn" (click)="refreshCard('orderTrend')" ngbTooltip="Refresh"
+            aria-label="Refresh Order Trend">
+            <iconify-icon icon="solar:restart-bold" class="fs-14"
+              [class.spin-refresh]="refreshingCard === 'orderTrend'"></iconify-icon>
+          </button>
+        </div>
+      </div>
+
+      @if (!orderTrendCollapsed) {
+      <div class="trend-controls-row">
+        <div class="trend-periods">
+          <button type="button" class="trend-period-pill" [class.active]="orderTrendPeriod === 'Day'"
+            (click)="setOrderTrendPeriod('Day')">Day</button>
+          <button type="button" class="trend-period-pill" [class.active]="orderTrendPeriod === 'Month'"
+            (click)="setOrderTrendPeriod('Month')">Month</button>
+          <button type="button" class="trend-period-pill" [class.active]="orderTrendPeriod === 'Year'"
+            (click)="setOrderTrendPeriod('Year')">Year</button>
+        </div>
+
+        <select class="trend-select trend-select-year" [(ngModel)]="orderTrendYear"
+          (ngModelChange)="onOrderTrendFilterChange()" aria-label="Order Trend Year">
+          @for (y of availableYears; track y) {
+          <option [value]="y">{{ y }}</option>
+          }
+        </select>
+
+        @if (orderTrendPeriod !== 'Year') {
+        <select class="trend-select trend-select-month" [(ngModel)]="orderTrendMonthIndex"
+          (ngModelChange)="onOrderTrendFilterChange()" aria-label="Order Trend Month">
+          @for (m of monthsList; track m.value) {
+          <option [value]="m.value">{{ m.label }}</option>
+          }
+        </select>
+        }
+      </div>
+
+      @if (orderTrendChart) {
+      <div class="trend-chart-wrap">
+        <apx-chart [series]="orderTrendChart.series!" [chart]="orderTrendChart.chart!"
+          [colors]="orderTrendChart.colors!" [stroke]="orderTrendChart.stroke!"
+          [dataLabels]="orderTrendChart.dataLabels!" [markers]="orderTrendChart.markers!"
+          [xaxis]="orderTrendChart.xaxis!" [yaxis]="orderTrendChart.yaxis!" [grid]="orderTrendChart.grid!"
+          [legend]="orderTrendChart.legend!" [tooltip]="orderTrendChart.tooltip!">
+        </apx-chart>
+      </div>
+      }
+      }
+    </div>
+  </div>
+
+  <!-- ========================================================
+       Col 2: Rejected Order Trend
+       ======================================================== -->
+  <div class="col-xl-4 col-md-6 col-12 d-flex">
+    <div class="op-card w-100 d-flex flex-column trend-card"
+      [class.trend-card-expanded]="expandedCard === 'rejectedTrend'">
+      <div class="trend-card-header">
+        <div class="trend-card-title-wrap">
+          <div class="trend-card-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">
+            <iconify-icon icon="solar:danger-triangle-bold-duotone" class="fs-16"></iconify-icon>
+          </div>
+          <h5 class="fw-bold text-dark mb-0 fs-15 font-jost">Rejected Order Trend</h5>
+        </div>
+
+        <div class="trend-card-actions">
+          <button type="button" class="trend-icon-btn" (click)="exportRejectedTrendCsv()" ngbTooltip="Export CSV"
+            aria-label="Export Rejected Order Trend CSV">
+            <iconify-icon icon="solar:download-linear" class="fs-14"></iconify-icon>
+          </button>
+          <button type="button" class="trend-icon-btn" (click)="rejectedTrendCollapsed = !rejectedTrendCollapsed"
+            [ngbTooltip]="rejectedTrendCollapsed ? 'Expand' : 'Collapse'"
+            [attr.aria-expanded]="!rejectedTrendCollapsed">
+            <iconify-icon [icon]="rejectedTrendCollapsed ? 'solar:alt-arrow-down-linear' : 'solar:alt-arrow-up-linear'"
+              class="fs-14"></iconify-icon>
+          </button>
+          <button type="button" class="trend-icon-btn" (click)="toggleExpand('rejectedTrend')"
+            [ngbTooltip]="expandedCard === 'rejectedTrend' ? 'Exit Fullscreen' : 'Fullscreen'">
+            <iconify-icon
+              [icon]="expandedCard === 'rejectedTrend' ? 'solar:minimize-square-linear' : 'solar:maximize-square-linear'"
+              class="fs-14"></iconify-icon>
+          </button>
+          <button type="button" class="trend-icon-btn" (click)="refreshCard('rejectedTrend')" ngbTooltip="Refresh"
+            aria-label="Refresh Rejected Order Trend">
+            <iconify-icon icon="solar:restart-bold" class="fs-14"
+              [class.spin-refresh]="refreshingCard === 'rejectedTrend'"></iconify-icon>
+          </button>
+        </div>
+      </div>
+
+      @if (!rejectedTrendCollapsed) {
+      <div class="trend-controls-row">
+        <div class="trend-periods">
+          <button type="button" class="trend-period-pill" [class.active]="rejectedTrendPeriod === 'Day'"
+            (click)="setRejectedTrendPeriod('Day')">Day</button>
+          <button type="button" class="trend-period-pill" [class.active]="rejectedTrendPeriod === 'Month'"
+            (click)="setRejectedTrendPeriod('Month')">Month</button>
+          <button type="button" class="trend-period-pill" [class.active]="rejectedTrendPeriod === 'Year'"
+            (click)="setRejectedTrendPeriod('Year')">Year</button>
+        </div>
+
+        <select class="trend-select trend-select-year" [(ngModel)]="rejectedTrendYear"
+          (ngModelChange)="onRejectedTrendFilterChange()" aria-label="Rejected Trend Year">
+          @for (y of availableYears; track y) {
+          <option [value]="y">{{ y }}</option>
+          }
+        </select>
+
+        @if (rejectedTrendPeriod !== 'Year') {
+        <select class="trend-select trend-select-month" [(ngModel)]="rejectedTrendMonthIndex"
+          (ngModelChange)="onRejectedTrendFilterChange()" aria-label="Rejected Trend Month">
+          @for (m of monthsList; track m.value) {
+          <option [value]="m.value">{{ m.label }}</option>
+          }
+        </select>
+        }
+      </div>
+
+      @if (rejectedTrendChart) {
+      <div class="trend-chart-wrap">
+        <apx-chart [series]="rejectedTrendChart.series!" [chart]="rejectedTrendChart.chart!"
+          [colors]="rejectedTrendChart.colors!" [stroke]="rejectedTrendChart.stroke!" [fill]="rejectedTrendChart.fill!"
+          [dataLabels]="rejectedTrendChart.dataLabels!" [markers]="rejectedTrendChart.markers!"
+          [xaxis]="rejectedTrendChart.xaxis!" [yaxis]="rejectedTrendChart.yaxis!" [grid]="rejectedTrendChart.grid!"
+          [tooltip]="rejectedTrendChart.tooltip!">
+        </apx-chart>
+      </div>
+      }
+      }
+    </div>
+  </div>
+
+  <!-- ========================================================
+       Col 3: Order HeatMap (Interactive Dummy Map)
+       ======================================================== -->
+  <div class="col-xl-4 col-md-12 col-12 d-flex">
+    <div class="op-card w-100 d-flex flex-column trend-card" [class.trend-card-expanded]="expandedCard === 'heatMap'">
+      <div class="trend-card-header">
+        <div class="trend-card-title-wrap">
+          <div class="trend-card-icon" style="background: rgba(37, 170, 225, 0.1); color: #25aae1;">
+            <iconify-icon icon="solar:map-point-bold-duotone" class="fs-16"></iconify-icon>
+          </div>
+          <h5 class="fw-bold text-dark mb-0 fs-15 font-jost">Order HeatMap</h5>
+        </div>
+
+        <div class="trend-card-actions">
+          <button type="button" class="trend-icon-btn" (click)="heatMapCollapsed = !heatMapCollapsed"
+            [ngbTooltip]="heatMapCollapsed ? 'Expand' : 'Collapse'" [attr.aria-expanded]="!heatMapCollapsed">
+            <iconify-icon [icon]="heatMapCollapsed ? 'solar:alt-arrow-down-linear' : 'solar:alt-arrow-up-linear'"
+              class="fs-14"></iconify-icon>
+          </button>
+          <button type="button" class="trend-icon-btn" (click)="toggleExpand('heatMap')"
+            [ngbTooltip]="expandedCard === 'heatMap' ? 'Exit Fullscreen' : 'Fullscreen'">
+            <iconify-icon
+              [icon]="expandedCard === 'heatMap' ? 'solar:minimize-square-linear' : 'solar:maximize-square-linear'"
+              class="fs-14"></iconify-icon>
+          </button>
+          <button type="button" class="trend-icon-btn" (click)="refreshCard('heatMap')" ngbTooltip="Refresh"
+            aria-label="Refresh Order HeatMap">
+            <iconify-icon icon="solar:restart-bold" class="fs-14"
+              [class.spin-refresh]="refreshingCard === 'heatMap'"></iconify-icon>
+          </button>
+        </div>
+      </div>
+
+      @if (!heatMapCollapsed) {
+      <div class="trend-controls-row">
+        <div class="trend-periods">
+          <button type="button" class="trend-period-pill" [class.active]="mapFocusRegion === 'all'"
+            (click)="focusRegion('all')">All</button>
+          <button type="button" class="trend-period-pill" [class.active]="mapFocusRegion === 'lahore'"
+            (click)="focusRegion('lahore')">Lahore</button>
+          <button type="button" class="trend-period-pill" [class.active]="mapFocusRegion === 'sheikhupura'"
+            (click)="focusRegion('sheikhupura')">Sheikhupura</button>
+        </div>
+
+        <select class="trend-select trend-select-month ms-auto" [(ngModel)]="heatMapMonthIndex"
+          (ngModelChange)="updateHeatMapHotspots()" aria-label="Order HeatMap Month">
+          @for (m of monthsList; track m.value) {
+          <option [value]="m.value">{{ m.label }} 2026</option>
+          }
+        </select>
+      </div>
+
+      <div #mapViewport class="heatmap-geo-viewport flex-grow-1" [class.is-dragging]="isDraggingMap"
+        (mousedown)="onMapPointerDown($event)" (touchstart)="onMapTouchStart($event)"
+        (touchmove)="onMapTouchMove($event)" (touchend)="onMapTouchEnd()" (wheel)="onMapWheel($event)">
+
+        <div class="heatmap-map-canvas" [style.transform]="mapTransform">
+          <img src="./assets/images/lahore-order-heatmap.jpg" alt="Lahore Regional Order HeatMap"
+            class="heatmap-map-img" draggable="false" />
+
+          @for (spot of mapHotspots; track spot.id) {
+          <div class="heatmap-hotspot" [class.active]="activeHotspotId === spot.id" [style.left.%]="spot.xPct"
+            [style.top.%]="spot.yPct" (mouseenter)="activeHotspotId = spot.id" (mouseleave)="activeHotspotId = null"
+            (click)="focusHotspot(spot, $event)">
+            <div class="heatmap-aura" [style.width.px]="spot.auraSize" [style.height.px]="spot.auraSize"></div>
+            <span class="heatmap-cluster-badge" [class.high]="spot.orders >= 1000" [class.medium]="spot.orders < 1000"
+              [style.transform]="'scale(' + (1 / mapZoomScale) + ')'">
+              {{ spot.orders | number }}
+            </span>
+
+            @if (activeHotspotId === spot.id) {
+            <div class="heatmap-tooltip-card" [class.flip-down]="spot.yPct < 58" [class.edge-left]="spot.xPct < 30"
+              [class.edge-right]="spot.xPct > 70"
+              [style.transform]="(spot.xPct >= 30 && spot.xPct <= 70 ? 'translateX(-50%) ' : '') + 'scale(' + (1 / mapZoomScale) + ')'">
+              <div class="fw-bold text-dark fs-12 mb-0.5">{{ spot.name }}</div>
+              <div class="text-muted fs-11">{{ spot.city }} &bull; {{ spot.branchesCount }} {{ spot.branchesCount === 1
+                ? 'Branch' : 'Branches' }}</div>
+              <div class="mt-1 pt-1 border-top d-flex align-items-center justify-content-between fs-11">
+                <span class="text-muted">Orders</span>
+                <span class="fw-bold text-primary">{{ spot.orders | number }}</span>
+              </div>
+            </div>
+            }
+          </div>
+          }
+        </div>
+
+        <!-- Zoom Controls (+ / -) -->
+        <div class="heatmap-zoom-controls" (mousedown)="$event.stopPropagation()"
+          (touchstart)="$event.stopPropagation()">
+          <button type="button" (click)="zoomIn()" [disabled]="mapZoomScale >= 2.2" title="Zoom in">+</button>
+          <button type="button" (click)="zoomOut()" [disabled]="mapZoomScale <= 1" title="Zoom out">&minus;</button>
+        </div>
+
+        <div class="heatmap-legend-badge">
+          <span><span class="legend-dot high"></span>High</span>
+          <span><span class="legend-dot med"></span>Normal</span>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</div>

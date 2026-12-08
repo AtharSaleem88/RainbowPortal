@@ -6,6 +6,8 @@ import { FormsModule } from '@angular/forms';
 import { NgbDropdownModule, NgbModal, NgbModalModule, NgbPaginationModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { CustomerCoupon, RAINBOW_COUPONS } from './data';
 import { RAINBOW_BRANCH_OPTIONS, BranchOption } from '../../promotions/data';
+import { SUB_CATEGORIES, SUB_SUB_CATEGORIES } from '../../category/data';
+import { ProductList } from '../../products/data';
 import { CouponMetricsComponent } from './components/coupon-metrics/coupon-metrics.component';
 import { ThemedNativeSelectDirective } from '../../products/themed-select/themed-native-select.directive';
 
@@ -31,6 +33,14 @@ export class CouponsListComponent implements OnInit {
   title = 'Customer Coupons & Vouchers';
   coupons: CustomerCoupon[] = RAINBOW_COUPONS;
   branches: BranchOption[] = RAINBOW_BRANCH_OPTIONS;
+  subCategoryOptions: string[] = SUB_CATEGORIES.map(s => s.name);
+  subSubCategoryOptions: string[] = SUB_SUB_CATEGORIES.map(s => s.name);
+  freeProductOptions: string[] = ProductList.map(p => p.name);
+  paymentMethodOptions: string[] = ['Cash on Delivery', 'Card / Online', 'JazzCash / Easypaisa', 'Wallet'];
+  cityOptions: string[] = ['All Cities', 'Karachi', 'Lahore', 'Islamabad', 'Rawalpindi'];
+  orderTypeOptions: string[] = ['All Order Types', 'Delivery & Take-Away', 'Delivery Only', 'Take-Away Only'];
+  validSourceOptions: string[] = ['All Sources', 'Rainbow App', 'Rainbow Web', 'Foodpanda'];
+  dayOptions: string[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   // Responsive row expand state (mobile child rows)
   expandedRowIds = new Set<string>();
@@ -209,6 +219,24 @@ export class CouponsListComponent implements OnInit {
       discountValue: 15,
       maxDiscountCap: 600,
       minCartValue: 2500,
+      bulkPromoCodes: false,
+      openingHour: 0,
+      closingHour: 23,
+      forFirstOrderOnly: false,
+      freeDelivery: false,
+      applicableWithOtherDiscounts: false,
+      showInApp: true,
+      forSpecificCustomers: false,
+      allowedEmailDomains: '',
+      restrictedPaymentMethods: [],
+      searchCity: 'All Cities',
+      applicableSubCategory: 'All Sub Category(s)',
+      applicableSubSubCategory: 'All Sub Sub Category(s)',
+      freeProductName: '',
+      orderType: 'All Order Types',
+      appWebOnly: 'Both',
+      validSource: 'All Sources',
+      validDays: [...this.dayOptions],
       customerSegment: 'All Customers',
       branchSelection: 'all',
       targetBranchIds: [],
@@ -226,17 +254,51 @@ export class CouponsListComponent implements OnInit {
       this.selectedBranchMap[b.id] = true;
     }
 
-    this.activeModalRef = this.modalService.open(content, { size: 'lg', centered: true, backdrop: 'static' });
+    this.activeModalRef = this.modalService.open(content, { size: 'lg', centered: true, scrollable: true, backdrop: 'static' });
   }
 
   openEditModal(c: CustomerCoupon, content: any) {
     this.isEditing = true;
-    this.formCoupon = { ...c };
+    this.formCoupon = {
+      ...c,
+      bulkPromoCodes: !!c.bulkPromoCodes,
+      openingHour: c.openingHour ?? 0,
+      closingHour: c.closingHour ?? 23,
+      forFirstOrderOnly: !!c.forFirstOrderOnly,
+      freeDelivery: c.freeDelivery ?? (c.discountType === 'free_delivery'),
+      applicableWithOtherDiscounts: !!c.applicableWithOtherDiscounts,
+      showInApp: c.showInApp ?? true,
+      forSpecificCustomers: !!c.forSpecificCustomers,
+      allowedEmailDomains: c.allowedEmailDomains || '',
+      restrictedPaymentMethods: [...(c.restrictedPaymentMethods || [])],
+      searchCity: c.searchCity || 'All Cities',
+      applicableSubCategory: c.applicableSubCategory || 'All Sub Category(s)',
+      applicableSubSubCategory: c.applicableSubSubCategory || 'All Sub Sub Category(s)',
+      freeProductName: c.freeProductName || '',
+      orderType: c.orderType || 'All Order Types',
+      appWebOnly: c.appWebOnly || 'Both',
+      validSource: c.validSource || 'All Sources',
+      validDays: c.validDays && c.validDays.length > 0 ? [...c.validDays] : [...this.dayOptions],
+    };
     this.selectedBranchMap = {};
     for (const b of this.branches) {
       this.selectedBranchMap[b.id] = c.branchSelection === 'all' || c.targetBranchIds.includes(b.id);
     }
-    this.activeModalRef = this.modalService.open(content, { size: 'lg', centered: true, backdrop: 'static' });
+    this.activeModalRef = this.modalService.open(content, { size: 'lg', centered: true, scrollable: true, backdrop: 'static' });
+  }
+
+  togglePaymentMethod(method: string): void {
+    const list = this.formCoupon.restrictedPaymentMethods || [];
+    this.formCoupon.restrictedPaymentMethods = list.includes(method)
+      ? list.filter(m => m !== method)
+      : [...list, method];
+  }
+
+  toggleValidDay(day: string): void {
+    const list = this.formCoupon.validDays || [];
+    this.formCoupon.validDays = list.includes(day)
+      ? list.filter(d => d !== day)
+      : [...list, day];
   }
 
   selectAllBranches(select: boolean) {
@@ -248,6 +310,13 @@ export class CouponsListComponent implements OnInit {
   saveCoupon() {
     if (!this.formCoupon.code?.trim()) {
       void showSaveValidation('Please enter a coupon code.');
+      return;
+    }
+    if (
+      this.formCoupon.discountType === 'fixed_amount' &&
+      Number(this.formCoupon.minCartValue || 0) <= Number(this.formCoupon.discountValue || 0)
+    ) {
+      void showSaveValidation('In case of flat discount, minimum order amount must be greater than the discount amount.');
       return;
     }
 
@@ -298,6 +367,24 @@ export class CouponsListComponent implements OnInit {
         discountValue: Number(this.formCoupon.discountValue) || 10,
         maxDiscountCap: this.formCoupon.maxDiscountCap ? Number(this.formCoupon.maxDiscountCap) : undefined,
         minCartValue: Number(this.formCoupon.minCartValue) || 1500,
+        bulkPromoCodes: !!this.formCoupon.bulkPromoCodes,
+        openingHour: Number(this.formCoupon.openingHour ?? 0),
+        closingHour: Number(this.formCoupon.closingHour ?? 23),
+        forFirstOrderOnly: !!this.formCoupon.forFirstOrderOnly,
+        freeDelivery: !!this.formCoupon.freeDelivery,
+        applicableWithOtherDiscounts: !!this.formCoupon.applicableWithOtherDiscounts,
+        showInApp: this.formCoupon.showInApp ?? true,
+        forSpecificCustomers: !!this.formCoupon.forSpecificCustomers,
+        allowedEmailDomains: this.formCoupon.allowedEmailDomains || '',
+        restrictedPaymentMethods: [...(this.formCoupon.restrictedPaymentMethods || [])],
+        searchCity: this.formCoupon.searchCity || 'All Cities',
+        applicableSubCategory: this.formCoupon.applicableSubCategory || 'All Sub Category(s)',
+        applicableSubSubCategory: this.formCoupon.applicableSubSubCategory || 'All Sub Sub Category(s)',
+        freeProductName: this.formCoupon.freeProductName || '',
+        orderType: this.formCoupon.orderType || 'All Order Types',
+        appWebOnly: (this.formCoupon.appWebOnly as any) || 'Both',
+        validSource: this.formCoupon.validSource || 'All Sources',
+        validDays: [...(this.formCoupon.validDays || this.dayOptions)],
         customerSegment: (this.formCoupon.customerSegment as any) || 'All Customers',
         branchSelection: this.formCoupon.branchSelection as any,
         targetBranchIds: targetedIds,

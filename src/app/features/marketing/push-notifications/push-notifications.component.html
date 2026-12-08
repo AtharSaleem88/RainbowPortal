@@ -25,11 +25,12 @@
      Operational Feedback Toast Alert
      ======================================================== -->
 @if (actionFeedback) {
-  <div class="alert alert-dismissible fade show d-flex align-items-center gap-2 py-2 px-3 mb-4 border fs-12 shadow-sm alert-success border-success-subtle bg-success-subtle text-success">
-    <iconify-icon icon="solar:check-circle-bold" class="fs-16 flex-shrink-0"></iconify-icon>
-    <div class="flex-grow-1 fw-medium">{{ actionFeedback }}</div>
-    <button type="button" class="btn-close p-2 fs-10" (click)="actionFeedback = null"></button>
-  </div>
+<div
+  class="alert alert-dismissible fade show d-flex align-items-center gap-2 py-2 px-3 mb-4 border fs-12 shadow-sm alert-success border-success-subtle bg-success-subtle text-success">
+  <iconify-icon icon="solar:check-circle-bold" class="fs-16 flex-shrink-0"></iconify-icon>
+  <div class="flex-grow-1 fw-medium">{{ actionFeedback }}</div>
+  <button type="button" class="btn-close p-2 fs-10" (click)="actionFeedback = null"></button>
+</div>
 }
 
 <!-- ========================================================
@@ -124,7 +125,8 @@
       <div class="row g-3">
         <!-- All Customers -->
         <div class="col-6 col-md-3">
-          <div class="audience-option-card" [class.selected]="formTargetType === 'all'" (click)="formTargetType = 'all'" role="button">
+          <div class="audience-option-card" [class.selected]="formTargetType === 'all'" (click)="formTargetType = 'all'"
+            role="button">
             <div class="d-flex align-items-center gap-2 mb-1">
               <iconify-icon icon="solar:users-group-two-rounded-bold" class="fs-18 text-primary"></iconify-icon>
               <span class="fw-bold fs-12 text-dark">All Users</span>
@@ -135,7 +137,8 @@
 
         <!-- Branch Customers -->
         <div class="col-6 col-md-3">
-          <div class="audience-option-card" [class.selected]="formTargetType === 'branch'" (click)="formTargetType = 'branch'" role="button">
+          <div class="audience-option-card" [class.selected]="formTargetType === 'branch'"
+            (click)="formTargetType = 'branch'" role="button">
             <div class="d-flex align-items-center gap-2 mb-1">
               <iconify-icon icon="solar:shop-2-bold" class="fs-18 text-success"></iconify-icon>
               <span class="fw-bold fs-12 text-dark">Branch Specific</span>
@@ -146,7 +149,8 @@
 
         <!-- Customer Segment -->
         <div class="col-6 col-md-3">
-          <div class="audience-option-card" [class.selected]="formTargetType === 'segment'" (click)="formTargetType = 'segment'" role="button">
+          <div class="audience-option-card" [class.selected]="formTargetType === 'segment'"
+            (click)="formTargetType = 'segment'" role="button">
             <div class="d-flex align-items-center gap-2 mb-1">
               <iconify-icon icon="solar:pie-chart-2-bold" class="fs-18 text-warning"></iconify-icon>
               <span class="fw-bold fs-12 text-dark">Smart Segment</span>
@@ -157,7 +161,8 @@
 
         <!-- Individual Customer -->
         <div class="col-6 col-md-3">
-          <div class="audience-option-card" [class.selected]="formTargetType === 'individual'" (click)="formTargetType = 'individual'" role="button">
+          <div class="audience-option-card" [class.selected]="formTargetType === 'individual'"
+            (click)="formTargetType = 'individual'" role="button">
             <div class="d-flex align-items-center gap-2 mb-1">
               <iconify-icon icon="solar:user-bold" class="fs-18 text-info"></iconify-icon>
               <span class="fw-bold fs-12 text-dark">Individual Shopper</span>
@@ -192,10 +197,8 @@
         <label class="form-label fw-semibold fs-12 text-dark mb-2">Search &amp; Select Individual Customer</label>
         <div class="row g-3 align-items-center mb-3">
           <div class="col-md-5">
-            <input type="text"
-                   class="form-control form-control-sleek"
-                   [(ngModel)]="formCustomerSearch"
-                   placeholder="Search by name, phone or code...">
+            <input type="text" class="form-control form-control-sleek" [(ngModel)]="formCustomerSearch"
+              placeholder="Search by name, phone or code...">
           </div>
           <div class="col-md-7">
             <select appThemedDropdown class="form-select form-control-sleek" [(ngModel)]="formTargetCustomerId">
@@ -208,15 +211,19 @@
         </div>
 
         <!-- Selected Customer Profile Card with Left-Side Wallet -->
-        <div *ngIf="selectedCustomerDetail" class="p-3 rounded-3" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+        <div *ngIf="selectedCustomerDetail" class="p-3 rounded-3"
+          style="background: #f8fafc; border: 1px solid #e2e8f0;">
           <div class="row g-3 align-items-center">
             <!-- Left: Wallet Block -->
             <div class="col-sm-auto col-12">
-              <div class="d-flex align-items-center gap-3 p-2 px-3 rounded-2" style="background: #eef2ff; border: 1px solid #c7d2fe; min-width: 170px;">
+              <div class="d-flex align-items-center gap-3 p-2 px-3 rounded-2"
+                style="background: #eef2ff; border: 1px solid #c7d2fe; min-width: 170px;">
                 <iconify-icon icon="solar:wallet-money-bold" class="fs-22 text-primary"></iconify-icon>
                 <div>
-                  <div class="text-muted fs-10 text-uppercase fw-semibold" style="letter-spacing: 0.5px;">Wallet Balance</div>
-                  <div class="fw-bold text-dark fs-14">Rs. {{ (selectedCustomerDetail.walletBalance | number) || '0' }}</div>
+                  <div class="text-muted fs-10 text-uppercase fw-semibold" style="letter-spacing: 0.5px;">Wallet Balance
+                  </div>
+                  <div class="fw-bold text-dark fs-14">Rs. {{ (selectedCustomerDetail.walletBalance | number) || '0' }}
+                  </div>
                 </div>
               </div>
             </div>
@@ -225,12 +232,16 @@
             <div class="col">
               <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
                 <span class="fw-bold text-dark fs-13">{{ selectedCustomerDetail.name }}</span>
-                <span class="badge bg-light text-muted border fs-10 font-monospace">{{ selectedCustomerDetail.customerCode || selectedCustomerDetail.id }}</span>
+                <span class="badge bg-light text-muted border fs-10 font-monospace">{{
+                  selectedCustomerDetail.customerCode || selectedCustomerDetail.id }}</span>
               </div>
               <div class="d-flex align-items-center gap-3 text-muted fs-11 flex-wrap">
-                <span><iconify-icon icon="solar:phone-bold" class="align-middle me-1 text-primary"></iconify-icon>{{ selectedCustomerDetail.phone }}</span>
-                <span><iconify-icon icon="solar:shop-2-bold" class="align-middle me-1 text-success"></iconify-icon>{{ selectedCustomerDetail.preferredBranch }}</span>
-                <span *ngIf="selectedCustomerDetail.email"><iconify-icon icon="solar:letter-bold" class="align-middle me-1 text-muted"></iconify-icon>{{ selectedCustomerDetail.email }}</span>
+                <span><iconify-icon icon="solar:phone-bold" class="align-middle me-1 text-primary"></iconify-icon>{{
+                  selectedCustomerDetail.phone }}</span>
+                <span><iconify-icon icon="solar:shop-2-bold" class="align-middle me-1 text-success"></iconify-icon>{{
+                  selectedCustomerDetail.preferredBranch }}</span>
+                <span *ngIf="selectedCustomerDetail.email"><iconify-icon icon="solar:letter-bold"
+                    class="align-middle me-1 text-muted"></iconify-icon>{{ selectedCustomerDetail.email }}</span>
               </div>
             </div>
           </div>
@@ -252,7 +263,8 @@
       <!-- Title with Emoji bar -->
       <div class="mb-3">
         <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
-          <label class="form-label fw-semibold text-dark fs-12 mb-0">Notification Title <span class="text-danger">*</span></label>
+          <label class="form-label fw-semibold text-dark fs-12 mb-0">Notification Title <span
+              class="text-danger">*</span></label>
           <!-- Emoji quick buttons -->
           <div class="emoji-toolbar">
             <span class="text-muted fs-11">Quick Emoji:</span>
@@ -265,23 +277,20 @@
             <button type="button" class="emoji-chip" (click)="addEmoji('🎉')" title="Celebration">🎉</button>
           </div>
         </div>
-        <input type="text"
-               class="form-control form-control-sleek"
-               [(ngModel)]="formTitle"
-               placeholder="e.g. ⚡ Flash Weekend Super Savers at Rainbow!">
+        <input type="text" class="form-control form-control-sleek" [(ngModel)]="formTitle"
+          placeholder="e.g. ⚡ Flash Weekend Super Savers at Rainbow!">
       </div>
 
       <!-- Message Body -->
       <div>
         <div class="d-flex align-items-center justify-content-between mb-2">
-          <label class="form-label fw-semibold text-dark fs-12 mb-0">Notification Message / Body <span class="text-danger">*</span></label>
-          <span class="fs-11" [ngClass]="formMessage.length > 220 ? 'text-danger fw-semibold' : 'text-muted'">{{ formMessage.length }} / 250 characters</span>
+          <label class="form-label fw-semibold text-dark fs-12 mb-0">Notification Message / Body <span
+              class="text-danger">*</span></label>
+          <span class="fs-11" [ngClass]="formMessage.length > 220 ? 'text-danger fw-semibold' : 'text-muted'">{{
+            formMessage.length }} / 250 characters</span>
         </div>
-        <textarea class="form-control form-control-sleek"
-                  rows="3"
-                  [(ngModel)]="formMessage"
-                  maxlength="250"
-                  placeholder="Type the message that will pop up on customer mobile screens..."></textarea>
+        <textarea class="form-control form-control-sleek" rows="3" [(ngModel)]="formMessage" maxlength="250"
+          placeholder="Type the message that will pop up on customer mobile screens..."></textarea>
       </div>
     </div>
 
@@ -299,9 +308,11 @@
       <div class="row g-3">
         <!-- Option 1: Broadcast Live Now -->
         <div class="col-12 col-md-6">
-          <div class="timing-option-card" [class.selected]="formTiming === 'immediate'" (click)="formTiming = 'immediate'" role="button">
+          <div class="timing-option-card" [class.selected]="formTiming === 'immediate'"
+            (click)="formTiming = 'immediate'" role="button">
             <div class="d-flex align-items-center gap-3">
-              <div class="timing-icon-box" [ngClass]="formTiming === 'immediate' ? 'bg-primary text-white' : 'bg-light text-muted'">
+              <div class="timing-icon-box"
+                [ngClass]="formTiming === 'immediate' ? 'bg-primary text-white' : 'bg-light text-muted'">
                 <iconify-icon icon="solar:bolt-bold" class="fs-20"></iconify-icon>
               </div>
               <div>
@@ -314,9 +325,11 @@
 
         <!-- Option 2: Schedule for Later -->
         <div class="col-12 col-md-6">
-          <div class="timing-option-card" [class.selected]="formTiming === 'scheduled'" (click)="formTiming = 'scheduled'" role="button">
+          <div class="timing-option-card" [class.selected]="formTiming === 'scheduled'"
+            (click)="formTiming = 'scheduled'" role="button">
             <div class="d-flex align-items-center gap-3">
-              <div class="timing-icon-box" [ngClass]="formTiming === 'scheduled' ? 'bg-primary text-white' : 'bg-light text-muted'">
+              <div class="timing-icon-box"
+                [ngClass]="formTiming === 'scheduled' ? 'bg-primary text-white' : 'bg-light text-muted'">
                 <iconify-icon icon="solar:calendar-date-bold" class="fs-20"></iconify-icon>
               </div>
               <div>
@@ -329,14 +342,17 @@
       </div>
 
       <!-- Scheduled Date & Time Pickers (Visible when scheduled) -->
-      <div *ngIf="formTiming === 'scheduled'" class="mt-3 p-3 bg-light bg-opacity-50 rounded-3 border" style="border-color: #e2e8f0 !important;">
+      <div *ngIf="formTiming === 'scheduled'" class="mt-3 p-3 bg-light bg-opacity-50 rounded-3 border"
+        style="border-color: #e2e8f0 !important;">
         <div class="row g-3 align-items-center">
           <div class="col-md-5 col-sm-6">
-            <label class="form-label fw-semibold text-dark fs-12 mb-2">Scheduled Date <span class="text-danger">*</span></label>
+            <label class="form-label fw-semibold text-dark fs-12 mb-2">Scheduled Date <span
+                class="text-danger">*</span></label>
             <input type="date" class="form-control form-control-sleek bg-white" [(ngModel)]="formScheduleDate">
           </div>
           <div class="col-md-5 col-sm-6">
-            <label class="form-label fw-semibold text-dark fs-12 mb-2">Scheduled Time <span class="text-danger">*</span></label>
+            <label class="form-label fw-semibold text-dark fs-12 mb-2">Scheduled Time <span
+                class="text-danger">*</span></label>
             <input type="time" class="form-control form-control-sleek bg-white" [(ngModel)]="formScheduleTime">
           </div>
           <div class="col-md-2 col-12 d-flex align-items-end">
@@ -350,15 +366,20 @@
     </div>
 
     <!-- Submit Button & Target Summary -->
-    <div class="d-flex align-items-center justify-content-between pt-3 mt-3 border-top flex-wrap gap-3" style="border-color: #f1f5f9 !important;">
+    <div class="d-flex align-items-center justify-content-between pt-3 mt-3 border-top flex-wrap gap-3"
+      style="border-color: #f1f5f9 !important;">
       <div class="text-muted fs-12">
-        Target Audience: <strong class="text-dark">{{ formTargetType === 'all' ? 'All Customers (Nationwide)' : (formTargetType === 'branch' ? formTargetBranch : (formTargetType === 'segment' ? formTargetSegment : selectedCustomerDetail?.name)) }}</strong> &bull;
+        Target Audience: <strong class="text-dark">{{ formTargetType === 'all' ? 'All Customers (Nationwide)' :
+          (formTargetType === 'branch' ? formTargetBranch : (formTargetType === 'segment' ? formTargetSegment :
+          selectedCustomerDetail?.name)) }}</strong> &bull;
         Estimated Reach: <strong class="text-primary">{{ estimatedRecipientsCount | number }} App Devices</strong>
       </div>
-      <button type="button" class="btn btn-sm btn-primary d-inline-flex align-items-center gap-2 px-3 py-2 fw-semibold shadow-sm"
-              style="background: #2e3192; border-color: #2e3192; border-radius: 8px; font-size: 13px;"
-              (click)="sendPushNotification()">
-        <iconify-icon [icon]="formTiming === 'scheduled' ? 'solar:calendar-bold' : 'solar:plain-bold'" class="fs-16"></iconify-icon>
+      <button type="button"
+        class="btn btn-sm btn-primary d-inline-flex align-items-center gap-2 px-3 py-2 fw-semibold shadow-sm"
+        style="background: #0351bd; border-color: #0351bd; border-radius: 8px; font-size: 13px;"
+        (click)="sendPushNotification()">
+        <iconify-icon [icon]="formTiming === 'scheduled' ? 'solar:calendar-bold' : 'solar:plain-bold'"
+          class="fs-16"></iconify-icon>
         <span>{{ formTiming === 'scheduled' ? 'Schedule Push Campaign' : 'Broadcast Live Now' }}</span>
       </button>
     </div>
@@ -378,15 +399,18 @@
           <span>All Campaigns</span>
           <span class="count-pill">{{ counts.all }}</span>
         </button>
-        <button type="button" class="segment-btn" [class.active]="filterStatus === 'Sent'" (click)="setStatusTab('Sent')">
+        <button type="button" class="segment-btn" [class.active]="filterStatus === 'Sent'"
+          (click)="setStatusTab('Sent')">
           <span>Sent</span>
           <span class="count-pill">{{ counts.sent }}</span>
         </button>
-        <button type="button" class="segment-btn" [class.active]="filterStatus === 'Scheduled'" (click)="setStatusTab('Scheduled')">
+        <button type="button" class="segment-btn" [class.active]="filterStatus === 'Scheduled'"
+          (click)="setStatusTab('Scheduled')">
           <span>Scheduled</span>
           <span class="count-pill">{{ counts.scheduled }}</span>
         </button>
-        <button type="button" class="segment-btn" [class.active]="filterStatus === 'Draft'" (click)="setStatusTab('Draft')">
+        <button type="button" class="segment-btn" [class.active]="filterStatus === 'Draft'"
+          (click)="setStatusTab('Draft')">
           <span>Drafts</span>
           <span class="count-pill">{{ counts.draft }}</span>
         </button>
@@ -397,17 +421,16 @@
         <div class="search-box-wrapper flex-grow-1">
           <iconify-icon icon="solar:magnifer-linear" class="search-icon"></iconify-icon>
           <input type="text" [(ngModel)]="searchTerm" (input)="onSearchChange()"
-                 class="form-control search-input shadow-none"
-                 placeholder="Search campaign, message...">
+            class="form-control search-input shadow-none" placeholder="Search campaign, message...">
           @if (searchTerm) {
-            <button class="clear-search-btn" type="button" (click)="clearSearch()" title="Clear search">
-              <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
-            </button>
+          <button class="clear-search-btn" type="button" (click)="clearSearch()" title="Clear search">
+            <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+          </button>
           }
         </div>
 
         <select appThemedDropdown [ngModel]="pageSize" (ngModelChange)="pageSize = $event; currentPage = 1"
-                class="form-select page-select-input shadow-none" title="Rows per page">
+          class="form-select page-select-input shadow-none" title="Rows per page">
           <option [ngValue]="6">6 / page</option>
           <option [ngValue]="12">12 / page</option>
           <option [ngValue]="24">24 / page</option>
@@ -450,11 +473,12 @@
         Found <strong>{{ filteredNotifications.length }}</strong> campaigns
       </span>
       @if (searchTerm || filterAudience !== 'all' || filterBranch !== 'all' || filterStatus !== 'all') {
-        <button type="button" class="btn btn-sm btn-link text-decoration-none p-0 fs-11 text-danger d-inline-flex align-items-center gap-1"
-                (click)="resetFilters()">
-          <iconify-icon icon="solar:trash-bin-minimalistic-linear"></iconify-icon>
-          <span>Reset</span>
-        </button>
+      <button type="button"
+        class="btn btn-sm btn-link text-decoration-none p-0 fs-11 text-danger d-inline-flex align-items-center gap-1"
+        (click)="resetFilters()">
+        <iconify-icon icon="solar:trash-bin-minimalistic-linear"></iconify-icon>
+        <span>Reset</span>
+      </button>
       }
     </div>
   </div>
@@ -480,195 +504,207 @@
       </thead>
       <tbody>
         @for(item of paginatedNotifications; track item.id) {
-          <tr class="cat-row" [class.dtr-row-expanded]="isRowExpanded(item.id)">
-            <!-- Mobile Expand Toggle (+) / (-) -->
-            <td class="dtr-control-col d-lg-none text-center">
-              <button type="button" class="dtr-control-btn"
-                      [class.expanded]="isRowExpanded(item.id)"
-                      (click)="toggleRowExpand(item.id); $event.stopPropagation()"
-                      [attr.aria-expanded]="isRowExpanded(item.id)"
-                      [title]="isRowExpanded(item.id) ? 'Collapse details' : 'Expand details'">
-                @if (isRowExpanded(item.id)) {
-                  <iconify-icon icon="solar:minus-circle-bold" class="fs-18 text-danger align-middle"></iconify-icon>
-                } @else {
-                  <iconify-icon icon="solar:add-circle-bold" class="fs-18 text-primary align-middle"></iconify-icon>
-                }
+        <tr class="cat-row" [class.dtr-row-expanded]="isRowExpanded(item.id)">
+          <!-- Mobile Expand Toggle (+) / (-) -->
+          <td class="dtr-control-col d-lg-none text-center">
+            <button type="button" class="dtr-control-btn" [class.expanded]="isRowExpanded(item.id)"
+              (click)="toggleRowExpand(item.id); $event.stopPropagation()" [attr.aria-expanded]="isRowExpanded(item.id)"
+              [title]="isRowExpanded(item.id) ? 'Collapse details' : 'Expand details'">
+              @if (isRowExpanded(item.id)) {
+              <iconify-icon icon="solar:minus-circle-bold" class="fs-18 text-danger align-middle"></iconify-icon>
+              } @else {
+              <iconify-icon icon="solar:add-circle-bold" class="fs-18 text-primary align-middle"></iconify-icon>
+              }
+            </button>
+          </td>
+
+          <!-- Col 1: Notification Details -->
+          <td>
+            <div>
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-0.5">
+                <span class="campaign-title fw-bold text-dark fs-13" [title]="item.title">{{ item.title }}</span>
+                <span class="d-lg-none badge px-2 py-0.5 fs-10 fw-semibold flex-shrink-0"
+                  [ngClass]="item.status === 'Sent' ? 'bg-success-subtle text-success' : (item.status === 'Scheduled' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-secondary-subtle text-secondary')">
+                  {{ item.status }}
+                </span>
+              </div>
+              <div class="campaign-message text-muted fs-11" [title]="item.message">{{ item.message }}</div>
+            </div>
+          </td>
+
+          <!-- Col 2: Target Audience -->
+          <td class="d-none d-lg-table-cell">
+            <div *ngIf="item.targetType === 'all'">
+              <span class="badge bg-primary-subtle text-primary fw-semibold px-2 py-1 fs-11">
+                <iconify-icon icon="solar:users-group-two-rounded-bold" class="align-middle me-1"></iconify-icon> All
+                Customers
+              </span>
+              <div class="text-muted fs-11 mt-1">Nationwide App Users</div>
+            </div>
+
+            <div *ngIf="item.targetType === 'branch'">
+              <span class="badge bg-success-subtle text-success fw-semibold px-2 py-1 fs-11">
+                <iconify-icon icon="solar:shop-2-bold" class="align-middle me-1"></iconify-icon> Branch Specific
+              </span>
+              <div class="fw-medium text-dark fs-11 mt-1">{{ item.targetBranch }}</div>
+            </div>
+
+            <div *ngIf="item.targetType === 'segment'">
+              <span class="badge bg-warning-subtle text-warning-emphasis fw-semibold px-2 py-1 fs-11">
+                <iconify-icon icon="solar:pie-chart-2-bold" class="align-middle me-1"></iconify-icon> {{
+                item.targetSegment }}
+              </span>
+              <div class="text-muted fs-11 mt-1">Customer Cohort</div>
+            </div>
+
+            <div *ngIf="item.targetType === 'individual'">
+              <span class="badge bg-info-subtle text-info fw-semibold px-2 py-1 fs-11">
+                <iconify-icon icon="solar:user-bold" class="align-middle me-1"></iconify-icon> Individual
+              </span>
+              <div class="fw-bold text-dark fs-11 mt-1">{{ item.targetCustomerName }}</div>
+              <div class="text-muted fs-10">{{ item.targetCustomerPhone }}</div>
+            </div>
+          </td>
+
+          <!-- Col 3: Date & Time -->
+          <td class="d-none d-lg-table-cell">
+            <div class="fs-12 text-dark fw-medium">{{ item.sentAt || item.scheduledAt }}</div>
+            <span class="text-muted fs-11">
+              {{ item.status === 'Scheduled' ? 'Pending schedule' : 'Dispatched live' }}
+            </span>
+          </td>
+
+          <!-- Col 4: Recipients -->
+          <td class="d-none d-lg-table-cell">
+            <div class="fw-bold text-dark fs-13">{{ item.recipientsCount | number }}</div>
+            <div class="text-muted fs-11" *ngIf="item.deliveredCount > 0">
+              Delivered: <span class="text-success fw-semibold">{{ item.deliveredCount | number }}</span>
+            </div>
+          </td>
+
+          <!-- Col 5: Status -->
+          <td class="d-none d-lg-table-cell text-center">
+            <span class="badge px-2 py-1 fs-11"
+              [ngClass]="item.status === 'Sent' ? 'bg-success-subtle text-success' : (item.status === 'Scheduled' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-secondary-subtle text-secondary')">
+              <iconify-icon
+                [icon]="item.status === 'Sent' ? 'solar:check-circle-bold' : (item.status === 'Scheduled' ? 'solar:clock-circle-bold' : 'solar:document-text-bold')"
+                class="align-middle me-1"></iconify-icon>
+              {{ item.status }}
+            </span>
+          </td>
+
+          <!-- Col 6: Actions -->
+          <td class="d-none d-lg-table-cell text-end">
+            <div class="d-flex gap-2 justify-content-end">
+              <button type="button" class="cat-action-btn" (click)="openDetailsModal(item, detailsModal)"
+                ngbTooltip="View Campaign Details" aria-label="View campaign details">
+                <iconify-icon icon="solar:eye-linear" class="fs-15"></iconify-icon>
               </button>
-            </td>
+              <button *ngIf="item.status === 'Scheduled'" type="button" class="cat-action-btn btn-delete"
+                (click)="cancelScheduledNotification(item)" ngbTooltip="Cancel Scheduled Dispatch"
+                aria-label="Cancel scheduled dispatch">
+                <iconify-icon icon="solar:close-circle-linear" class="fs-15"></iconify-icon>
+              </button>
+            </div>
+          </td>
+        </tr>
 
-            <!-- Col 1: Notification Details -->
-            <td>
-              <div>
-                <div class="d-flex align-items-center justify-content-between gap-2 mb-0.5">
-                  <span class="campaign-title fw-bold text-dark fs-13" [title]="item.title">{{ item.title }}</span>
-                  <span class="d-lg-none badge px-2 py-0.5 fs-10 fw-semibold flex-shrink-0"
+        <!-- Mobile Child Row -->
+        @if (isRowExpanded(item.id)) {
+        <tr class="dtr-child-row d-lg-none">
+          <td colspan="100%" class="p-0 border-0">
+            <div class="dtr-child-box">
+              <table class="table dtr-child-table mb-0">
+                <tbody>
+                  <tr>
+                    <th class="dtr-child-title">Target Audience</th>
+                    <td class="dtr-child-data">
+                      <div *ngIf="item.targetType === 'all'">
+                        <span class="badge bg-primary-subtle text-primary fw-semibold px-2 py-1 fs-11">
+                          All Customers (Nationwide)
+                        </span>
+                      </div>
+                      <div *ngIf="item.targetType === 'branch'">
+                        <span class="badge bg-success-subtle text-success fw-semibold px-2 py-1 fs-11">
+                          Branch: {{ item.targetBranch }}
+                        </span>
+                      </div>
+                      <div *ngIf="item.targetType === 'segment'">
+                        <span class="badge bg-warning-subtle text-warning-emphasis fw-semibold px-2 py-1 fs-11">
+                          Segment: {{ item.targetSegment }}
+                        </span>
+                      </div>
+                      <div *ngIf="item.targetType === 'individual'">
+                        <span class="badge bg-info-subtle text-info fw-semibold px-2 py-1 fs-11">
+                          Individual: {{ item.targetCustomerName }} ({{ item.targetCustomerPhone }})
+                        </span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Schedule / Time</th>
+                    <td class="dtr-child-data">
+                      <div class="fs-12 text-dark fw-medium">{{ item.sentAt || item.scheduledAt }}</div>
+                      <small class="text-muted fs-11">
+                        {{ item.status === 'Scheduled' ? 'Pending schedule' : 'Dispatched live' }}
+                      </small>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Recipients</th>
+                    <td class="dtr-child-data">
+                      <div class="fw-bold text-dark fs-12">{{ item.recipientsCount | number }} total</div>
+                      <small class="text-muted fs-11" *ngIf="item.deliveredCount > 0">
+                        Delivered: <span class="text-success fw-semibold">{{ item.deliveredCount | number }}</span>
+                      </small>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Status</th>
+                    <td class="dtr-child-data">
+                      <span class="badge px-2 py-1 fs-11"
                         [ngClass]="item.status === 'Sent' ? 'bg-success-subtle text-success' : (item.status === 'Scheduled' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-secondary-subtle text-secondary')">
-                    {{ item.status }}
-                  </span>
-                </div>
-                <div class="campaign-message text-muted fs-11" [title]="item.message">{{ item.message }}</div>
-              </div>
-            </td>
-
-            <!-- Col 2: Target Audience -->
-            <td class="d-none d-lg-table-cell">
-              <div *ngIf="item.targetType === 'all'">
-                <span class="badge bg-primary-subtle text-primary fw-semibold px-2 py-1 fs-11">
-                  <iconify-icon icon="solar:users-group-two-rounded-bold" class="align-middle me-1"></iconify-icon> All Customers
-                </span>
-                <div class="text-muted fs-11 mt-1">Nationwide App Users</div>
-              </div>
-
-              <div *ngIf="item.targetType === 'branch'">
-                <span class="badge bg-success-subtle text-success fw-semibold px-2 py-1 fs-11">
-                  <iconify-icon icon="solar:shop-2-bold" class="align-middle me-1"></iconify-icon> Branch Specific
-                </span>
-                <div class="fw-medium text-dark fs-11 mt-1">{{ item.targetBranch }}</div>
-              </div>
-
-              <div *ngIf="item.targetType === 'segment'">
-                <span class="badge bg-warning-subtle text-warning-emphasis fw-semibold px-2 py-1 fs-11">
-                  <iconify-icon icon="solar:pie-chart-2-bold" class="align-middle me-1"></iconify-icon> {{ item.targetSegment }}
-                </span>
-                <div class="text-muted fs-11 mt-1">Customer Cohort</div>
-              </div>
-
-              <div *ngIf="item.targetType === 'individual'">
-                <span class="badge bg-info-subtle text-info fw-semibold px-2 py-1 fs-11">
-                  <iconify-icon icon="solar:user-bold" class="align-middle me-1"></iconify-icon> Individual
-                </span>
-                <div class="fw-bold text-dark fs-11 mt-1">{{ item.targetCustomerName }}</div>
-                <div class="text-muted fs-10">{{ item.targetCustomerPhone }}</div>
-              </div>
-            </td>
-
-            <!-- Col 3: Date & Time -->
-            <td class="d-none d-lg-table-cell">
-              <div class="fs-12 text-dark fw-medium">{{ item.sentAt || item.scheduledAt }}</div>
-              <span class="text-muted fs-11">
-                {{ item.status === 'Scheduled' ? 'Pending schedule' : 'Dispatched live' }}
-              </span>
-            </td>
-
-            <!-- Col 4: Recipients -->
-            <td class="d-none d-lg-table-cell">
-              <div class="fw-bold text-dark fs-13">{{ item.recipientsCount | number }}</div>
-              <div class="text-muted fs-11" *ngIf="item.deliveredCount > 0">
-                Delivered: <span class="text-success fw-semibold">{{ item.deliveredCount | number }}</span>
-              </div>
-            </td>
-
-            <!-- Col 5: Status -->
-            <td class="d-none d-lg-table-cell text-center">
-              <span class="badge px-2 py-1 fs-11"
-                    [ngClass]="item.status === 'Sent' ? 'bg-success-subtle text-success' : (item.status === 'Scheduled' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-secondary-subtle text-secondary')">
-                <iconify-icon [icon]="item.status === 'Sent' ? 'solar:check-circle-bold' : (item.status === 'Scheduled' ? 'solar:clock-circle-bold' : 'solar:document-text-bold')" class="align-middle me-1"></iconify-icon>
-                {{ item.status }}
-              </span>
-            </td>
-
-            <!-- Col 6: Actions -->
-            <td class="d-none d-lg-table-cell text-end">
-              <div class="d-flex gap-2 justify-content-end">
-                <button type="button" class="cat-action-btn" (click)="openDetailsModal(item, detailsModal)" ngbTooltip="View Campaign Details" aria-label="View campaign details">
-                  <iconify-icon icon="solar:eye-linear" class="fs-15"></iconify-icon>
-                </button>
-                <button *ngIf="item.status === 'Scheduled'" type="button" class="cat-action-btn btn-delete" (click)="cancelScheduledNotification(item)" ngbTooltip="Cancel Scheduled Dispatch" aria-label="Cancel scheduled dispatch">
-                  <iconify-icon icon="solar:close-circle-linear" class="fs-15"></iconify-icon>
-                </button>
-              </div>
-            </td>
-          </tr>
-
-          <!-- Mobile Child Row -->
-          @if (isRowExpanded(item.id)) {
-            <tr class="dtr-child-row d-lg-none">
-              <td colspan="100%" class="p-0 border-0">
-                <div class="dtr-child-box">
-                  <table class="table dtr-child-table mb-0">
-                    <tbody>
-                      <tr>
-                        <th class="dtr-child-title">Target Audience</th>
-                        <td class="dtr-child-data">
-                          <div *ngIf="item.targetType === 'all'">
-                            <span class="badge bg-primary-subtle text-primary fw-semibold px-2 py-1 fs-11">
-                              All Customers (Nationwide)
-                            </span>
-                          </div>
-                          <div *ngIf="item.targetType === 'branch'">
-                            <span class="badge bg-success-subtle text-success fw-semibold px-2 py-1 fs-11">
-                              Branch: {{ item.targetBranch }}
-                            </span>
-                          </div>
-                          <div *ngIf="item.targetType === 'segment'">
-                            <span class="badge bg-warning-subtle text-warning-emphasis fw-semibold px-2 py-1 fs-11">
-                              Segment: {{ item.targetSegment }}
-                            </span>
-                          </div>
-                          <div *ngIf="item.targetType === 'individual'">
-                            <span class="badge bg-info-subtle text-info fw-semibold px-2 py-1 fs-11">
-                              Individual: {{ item.targetCustomerName }} ({{ item.targetCustomerPhone }})
-                            </span>
-                          </div>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Schedule / Time</th>
-                        <td class="dtr-child-data">
-                          <div class="fs-12 text-dark fw-medium">{{ item.sentAt || item.scheduledAt }}</div>
-                          <small class="text-muted fs-11">
-                            {{ item.status === 'Scheduled' ? 'Pending schedule' : 'Dispatched live' }}
-                          </small>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Recipients</th>
-                        <td class="dtr-child-data">
-                          <div class="fw-bold text-dark fs-12">{{ item.recipientsCount | number }} total</div>
-                          <small class="text-muted fs-11" *ngIf="item.deliveredCount > 0">
-                            Delivered: <span class="text-success fw-semibold">{{ item.deliveredCount | number }}</span>
-                          </small>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Status</th>
-                        <td class="dtr-child-data">
-                          <span class="badge px-2 py-1 fs-11"
-                                [ngClass]="item.status === 'Sent' ? 'bg-success-subtle text-success' : (item.status === 'Scheduled' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-secondary-subtle text-secondary')">
-                            <iconify-icon [icon]="item.status === 'Sent' ? 'solar:check-circle-bold' : (item.status === 'Scheduled' ? 'solar:clock-circle-bold' : 'solar:document-text-bold')" class="align-middle me-1"></iconify-icon>
-                            {{ item.status }}
-                          </span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Actions</th>
-                        <td class="dtr-child-data">
-                          <div class="d-flex align-items-center gap-1.5 flex-wrap">
-                            <button type="button" class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1 cursor-pointer" (click)="openDetailsModal(item, detailsModal)">
-                              <iconify-icon icon="solar:eye-linear" class="fs-14 text-primary"></iconify-icon>
-                              <span>Details</span>
-                            </button>
-                            <button *ngIf="item.status === 'Scheduled'" type="button" class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1 text-danger cursor-pointer" (click)="cancelScheduledNotification(item)">
-                              <iconify-icon icon="solar:close-circle-linear" class="fs-14"></iconify-icon>
-                              <span>Cancel</span>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </td>
-            </tr>
-          }
+                        <iconify-icon
+                          [icon]="item.status === 'Sent' ? 'solar:check-circle-bold' : (item.status === 'Scheduled' ? 'solar:clock-circle-bold' : 'solar:document-text-bold')"
+                          class="align-middle me-1"></iconify-icon>
+                        {{ item.status }}
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Actions</th>
+                    <td class="dtr-child-data">
+                      <div class="d-flex align-items-center gap-1.5 flex-wrap">
+                        <button type="button"
+                          class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1 cursor-pointer"
+                          (click)="openDetailsModal(item, detailsModal)">
+                          <iconify-icon icon="solar:eye-linear" class="fs-14 text-primary"></iconify-icon>
+                          <span>Details</span>
+                        </button>
+                        <button *ngIf="item.status === 'Scheduled'" type="button"
+                          class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1 text-danger cursor-pointer"
+                          (click)="cancelScheduledNotification(item)">
+                          <iconify-icon icon="solar:close-circle-linear" class="fs-14"></iconify-icon>
+                          <span>Cancel</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </td>
+        </tr>
+        }
         } @empty {
-          <tr>
-            <td colspan="7" class="text-center py-5">
-              <iconify-icon icon="solar:bell-bing-bold" class="fs-36 text-muted mb-2"></iconify-icon>
-              <h6 class="text-dark font-jost fs-14 fw-bold">No campaigns match criteria</h6>
-              <p class="text-muted fs-12 mb-0">Try clearing your search keyword or relaxing audience and status filters.</p>
-            </td>
-          </tr>
+        <tr>
+          <td colspan="7" class="text-center py-5">
+            <iconify-icon icon="solar:bell-bing-bold" class="fs-36 text-muted mb-2"></iconify-icon>
+            <h6 class="text-dark font-jost fs-14 fw-bold">No campaigns match criteria</h6>
+            <p class="text-muted fs-12 mb-0">Try clearing your search keyword or relaxing audience and status filters.
+            </p>
+          </td>
+        </tr>
         }
       </tbody>
     </table>
@@ -682,8 +718,9 @@
       <span class="fw-semibold text-dark">{{ filteredNotifications.length }}</span>
     </div>
     @if (filteredNotifications.length > pageSize) {
-      <ngb-pagination [collectionSize]="filteredNotifications.length" [(page)]="currentPage" [pageSize]="pageSize" [maxSize]="3" [rotate]="true" [boundaryLinks]="false" class="pagination-sm mb-0 cursor-pointer">
-      </ngb-pagination>
+    <ngb-pagination [collectionSize]="filteredNotifications.length" [(page)]="currentPage" [pageSize]="pageSize"
+      [maxSize]="3" [rotate]="true" [boundaryLinks]="false" class="pagination-sm mb-0 cursor-pointer">
+    </ngb-pagination>
     }
   </div>
 </div>
@@ -703,27 +740,33 @@
     <!-- Notification Content Card -->
     <div class="card border rounded-3 p-3 mb-3 bg-light bg-opacity-50">
       <div class="d-flex align-items-center justify-content-between mb-2">
-        <span class="badge bg-white text-muted border text-uppercase fs-10 fw-bold" style="letter-spacing: 0.5px;">Notification Content</span>
+        <span class="badge bg-white text-muted border text-uppercase fs-10 fw-bold"
+          style="letter-spacing: 0.5px;">Notification Content</span>
         <span class="badge px-2 py-1 fs-11"
-              [ngClass]="selectedNotification.status === 'Sent' ? 'bg-success-subtle text-success' : (selectedNotification.status === 'Scheduled' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-secondary-subtle text-secondary')">
-          <iconify-icon [icon]="selectedNotification.status === 'Sent' ? 'solar:check-circle-bold' : (selectedNotification.status === 'Scheduled' ? 'solar:clock-circle-bold' : 'solar:document-text-bold')" class="align-middle me-1"></iconify-icon>
+          [ngClass]="selectedNotification.status === 'Sent' ? 'bg-success-subtle text-success' : (selectedNotification.status === 'Scheduled' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-secondary-subtle text-secondary')">
+          <iconify-icon
+            [icon]="selectedNotification.status === 'Sent' ? 'solar:check-circle-bold' : (selectedNotification.status === 'Scheduled' ? 'solar:clock-circle-bold' : 'solar:document-text-bold')"
+            class="align-middle me-1"></iconify-icon>
           {{ selectedNotification.status }}
         </span>
       </div>
       <h6 class="fw-bold text-dark fs-14 mb-2">{{ selectedNotification.title }}</h6>
-      <p class="text-muted fs-12 mb-0" style="white-space: pre-wrap; line-height: 1.6;">{{ selectedNotification.message }}</p>
+      <p class="text-muted fs-12 mb-0" style="white-space: pre-wrap; line-height: 1.6;">{{ selectedNotification.message
+        }}</p>
     </div>
 
     <!-- Audience & Timing Configuration Card -->
     <div class="card border rounded-3 p-3 mb-0 bg-white">
       <div class="mb-3">
-        <span class="badge bg-light text-muted border text-uppercase fs-10 fw-bold" style="letter-spacing: 0.5px;">Campaign Configuration</span>
+        <span class="badge bg-light text-muted border text-uppercase fs-10 fw-bold"
+          style="letter-spacing: 0.5px;">Campaign Configuration</span>
       </div>
       <div class="row g-3 fs-12">
         <div class="col-md-6">
           <span class="text-muted fs-11 d-block mb-1">Target Audience</span>
           <div *ngIf="selectedNotification.targetType === 'all'" class="fw-bold text-dark">
-            <iconify-icon icon="solar:users-group-two-rounded-bold" class="text-primary me-1 align-middle"></iconify-icon>
+            <iconify-icon icon="solar:users-group-two-rounded-bold"
+              class="text-primary me-1 align-middle"></iconify-icon>
             All Customers (Nationwide)
           </div>
           <div *ngIf="selectedNotification.targetType === 'branch'" class="fw-bold text-success">
@@ -736,18 +779,21 @@
           </div>
           <div *ngIf="selectedNotification.targetType === 'individual'" class="fw-bold text-info">
             <iconify-icon icon="solar:user-bold" class="text-info me-1 align-middle"></iconify-icon>
-            {{ selectedNotification.targetCustomerName }} <span *ngIf="selectedNotification.targetCustomerPhone" class="text-muted fw-normal">({{ selectedNotification.targetCustomerPhone }})</span>
+            {{ selectedNotification.targetCustomerName }} <span *ngIf="selectedNotification.targetCustomerPhone"
+              class="text-muted fw-normal">({{ selectedNotification.targetCustomerPhone }})</span>
           </div>
         </div>
 
         <div class="col-md-6">
           <span class="text-muted fs-11 d-block mb-1">Delivery Timing</span>
           <div class="fw-bold text-dark">
-            <iconify-icon [icon]="selectedNotification.status === 'Scheduled' ? 'solar:calendar-date-bold' : 'solar:bolt-bold'"
-                          [class]="selectedNotification.status === 'Scheduled' ? 'text-primary me-1 align-middle' : 'text-warning me-1 align-middle'"></iconify-icon>
+            <iconify-icon
+              [icon]="selectedNotification.status === 'Scheduled' ? 'solar:calendar-date-bold' : 'solar:bolt-bold'"
+              [class]="selectedNotification.status === 'Scheduled' ? 'text-primary me-1 align-middle' : 'text-warning me-1 align-middle'"></iconify-icon>
             <span>{{ selectedNotification.sentAt || selectedNotification.scheduledAt }}</span>
           </div>
-          <span class="text-muted fs-11">{{ selectedNotification.status === 'Scheduled' ? 'Scheduled for later' : 'Broadcasted live' }}</span>
+          <span class="text-muted fs-11">{{ selectedNotification.status === 'Scheduled' ? 'Scheduled for later' :
+            'Broadcasted live' }}</span>
         </div>
 
         <div class="col-md-6">

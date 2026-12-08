@@ -2,16 +2,19 @@
      Executive Page Header & Actions
      ======================================================== -->
 <div class="d-flex flex-wrap align-items-center justify-content-between justify-content-sm-end gap-2 mb-3">
-  <div class="d-flex align-items-center gap-1.5 gap-sm-2 flex-wrap w-100 w-sm-auto justify-content-between justify-content-sm-end">
+  <div
+    class="d-flex align-items-center gap-1.5 gap-sm-2 flex-wrap w-100 w-sm-auto justify-content-between justify-content-sm-end">
     <!-- Sub-Sub Link -->
-    <a routerLink="/category/sub-sub-category" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12 cursor-pointer">
+    <a routerLink="/category/sub-sub-category"
+      class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12 cursor-pointer">
       <iconify-icon icon="solar:tag-bold-duotone" class="fs-15"></iconify-icon>
       <span>Sub-Sub Categories</span>
     </a>
 
     <!-- Add Subcategory Action -->
-    <button type="button" (click)="openAddModal(subModal)" class="btn btn-sm btn-primary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12 cursor-pointer shadow-sm ms-auto ms-sm-0"
-            style="background: #2e3192; border-color: #2e3192;">
+    <button type="button" (click)="openAddModal(subModal)"
+      class="btn btn-sm btn-primary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12 cursor-pointer shadow-sm ms-auto ms-sm-0"
+      style="background: #0351bd; border-color: #0351bd;">
       <iconify-icon icon="solar:add-circle-bold" class="fs-16"></iconify-icon>
       <span>Add Sub Category</span>
     </button>
@@ -21,44 +24,45 @@
 <!-- ========================================================
      Executive Metrics Cards
      ======================================================== -->
-<app-sub-category-metrics
-  [totalSubCategories]="allSubCategories.length"
-  [activeSubCount]="activeSubCount"
-  [totalProducts]="totalProducts"
-  [masterDepartmentsCount]="masterCategories.length" />
+<app-sub-category-metrics [totalSubCategories]="allSubCategories.length" [activeSubCount]="activeSubCount"
+  [totalProducts]="totalProducts" [masterDepartmentsCount]="masterCategories.length" />
 
 <!-- ========================================================
      Toast / Feedback Notification
      ======================================================== -->
 @if (toastMessage) {
-  <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 py-2 px-3 mb-3 border fs-12 shadow-sm">
-    <iconify-icon icon="solar:check-circle-bold" class="fs-16 flex-shrink-0 text-success"></iconify-icon>
-    <div class="flex-grow-1 fw-medium text-dark">{{ toastMessage }}</div>
-    <button type="button" class="btn-close p-2 fs-10" (click)="toastMessage = null"></button>
-  </div>
+<div
+  class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 py-2 px-3 mb-3 border fs-12 shadow-sm">
+  <iconify-icon icon="solar:check-circle-bold" class="fs-16 flex-shrink-0 text-success"></iconify-icon>
+  <div class="flex-grow-1 fw-medium text-dark">{{ toastMessage }}</div>
+  <button type="button" class="btn-close p-2 fs-10" (click)="toastMessage = null"></button>
+</div>
 }
 
 <!-- ========================================================
      Sub Categories Table Card
      ======================================================== -->
 <div class="cat-main-card overflow-hidden mb-4">
-  
+
   <!-- Header Toolbar: 2-Row Unified Layout -->
   <div class="p-2 p-sm-3 border-bottom bg-white">
     <!-- Top Row: Status Tabs + Search Box & Page Size + View Toggle -->
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 gap-sm-3">
-      
+
       <!-- Left: Status Filter Segmented Control -->
       <div class="filter-segmented-control">
-        <button type="button" class="segment-btn" [class.active]="statusFilter === 'all'" (click)="setStatusFilter('all')">
+        <button type="button" class="segment-btn" [class.active]="statusFilter === 'all'"
+          (click)="setStatusFilter('all')">
           <span>All <span class="d-none d-sm-inline">Subcategories</span></span>
           <span class="count-pill">{{ subCategoryCounts.all }}</span>
         </button>
-        <button type="button" class="segment-btn" [class.active]="statusFilter === 'active'" (click)="setStatusFilter('active')">
+        <button type="button" class="segment-btn" [class.active]="statusFilter === 'active'"
+          (click)="setStatusFilter('active')">
           <span>Active</span>
           <span class="count-pill">{{ subCategoryCounts.active }}</span>
         </button>
-        <button type="button" class="segment-btn" [class.active]="statusFilter === 'inactive'" (click)="setStatusFilter('inactive')">
+        <button type="button" class="segment-btn" [class.active]="statusFilter === 'inactive'"
+          (click)="setStatusFilter('inactive')">
           <span>Inactive</span>
           <span class="count-pill">{{ subCategoryCounts.inactive }}</span>
         </button>
@@ -69,38 +73,41 @@
         <div class="search-box-wrapper flex-grow-1">
           <iconify-icon icon="solar:magnifer-linear" class="search-icon"></iconify-icon>
           <input type="text" [(ngModel)]="searchTerm" (input)="onSearchChange()"
-                 class="form-control search-input shadow-none"
-                 placeholder="Search subcategories...">
+            class="form-control search-input shadow-none" placeholder="Search subcategories...">
           @if (searchTerm) {
-            <button class="clear-search-btn" type="button" (click)="clearSearch()" title="Clear search">
-              <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
-            </button>
+          <button class="clear-search-btn" type="button" (click)="clearSearch()" title="Clear search">
+            <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+          </button>
           }
         </div>
 
-        <app-themed-select class="themed-page-size" ariaLabel="Subcategories per page" [options]="pageSizeOptions" [ngModel]="pageSize" (ngModelChange)="onPageSizeChange($event)" />
+        <app-themed-select class="themed-page-size" ariaLabel="Subcategories per page" [options]="pageSizeOptions"
+          [ngModel]="pageSize" (ngModelChange)="onPageSizeChange($event)" />
       </div>
 
     </div>
 
     <!-- Secondary Filter Strip: Master Category, Sort & Reset -->
     <div class="filter-bar-strip d-flex flex-wrap align-items-center gap-2 gap-sm-3 mt-2 mt-sm-3 rounded-2">
-      
+
       <!-- Master Category Filter -->
       <div class="filter-control-wrap flex-grow-1 flex-sm-grow-0">
         <span class="filter-title">Category:</span>
-        <app-themed-select class="themed-filter" ariaLabel="Master category filter" [options]="categoryFilterOptions" [(ngModel)]="selectedCategoryId" (ngModelChange)="onCategoryFilterChange()" />
+        <app-themed-select class="themed-filter" ariaLabel="Master category filter" [options]="categoryFilterOptions"
+          [(ngModel)]="selectedCategoryId" (ngModelChange)="onCategoryFilterChange()" />
       </div>
 
       <!-- Sort By -->
       <div class="filter-control-wrap flex-grow-1 flex-sm-grow-0">
         <span class="filter-title">Sort:</span>
-        <app-themed-select class="themed-filter" ariaLabel="Sort subcategories" [options]="sortOptions" [(ngModel)]="sortBy" (ngModelChange)="onSortChange()" />
+        <app-themed-select class="themed-filter" ariaLabel="Sort subcategories" [options]="sortOptions"
+          [(ngModel)]="sortBy" (ngModelChange)="onSortChange()" />
       </div>
 
       <!-- Reset Action Button -->
-      <button type="button" class="btn btn-sm btn-light border text-muted fs-12 ms-auto d-inline-flex align-items-center gap-1.5 px-2.5 py-1 cursor-pointer"
-              (click)="resetFilters()">
+      <button type="button"
+        class="btn btn-sm btn-light border text-muted fs-12 ms-auto d-inline-flex align-items-center gap-1.5 px-2.5 py-1 cursor-pointer"
+        (click)="resetFilters()">
         <iconify-icon icon="solar:restart-linear" class="fs-14"></iconify-icon>
         <span>Reset Filters</span>
       </button>
@@ -119,9 +126,8 @@
           <!-- Checkbox -->
           <th style="width: 38px;" class="text-center">
             <div class="form-check m-0 d-flex justify-content-center">
-              <input type="checkbox" class="form-check-input cursor-pointer" 
-                     [checked]="isAllSelected" 
-                     (change)="toggleSelectAll($event)">
+              <input type="checkbox" class="form-check-input cursor-pointer" [checked]="isAllSelected"
+                (change)="toggleSelectAll($event)">
             </div>
           </th>
 
@@ -138,173 +144,174 @@
       </thead>
       <tbody>
         @for(sub of paginatedSubCategories; track sub.id){
-          <!-- Parent Row -->
-          <tr class="cat-row" [class.table-light]="isSelected(sub.id)" [class.dtr-row-expanded]="isRowExpanded(sub.id)">
-            
-            <!-- Mobile Expand Toggle (+) / (-) -->
-            <td class="dtr-control-col d-lg-none text-center">
-              <button type="button" class="dtr-control-btn"
-                      [class.expanded]="isRowExpanded(sub.id)"
-                      (click)="toggleRowExpand(sub.id); $event.stopPropagation()"
-                      [attr.aria-expanded]="isRowExpanded(sub.id)"
-                      [title]="isRowExpanded(sub.id) ? 'Collapse details' : 'Expand details'">
-                @if (isRowExpanded(sub.id)) {
-                  <iconify-icon icon="solar:minus-circle-bold" class="fs-18 text-danger align-middle"></iconify-icon>
-                } @else {
-                  <iconify-icon icon="solar:add-circle-bold" class="fs-18 text-primary align-middle"></iconify-icon>
-                }
-              </button>
-            </td>
+        <!-- Parent Row -->
+        <tr class="cat-row" [class.table-light]="isSelected(sub.id)" [class.dtr-row-expanded]="isRowExpanded(sub.id)">
 
-            <!-- Checkbox -->
-            <td class="text-center">
-              <div class="form-check m-0 d-flex justify-content-center">
-                <input type="checkbox" class="form-check-input cursor-pointer"
-                       [checked]="isSelected(sub.id)"
-                       (change)="toggleSelect(sub.id)">
-              </div>
-            </td>
+          <!-- Mobile Expand Toggle (+) / (-) -->
+          <td class="dtr-control-col d-lg-none text-center">
+            <button type="button" class="dtr-control-btn" [class.expanded]="isRowExpanded(sub.id)"
+              (click)="toggleRowExpand(sub.id); $event.stopPropagation()" [attr.aria-expanded]="isRowExpanded(sub.id)"
+              [title]="isRowExpanded(sub.id) ? 'Collapse details' : 'Expand details'">
+              @if (isRowExpanded(sub.id)) {
+              <iconify-icon icon="solar:minus-circle-bold" class="fs-18 text-danger align-middle"></iconify-icon>
+              } @else {
+              <iconify-icon icon="solar:add-circle-bold" class="fs-18 text-primary align-middle"></iconify-icon>
+              }
+            </button>
+          </td>
 
-            <!-- Sub Category (Name + Slug) -->
-            <td>
-              <div class="overflow-hidden">
-                <span class="fw-bold text-dark fs-13 d-block text-truncate">
-                  {{ sub.name }}
-                </span>
-                <small class="text-muted font-monospace fs-11">/{{ sub.slug }}</small>
-              </div>
-            </td>
+          <!-- Checkbox -->
+          <td class="text-center">
+            <div class="form-check m-0 d-flex justify-content-center">
+              <input type="checkbox" class="form-check-input cursor-pointer" [checked]="isSelected(sub.id)"
+                (change)="toggleSelect(sub.id)">
+            </div>
+          </td>
 
-            <!-- Parent Master Category (Desktop only) -->
-            <td class="d-none d-lg-table-cell">
-              <span class="badge bg-light text-primary border border-primary-subtle px-2.5 py-1 fs-11 fw-semibold">
-                {{ sub.parentCategoryName }}
+          <!-- Sub Category (Name + Slug) -->
+          <td>
+            <div class="overflow-hidden">
+              <span class="fw-bold text-dark fs-13 d-block text-truncate">
+                {{ sub.name }}
               </span>
-            </td>
+              <small class="text-muted font-monospace fs-11">/{{ sub.slug }}</small>
+            </div>
+          </td>
 
-            <!-- Sub-Sub Tags (Desktop only) -->
-            <td class="d-none d-lg-table-cell">
-              <a [routerLink]="['/category/sub-sub-category']" [queryParams]="{ subcategory: sub.id }" 
-                 class="badge bg-light text-secondary border px-2 py-1 text-decoration-none cursor-pointer fs-11">
-                {{ sub.subSubCategoryCount }} Sub-Sub Tags &rarr;
-              </a>
-            </td>
+          <!-- Parent Master Category (Desktop only) -->
+          <td class="d-none d-lg-table-cell">
+            <span class="badge bg-light text-primary border border-primary-subtle px-2.5 py-1 fs-11 fw-semibold">
+              {{ sub.parentCategoryName }}
+            </span>
+          </td>
 
-            <!-- Total Products (Desktop only) -->
-            <td class="d-none d-lg-table-cell">
-              <span class="fw-bold text-dark fs-13 font-jost">{{ sub.totalProducts | number }}</span>
-              <span class="text-muted fs-11 ms-1">Items</span>
-            </td>
+          <!-- Sub-Sub Tags (Desktop only) -->
+          <td class="d-none d-lg-table-cell">
+            <a [routerLink]="['/category/sub-sub-category']" [queryParams]="{ subcategory: sub.id }"
+              class="badge bg-light text-secondary border px-2 py-1 text-decoration-none cursor-pointer fs-11">
+              {{ sub.subSubCategoryCount }} Sub-Sub Tags &rarr;
+            </a>
+          </td>
 
-            <!-- Status Switch (Desktop only) -->
-            <td class="text-center d-none d-lg-table-cell">
-              <div class="form-check form-switch d-inline-block m-0 cursor-pointer">
-                <input class="form-check-input cursor-pointer" type="checkbox" role="switch" 
-                       [checked]="sub.status === 'Active'" 
-                       (change)="toggleStatus(sub)">
-              </div>
-            </td>
+          <!-- Total Products (Desktop only) -->
+          <td class="d-none d-lg-table-cell">
+            <span class="fw-bold text-dark fs-13 font-jost">{{ sub.totalProducts | number }}</span>
+            <span class="text-muted fs-11 ms-1">Items</span>
+          </td>
 
-            <!-- Actions (Desktop only) -->
-            <td class="text-end d-none d-lg-table-cell">
-              <div class="d-flex align-items-center justify-content-end gap-1.5">
-                <button type="button" class="cat-action-btn cursor-pointer" (click)="openEditModal(sub, subModal)" ngbTooltip="Edit Sub Category">
-                  <iconify-icon icon="solar:pen-2-broken" class="fs-16"></iconify-icon>
-                </button>
+          <!-- Status Switch (Desktop only) -->
+          <td class="text-center d-none d-lg-table-cell">
+            <div class="form-check form-switch d-inline-block m-0 cursor-pointer">
+              <input class="form-check-input cursor-pointer" type="checkbox" role="switch"
+                [checked]="sub.status === 'Active'" (change)="toggleStatus(sub)">
+            </div>
+          </td>
 
-                <button type="button" class="cat-action-btn btn-delete cursor-pointer" (click)="deleteSubCategory(sub)" ngbTooltip="Delete">
-                  <iconify-icon icon="solar:trash-bin-minimalistic-2-broken" class="fs-16"></iconify-icon>
-                </button>
-              </div>
-            </td>
+          <!-- Actions (Desktop only) -->
+          <td class="text-end d-none d-lg-table-cell">
+            <div class="d-flex align-items-center justify-content-end gap-1.5">
+              <button type="button" class="cat-action-btn cursor-pointer" (click)="openEditModal(sub, subModal)"
+                ngbTooltip="Edit Sub Category">
+                <iconify-icon icon="solar:pen-2-broken" class="fs-16"></iconify-icon>
+              </button>
 
-          </tr>
+              <button type="button" class="cat-action-btn btn-delete cursor-pointer" (click)="deleteSubCategory(sub)"
+                ngbTooltip="Delete">
+                <iconify-icon icon="solar:trash-bin-minimalistic-2-broken" class="fs-16"></iconify-icon>
+              </button>
+            </div>
+          </td>
 
-          <!-- Child Details Row (Mobile / Small Screens: Rendered when expanded) -->
-          @if (isRowExpanded(sub.id)) {
-            <tr class="dtr-child-row d-lg-none">
-              <td colspan="100%" class="p-0 border-0">
-                <div class="dtr-child-box">
-                  <table class="table dtr-child-table mb-0">
-                    <tbody>
-                      <tr>
-                        <th class="dtr-child-title">Parent Category</th>
-                        <td class="dtr-child-data">
-                          <span class="badge bg-light text-primary border border-primary-subtle px-2.5 py-1 fs-11 fw-semibold">
-                            {{ sub.parentCategoryName }}
-                          </span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Sub-Sub Tags</th>
-                        <td class="dtr-child-data">
-                          <a [routerLink]="['/category/sub-sub-category']" [queryParams]="{ subcategory: sub.id }" 
-                             class="badge bg-light text-secondary border px-2 py-1 text-decoration-none cursor-pointer fs-11">
-                            {{ sub.subSubCategoryCount }} Sub-Sub Tags &rarr;
-                          </a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Active SKUs</th>
-                        <td class="dtr-child-data">
-                          <span class="fw-bold text-dark fs-13 font-jost">{{ sub.totalProducts | number }}</span>
-                          <span class="text-muted fs-11 ms-1">Items</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Status</th>
-                        <td class="dtr-child-data">
-                          <div class="d-flex align-items-center gap-2">
-                            <div class="form-check form-switch m-0 d-inline-block cursor-pointer">
-                              <input class="form-check-input cursor-pointer" type="checkbox" role="switch"
-                                     [checked]="sub.status === 'Active'"
-                                     (change)="toggleStatus(sub)">
-                            </div>
-                            <span class="badge" [class.bg-success-subtle]="sub.status === 'Active'" [class.text-success]="sub.status === 'Active'" [class.bg-danger-subtle]="sub.status !== 'Active'" [class.text-danger]="sub.status !== 'Active'">
-                              {{ sub.status }}
-                            </span>
-                          </div>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Action</th>
-                        <td class="dtr-child-data">
-                          <div class="d-flex align-items-center gap-2">
-                            <button type="button" (click)="openEditModal(sub, subModal)"
-                                    class="btn btn-sm btn-primary-subtle d-inline-flex align-items-center gap-1 py-1 px-2.5 fs-12 cursor-pointer">
-                              <iconify-icon icon="solar:pen-2-broken" class="fs-14"></iconify-icon>
-                              <span>Edit</span>
-                            </button>
-                            <button type="button" (click)="deleteSubCategory(sub)"
-                                    class="btn btn-sm btn-danger-subtle d-inline-flex align-items-center gap-1 py-1 px-2.5 fs-12 cursor-pointer">
-                              <iconify-icon icon="solar:trash-bin-minimalistic-2-broken" class="fs-14"></iconify-icon>
-                              <span>Delete</span>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </td>
-            </tr>
-          }
+        </tr>
+
+        <!-- Child Details Row (Mobile / Small Screens: Rendered when expanded) -->
+        @if (isRowExpanded(sub.id)) {
+        <tr class="dtr-child-row d-lg-none">
+          <td colspan="100%" class="p-0 border-0">
+            <div class="dtr-child-box">
+              <table class="table dtr-child-table mb-0">
+                <tbody>
+                  <tr>
+                    <th class="dtr-child-title">Parent Category</th>
+                    <td class="dtr-child-data">
+                      <span
+                        class="badge bg-light text-primary border border-primary-subtle px-2.5 py-1 fs-11 fw-semibold">
+                        {{ sub.parentCategoryName }}
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Sub-Sub Tags</th>
+                    <td class="dtr-child-data">
+                      <a [routerLink]="['/category/sub-sub-category']" [queryParams]="{ subcategory: sub.id }"
+                        class="badge bg-light text-secondary border px-2 py-1 text-decoration-none cursor-pointer fs-11">
+                        {{ sub.subSubCategoryCount }} Sub-Sub Tags &rarr;
+                      </a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Active SKUs</th>
+                    <td class="dtr-child-data">
+                      <span class="fw-bold text-dark fs-13 font-jost">{{ sub.totalProducts | number }}</span>
+                      <span class="text-muted fs-11 ms-1">Items</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Status</th>
+                    <td class="dtr-child-data">
+                      <div class="d-flex align-items-center gap-2">
+                        <div class="form-check form-switch m-0 d-inline-block cursor-pointer">
+                          <input class="form-check-input cursor-pointer" type="checkbox" role="switch"
+                            [checked]="sub.status === 'Active'" (change)="toggleStatus(sub)">
+                        </div>
+                        <span class="badge" [class.bg-success-subtle]="sub.status === 'Active'"
+                          [class.text-success]="sub.status === 'Active'"
+                          [class.bg-danger-subtle]="sub.status !== 'Active'"
+                          [class.text-danger]="sub.status !== 'Active'">
+                          {{ sub.status }}
+                        </span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Action</th>
+                    <td class="dtr-child-data">
+                      <div class="d-flex align-items-center gap-2">
+                        <button type="button" (click)="openEditModal(sub, subModal)"
+                          class="btn btn-sm btn-primary-subtle d-inline-flex align-items-center gap-1 py-1 px-2.5 fs-12 cursor-pointer">
+                          <iconify-icon icon="solar:pen-2-broken" class="fs-14"></iconify-icon>
+                          <span>Edit</span>
+                        </button>
+                        <button type="button" (click)="deleteSubCategory(sub)"
+                          class="btn btn-sm btn-danger-subtle d-inline-flex align-items-center gap-1 py-1 px-2.5 fs-12 cursor-pointer">
+                          <iconify-icon icon="solar:trash-bin-minimalistic-2-broken" class="fs-14"></iconify-icon>
+                          <span>Delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </td>
+        </tr>
+        }
         } @empty {
-          <tr>
-            <td colspan="8" class="text-center py-5">
-              <div class="d-flex flex-column align-items-center justify-content-center">
-                <div class="rounded-circle p-3 bg-light text-muted mb-2">
-                  <iconify-icon icon="solar:box-minimalistic-linear" class="fs-32"></iconify-icon>
-                </div>
-                <h6 class="fw-bold text-dark mb-1">No Sub Categories Found</h6>
-                <p class="text-muted fs-12 mb-3">No subcategories match your filters or search query.</p>
-                <button type="button" class="btn btn-sm btn-outline-primary fs-12 cursor-pointer" 
-                        (click)="clearSearch(); selectedCategoryId = 'all'; setStatusFilter('all')">
-                  Reset All Filters
-                </button>
+        <tr>
+          <td colspan="8" class="text-center py-5">
+            <div class="d-flex flex-column align-items-center justify-content-center">
+              <div class="rounded-circle p-3 bg-light text-muted mb-2">
+                <iconify-icon icon="solar:box-minimalistic-linear" class="fs-32"></iconify-icon>
               </div>
-            </td>
-          </tr>
+              <h6 class="fw-bold text-dark mb-1">No Sub Categories Found</h6>
+              <p class="text-muted fs-12 mb-3">No subcategories match your filters or search query.</p>
+              <button type="button" class="btn btn-sm btn-outline-primary fs-12 cursor-pointer"
+                (click)="clearSearch(); selectedCategoryId = 'all'; setStatusFilter('all')">
+                Reset All Filters
+              </button>
+            </div>
+          </td>
+        </tr>
         }
       </tbody>
     </table>
@@ -313,22 +320,17 @@
   <!-- Footer Pagination & Count Info -->
   <div class="p-2.5 p-sm-3 bg-white border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
     <div class="fs-11 fs-sm-12 text-muted">
-      Showing <span class="fw-semibold text-dark">{{ filteredSubCategories.length ? ((currentPage - 1) * pageSize) + 1 : 0 }}</span> to
+      Showing <span class="fw-semibold text-dark">{{ filteredSubCategories.length ? ((currentPage - 1) * pageSize) + 1 :
+        0 }}</span> to
       <span class="fw-semibold text-dark">{{ currentEndIndex }}</span> of
       <span class="fw-semibold text-dark">{{ filteredSubCategories.length }}</span>
     </div>
 
     @if (filteredSubCategories.length > pageSize) {
-      <ngb-pagination
-        [(page)]="currentPage"
-        [pageSize]="pageSize"
-        [collectionSize]="filteredSubCategories.length"
-        [maxSize]="3"
-        [rotate]="true"
-        [boundaryLinks]="false"
-        (pageChange)="onPageChange($event)"
-        class="pagination-sm mb-0 cursor-pointer">
-      </ngb-pagination>
+    <ngb-pagination [(page)]="currentPage" [pageSize]="pageSize" [collectionSize]="filteredSubCategories.length"
+      [maxSize]="3" [rotate]="true" [boundaryLinks]="false" (pageChange)="onPageChange($event)"
+      class="pagination-sm mb-0 cursor-pointer">
+    </ngb-pagination>
     }
   </div>
 
@@ -338,57 +340,183 @@
      Add / Edit Subcategory Modal
      ======================================================== -->
 <ng-template #subModal let-modal>
-  <div class="modal-header border-bottom py-3 px-4 bg-white d-flex align-items-center justify-content-between">
-    <h5 class="modal-title fw-bold text-dark mb-0 fs-16 font-jost">
-      {{ modalMode === 'add' ? 'Create Sub Category' : 'Edit Sub Category' }}
-    </h5>
+  <div class="modal-header border-bottom py-2.5 px-3.5 bg-white d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-2">
+      <iconify-icon icon="solar:layers-minimalistic-bold-duotone" class="text-primary fs-18"></iconify-icon>
+      <h5 class="modal-title fw-bold text-dark mb-0 fs-15 font-jost">
+        {{ modalMode === 'add' ? 'Add Sub Category' : 'Sub Category' }}
+      </h5>
+    </div>
     <button type="button" class="btn-close cursor-pointer" aria-label="Close" (click)="modal.dismiss()"></button>
   </div>
 
-  <div class="modal-body p-4">
-    <div class="mb-3">
-      <label class="form-label fs-12 fw-semibold text-dark mb-1">Parent Master Category <span class="text-danger">*</span></label>
-      <app-themed-select ariaLabel="Parent master category" [options]="categoryOptions" [(ngModel)]="subCategoryForm.parentCategoryId" />
-    </div>
-
-    <div class="row g-3 mb-3">
-      <div class="col-8">
-        <label class="form-label fs-12 fw-semibold text-dark mb-1">Sub Category Name <span class="text-danger">*</span></label>
-        <input type="text" [(ngModel)]="subCategoryForm.name" class="form-control form-control-sm fs-12" 
-               placeholder="e.g. Farm Fresh Milk, Artisanal Bread">
+  <div class="modal-body p-3 sub-modal-body">
+    <div class="row g-2.5">
+      <!-- Category & Status -->
+      <div class="col-md-8 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Category <span class="text-danger">*</span></label>
+        <app-themed-select ariaLabel="Select Category" [options]="categoryOptions"
+          [(ngModel)]="subCategoryForm.parentCategoryId" />
       </div>
-      <div class="col-4">
+
+      <div class="col-md-4 col-12">
         <label class="form-label fs-12 fw-semibold text-dark mb-1">Status</label>
         <app-themed-select ariaLabel="Status" [options]="statusOptions" [(ngModel)]="subCategoryForm.status" />
       </div>
-    </div>
 
-    <div class="mb-0">
-      <label class="form-label fs-12 fw-semibold text-dark mb-1">Thumbnail Image URL</label>
-      <div class="d-flex align-items-center gap-2">
-        <input type="text" [(ngModel)]="subCategoryForm.image" class="form-control form-control-sm fs-12 flex-grow-1" 
-               placeholder="https://images.unsplash.com/...">
-        <div class="d-flex align-items-center justify-content-center rounded-2 border bg-light flex-shrink-0" 
-             style="width: 44px; height: 44px; overflow: hidden;">
-          @if (subCategoryForm.image) {
-            <img [src]="subCategoryForm.image" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;">
-          } @else {
-            <iconify-icon icon="solar:gallery-wide-linear" class="text-muted fs-20"></iconify-icon>
+      <!-- Name (English) & Description (English) -->
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Name (English) <span
+            class="text-danger">*</span></label>
+        <input type="text" [(ngModel)]="subCategoryForm.name" class="form-control sub-input"
+          placeholder="e.g. Farm Fresh Milk, Artisanal Bread">
+      </div>
+
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">
+          Description (English)
+          <span class="text-muted fw-normal fs-11 ms-1">(For SEO purpose)</span>
+        </label>
+        <input type="text" [(ngModel)]="subCategoryForm.description" class="form-control sub-input"
+          placeholder="Brief description">
+      </div>
+
+      <!-- Meta Title + Generate with AI -->
+      <div class="col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Meta Title</label>
+        <div class="input-group sub-input-group">
+          <input type="text" class="form-control" [(ngModel)]="subCategoryForm.metaTitle" placeholder="Meta Title">
+          <button type="button" class="btn ai-generate-btn d-inline-flex align-items-center gap-1.5 px-3"
+            (click)="generateAiSeo()">
+            <iconify-icon icon="solar:magic-stick-3-bold" class="fs-14"></iconify-icon>
+            <span>Generate with AI</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Meta Description -->
+      <div class="col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Meta Description</label>
+        <textarea class="form-control sub-textarea" rows="2" [(ngModel)]="subCategoryForm.metaDescription"
+          placeholder="Meta Description"></textarea>
+      </div>
+
+      <!-- Priority & Order Type -->
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Priority</label>
+        <input type="number" min="1" [(ngModel)]="subCategoryForm.priority" class="form-control sub-input"
+          placeholder="1">
+      </div>
+
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Order Type</label>
+        <app-themed-select ariaLabel="Order Type" [options]="orderTypeOptions"
+          [(ngModel)]="subCategoryForm.orderType" />
+      </div>
+
+      <!-- Available From & Available To -->
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Available From</label>
+        <input type="time" [(ngModel)]="subCategoryForm.availableFrom" class="form-control sub-input">
+      </div>
+
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Available To</label>
+        <input type="time" [(ngModel)]="subCategoryForm.availableTo" class="form-control sub-input">
+      </div>
+
+      <!-- App Only & Custom Label -->
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Visibility</label>
+        <div class="sub-toggle-box">
+          <span class="fs-12 fw-semibold text-dark">App Only</span>
+          <div class="form-check form-switch mb-0">
+            <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="subAppOnlyToggle"
+              [(ngModel)]="subCategoryForm.appOnly">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Custom Label</label>
+        <input type="text" [(ngModel)]="subCategoryForm.customLabel" class="form-control sub-input"
+          placeholder="Custom Label">
+      </div>
+
+      <!-- Status (Days) -->
+      <div class="col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Status (Days)</label>
+        <div class="sub-days-grid">
+          @for (day of weekDays; track day.key) {
+          <label class="sub-day-check">
+            <input type="checkbox" class="form-check-input cursor-pointer"
+              [(ngModel)]="subCategoryForm.activeDays[day.key]">
+            <span>{{ day.label }}</span>
+          </label>
           }
         </div>
+      </div>
+
+      <!-- Image (No Section Banner) -->
+      <div class="col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Image</label>
+        <div class="input-group sub-input-group">
+          <label class="btn choose-file-btn d-inline-flex align-items-center gap-1.5 mb-0 cursor-pointer">
+            <iconify-icon icon="solar:gallery-add-bold-duotone" class="fs-15"></iconify-icon>
+            <span>Choose File</span>
+            <input type="file" accept="image/*" class="d-none" (change)="onFileSelected($event)">
+          </label>
+          <input type="text" class="form-control bg-white" [value]="selectedFileName || 'No file chosen'" readonly
+            aria-label="Selected sub category image file">
+          <button type="button" class="btn gallery-select-btn px-3" (click)="showGallery = !showGallery">
+            Select From Gallery
+          </button>
+        </div>
+
+        <small class="text-muted fs-11 d-flex align-items-center gap-1 mt-1">
+          <iconify-icon icon="solar:info-circle-linear" class="fs-13 flex-shrink-0"></iconify-icon>
+          <span><strong>Note:</strong> Resolution &le; 400x400 px and Size &le; 200 KB.</span>
+        </small>
+
+        @if (imageWarning) {
+        <small class="text-warning-emphasis fs-11 d-block mt-1">{{ imageWarning }}</small>
+        }
+
+        @if (showGallery) {
+        <div class="sub-gallery-grid mt-1.5">
+          @for (g of galleryImages; track g.url) {
+          <button type="button" class="sub-gallery-thumb-btn" [class.selected]="subCategoryForm.image === g.url"
+            (click)="selectGalleryImage(g)">
+            <img [src]="g.url" [alt]="g.label" />
+            <small class="d-block text-truncate fs-10 text-muted mt-1">{{ g.label }}</small>
+          </button>
+          }
+        </div>
+        }
+
+        @if (subCategoryForm.image) {
+        <div class="d-flex align-items-center gap-2 mt-1.5 p-1.5 border rounded-2 bg-light-subtle">
+          <img [src]="subCategoryForm.image" alt="Preview"
+            style="width: 34px; height: 34px; object-fit: cover; border-radius: 6px; border: 1px solid #e2e8f0;">
+          <div class="min-w-0 flex-grow-1">
+            <input type="text" class="form-control form-control-sm fs-11" style="height: 30px; border-color: #cbd5e1;"
+              [(ngModel)]="subCategoryForm.image" placeholder="Or paste direct image URL">
+          </div>
+        </div>
+        }
       </div>
     </div>
   </div>
 
-  <div class="modal-footer border-top py-2.5 px-4 bg-light d-flex justify-content-end gap-2">
+  <div class="modal-footer border-top py-2.5 px-3.5 bg-light d-flex justify-content-end gap-2">
     <button type="button" class="btn btn-sm btn-outline-secondary fs-12 cursor-pointer px-3" (click)="modal.dismiss()">
-      Cancel
+      Close
     </button>
-    <button type="button" class="btn btn-sm btn-primary fs-12 cursor-pointer px-3" 
-            style="background: #2e3192; border-color: #2e3192;"
-            (click)="saveSubCategory(modal)">
-      <iconify-icon icon="solar:check-circle-bold" class="fs-15 align-middle me-1"></iconify-icon>
-      {{ modalMode === 'add' ? 'Save Sub Category' : 'Update Sub Category' }}
+    <button type="button"
+      class="btn btn-sm btn-primary fs-12 cursor-pointer px-3 d-inline-flex align-items-center gap-1.5"
+      style="background: #0351bd; border-color: #0351bd;" (click)="saveSubCategory(modal)">
+      <iconify-icon icon="solar:diskette-bold" class="fs-15"></iconify-icon>
+      <span>{{ modalMode === 'add' ? 'Save Sub Category' : 'Save Changes' }}</span>
     </button>
   </div>
 </ng-template>

@@ -1,71 +1,173 @@
 @if (activeModal) {
-  <div class="modal-header px-4 py-3">
-    <h5 id="edit-master-category-title" class="modal-title fw-bold fs-16">Edit Master Category</h5>
-    <button type="button" class="btn-close" aria-label="Close" (click)="cancel()"></button>
+<div class="modal-header px-3.5 py-2.5">
+  <div class="d-flex align-items-center gap-2">
+    <iconify-icon icon="solar:widget-2-bold-duotone" class="text-primary fs-18"></iconify-icon>
+    <h5 id="edit-master-category-title" class="modal-title fw-bold fs-15 font-jost">Category</h5>
   </div>
+  <button type="button" class="btn-close" aria-label="Close" (click)="cancel()"></button>
+</div>
 } @else {
-<!-- Header & Navigation -->
-<div class="d-flex flex-wrap align-items-center justify-content-end gap-3 mb-3">
-  <a routerLink="/category/list" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1.5 py-1.5 px-3 fs-12 cursor-pointer">
+<div class="d-flex flex-wrap align-items-center justify-content-end gap-2 mb-2.5">
+  <a routerLink="/category/list"
+    class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1.5 py-1.5 px-3 fs-12 cursor-pointer">
     <iconify-icon icon="solar:arrow-left-linear" class="fs-15"></iconify-icon>
     <span>Back to Categories</span>
   </a>
 </div>
-
 }
 
-<!-- Category Form -->
-    <div class="p-4" [class.cat-form-card]="!activeModal" [class.modal-body]="activeModal">
-      <div class="d-flex align-items-center justify-content-between mb-3">
-        <h5 class="fs-15 fw-bold text-dark mb-0 font-jost">Category Details</h5>
-        <span class="badge bg-light text-muted border font-monospace fs-11">{{ category.id }}</span>
+<div class="p-3" [class.cat-form-card]="!activeModal" [class.modal-body]="activeModal">
+  <div class="d-flex align-items-center justify-content-between mb-2.5">
+    <h5 class="fs-14 fw-bold text-dark mb-0 font-jost">Category Details</h5>
+    <span class="badge bg-light text-muted border font-monospace fs-11">{{ category.id }}</span>
+  </div>
+
+  <form (ngSubmit)="saveCategory()">
+    <div class="row g-2.5">
+      <!-- Name (English) & Description (English) -->
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Name (English) <span
+            class="text-danger">*</span></label>
+        <input type="text" class="form-control cat-input" [(ngModel)]="category.name" name="name"
+          placeholder="Name (English)" required>
       </div>
 
-      <form (ngSubmit)="saveCategory()">
-        <div class="row g-3">
-          
-          <!-- Category Name -->
-          <div class="col-md-8 col-12">
-            <label class="form-label fs-12 fw-semibold text-dark mb-1">Category Title <span class="text-danger">*</span></label>
-            <input type="text" class="form-control form-control-sm fs-13" 
-                   [(ngModel)]="category.name" name="name" required>
-            <small class="text-muted fs-11">The primary department name</small>
-          </div>
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">
+          Description (English)
+          <span class="text-muted fw-normal fs-11 ms-1">(For SEO purpose)</span>
+        </label>
+        <input type="text" class="form-control cat-input" [(ngModel)]="category.description" name="description"
+          placeholder="Description (English)">
+      </div>
 
-          <!-- Status -->
-          <div class="col-md-4 col-12">
-            <label class="form-label fs-12 fw-semibold text-dark mb-1">Status</label>
-            <app-themed-select ariaLabel="Status" [options]="statusOptions" [(ngModel)]="category.status" name="status" />
-            <small class="text-muted fs-11">Visibility in catalog</small>
-          </div>
-
-          <!-- Image URL -->
-          <div class="col-12">
-            <label class="form-label fs-12 fw-semibold text-dark mb-1">Category Thumbnail Image URL</label>
-            <input type="text" class="form-control form-control-sm fs-12" 
-                   [(ngModel)]="category.image" name="image">
-            <small class="text-muted fs-11">Direct image URL for department icon/thumbnail</small>
-          </div>
-
-          <!-- Description -->
-          <div class="col-12">
-            <label class="form-label fs-12 fw-semibold text-dark mb-1">Description</label>
-            <textarea class="form-control fs-12" rows="3" 
-                      [(ngModel)]="category.description" name="description"></textarea>
-          </div>
-
-        </div>
-
-        <!-- Form Actions -->
-        <div class="d-flex align-items-center justify-content-end gap-2 mt-4 pt-3 border-top">
-          <button type="button" (click)="cancel()" class="btn btn-sm btn-outline-secondary px-3 fs-12 cursor-pointer">
-            Cancel
-          </button>
-          <button type="submit" [disabled]="saving" class="btn btn-sm btn-primary px-4 fs-12 cursor-pointer"
-                  style="background: #2e3192; border-color: #2e3192;">
-            <iconify-icon icon="solar:check-circle-bold" class="fs-15 align-middle me-1"></iconify-icon>
-            Save Changes
+      <!-- Meta Title + Generate with AI -->
+      <div class="col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Meta Title</label>
+        <div class="input-group cat-input-group">
+          <input type="text" class="form-control" [(ngModel)]="category.metaTitle" name="metaTitle"
+            placeholder="Meta Title">
+          <button type="button" class="btn ai-generate-btn d-inline-flex align-items-center gap-1.5 px-3"
+            (click)="generateAiSeo()">
+            <iconify-icon icon="solar:magic-stick-3-bold" class="fs-14"></iconify-icon>
+            <span>Generate with AI</span>
           </button>
         </div>
-      </form>
+      </div>
+
+      <!-- Meta Description -->
+      <div class="col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Meta Description</label>
+        <textarea class="form-control cat-textarea" rows="2" [(ngModel)]="category.metaDescription"
+          name="metaDescription" placeholder="Meta Description"></textarea>
+      </div>
+
+      <!-- Priority & Order Type -->
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Priority</label>
+        <input type="number" min="1" class="form-control cat-input" [(ngModel)]="category.priority" name="priority"
+          placeholder="1">
+      </div>
+
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Order Type</label>
+        <app-themed-select ariaLabel="Order Type" [options]="orderTypeOptions" [(ngModel)]="category.orderType"
+          name="orderType" />
+      </div>
+
+      <!-- Opening Time & Closing Time -->
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Opening Time</label>
+        <input type="time" class="form-control cat-input" [(ngModel)]="category.openingTime" name="openingTime">
+      </div>
+
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Closing Time</label>
+        <input type="time" class="form-control cat-input" [(ngModel)]="category.closingTime" name="closingTime">
+      </div>
+
+      <!-- Global Delivery Only & Status -->
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Delivery Scope</label>
+        <div class="toggle-box">
+          <div class="d-flex align-items-center gap-1.5">
+            <span class="fs-12 fw-semibold text-dark">Global Delivery Only</span>
+            <iconify-icon icon="solar:info-circle-linear" class="text-muted fs-14 cursor-pointer"
+              ngbTooltip="Enable to make this category available for global delivery orders only"></iconify-icon>
+          </div>
+          <div class="form-check form-switch mb-0">
+            <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="editGlobalDeliveryOnly"
+              [(ngModel)]="category.globalDeliveryOnly" name="globalDeliveryOnly">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Status</label>
+        <app-themed-select ariaLabel="Status" [options]="statusOptions" [(ngModel)]="category.status" name="status" />
+      </div>
+
+      <!-- Category Image (No Category Banner per user request) -->
+      <div class="col-12">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Category Image</label>
+        <div class="input-group cat-input-group">
+          <label class="btn choose-file-btn d-inline-flex align-items-center gap-1.5 mb-0 cursor-pointer">
+            <iconify-icon icon="solar:gallery-add-bold-duotone" class="fs-15"></iconify-icon>
+            <span>Choose File</span>
+            <input type="file" accept="image/*" class="d-none" (change)="onFileSelected($event)">
+          </label>
+          <input type="text" class="form-control bg-white" [value]="selectedFileName || 'No file chosen'" readonly
+            aria-label="Selected category image file">
+          <button type="button" class="btn gallery-select-btn px-3" (click)="showGallery = !showGallery">
+            Select From Gallery
+          </button>
+        </div>
+
+        <small class="text-muted fs-11 d-flex align-items-center gap-1 mt-1">
+          <iconify-icon icon="solar:info-circle-linear" class="fs-13 flex-shrink-0"></iconify-icon>
+          <span><strong>Note:</strong> Resolution &le; 400x400 px and Size &le; 200 KB.</span>
+        </small>
+
+        @if (imageWarning) {
+        <small class="text-warning-emphasis fs-11 d-block mt-1">{{ imageWarning }}</small>
+        }
+
+        @if (showGallery) {
+        <div class="gallery-grid mt-1.5">
+          @for (g of galleryImages; track g.url) {
+          <button type="button" class="gallery-thumb-btn" [class.selected]="category.image === g.url"
+            (click)="selectGalleryImage(g)">
+            <img [src]="g.url" [alt]="g.label" />
+            <small class="d-block text-truncate fs-10 text-muted mt-1">{{ g.label }}</small>
+          </button>
+          }
+        </div>
+        }
+
+        @if (category.image) {
+        <div class="d-flex align-items-center gap-2 mt-1.5 p-1.5 border rounded-2 bg-light-subtle">
+          <img [src]="category.image" alt="Category preview"
+            style="width: 34px; height: 34px; object-fit: cover; border-radius: 6px; border: 1px solid #e2e8f0;">
+          <div class="min-w-0 flex-grow-1">
+            <input type="text" class="form-control form-control-sm fs-11" style="height: 30px; border-color: #cbd5e1;"
+              [(ngModel)]="category.image" name="image" placeholder="Or paste direct image URL">
+          </div>
+        </div>
+        }
+      </div>
     </div>
+
+    <!-- Form Actions -->
+    <div class="d-flex align-items-center justify-content-end gap-2 mt-3 pt-2.5 border-top">
+      <button type="button" (click)="cancel()" class="btn btn-sm btn-outline-secondary px-3 fs-12 cursor-pointer">
+        Close
+      </button>
+      <button type="submit" [disabled]="saving"
+        class="btn btn-sm btn-primary px-4 fs-12 cursor-pointer d-inline-flex align-items-center gap-1.5"
+        style="background: #0351bd; border-color: #0351bd;">
+        <iconify-icon icon="solar:diskette-bold" class="fs-15"></iconify-icon>
+        <span>Save Changes</span>
+      </button>
+    </div>
+  </form>
+</div>

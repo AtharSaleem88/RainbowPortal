@@ -41,12 +41,15 @@ export class OrdersWorkflowService {
     if (saved) {
       try {
         const parsed: RainbowOrder[] = JSON.parse(saved);
-        sourceOrders = parsed.map(p => {
+        const mergedSaved = parsed.map(p => {
           const base = RAINBOW_ORDERS.find(b => b.id === p.id);
           const baseItems = base?.items || [];
           return {
             ...base,
             ...p,
+            urgency: p.urgency || base?.urgency,
+            priorityTier: p.priorityTier || base?.priorityTier,
+            deliverySlotWindow: p.deliverySlotWindow || base?.deliverySlotWindow,
             substitutionPreference: p.substitutionPreference || base?.substitutionPreference,
             hasOutOfStockItems: p.hasOutOfStockItems !== undefined ? p.hasOutOfStockItems : base?.hasOutOfStockItems,
             dispatcherQueueStatus: p.dispatcherQueueStatus || base?.dispatcherQueueStatus || (p.status === 'Dispatch' ? 'Dispatched' : (p.status === 'Packed' ? 'Ready to Pick' : (p.status === 'Confirmed' ? 'In Dispatcher Queue' : 'Pending Verification'))),
@@ -66,6 +69,9 @@ export class OrdersWorkflowService {
             })
           };
         });
+        const existingIds = new Set(mergedSaved.map(o => o.id));
+        const newSeedOrders = RAINBOW_ORDERS.filter(b => !existingIds.has(b.id));
+        sourceOrders = [...newSeedOrders, ...mergedSaved];
       } catch {
         sourceOrders = RAINBOW_ORDERS;
       }
