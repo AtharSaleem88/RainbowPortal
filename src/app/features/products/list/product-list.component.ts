@@ -49,9 +49,6 @@ export class ProductListComponent implements OnInit {
   currentPage: number = 1;
   pageSize: number = 10;
 
-  // Selection
-  selectedIds: Set<string> = new Set<string>();
-
   // Toast feedback
   toastMessage: string | null = null;
   toastType: 'success' | 'info' | 'warning' = 'success';
@@ -194,42 +191,6 @@ export class ProductListComponent implements OnInit {
     return Math.min(this.currentPage * this.pageSize, this.filteredProducts.length);
   }
 
-  // Selection
-  get isAllSelected(): boolean {
-    const visible = this.paginatedProducts;
-    if (visible.length === 0) return false;
-    return visible.every(p => this.selectedIds.has(p.id));
-  }
-
-  get selectedCount(): number {
-    return this.selectedIds.size;
-  }
-
-  isSelected(id: string): boolean {
-    return this.selectedIds.has(id);
-  }
-
-  toggleSelect(id: string): void {
-    if (this.selectedIds.has(id)) {
-      this.selectedIds.delete(id);
-    } else {
-      this.selectedIds.add(id);
-    }
-  }
-
-  toggleSelectAll(event: any): void {
-    const checked = event.target.checked;
-    if (checked) {
-      this.paginatedProducts.forEach(p => this.selectedIds.add(p.id));
-    } else {
-      this.paginatedProducts.forEach(p => this.selectedIds.delete(p.id));
-    }
-  }
-
-  clearSelection(): void {
-    this.selectedIds.clear();
-  }
-
   // Filter & Page controls
   setStockFilter(tab: 'all' | 'in_stock' | 'out_of_stock'): void {
     this.stockFilter = tab;
@@ -333,16 +294,7 @@ export class ProductListComponent implements OnInit {
   async deleteProduct(product: ProductType): Promise<void> {
     if (await confirmAction(`Are you sure you want to delete "${product.name}" (${product.sku}) from the catalog?`)) {
       this.products = this.products.filter(p => p.id !== product.id);
-      this.selectedIds.delete(product.id);
       this.triggerToast(`"${product.name}" removed from catalog`, 'warning');
-    }
-  }
-
-  async bulkDelete(): Promise<void> {
-    if (await confirmAction(`Are you sure you want to delete ${this.selectedCount} selected product(s)?`)) {
-      this.products = this.products.filter(p => !this.selectedIds.has(p.id));
-      this.triggerToast(`${this.selectedCount} products deleted successfully`, 'warning');
-      this.clearSelection();
     }
   }
 
