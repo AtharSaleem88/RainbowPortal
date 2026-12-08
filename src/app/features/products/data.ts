@@ -92,7 +92,7 @@ export const ProductList: ProductType[] = [
     id: 'PRD-RW-001',
     sku: 'RW-FRZ-SH01',
     name: 'Chicken Shashlik',
-    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&auto=format&fit=crop&q=80',
+    image: 'assets/images/products/prd-chicken-shashlik.jpg',
     additionalImages: [
       'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=500&auto=format&fit=crop&q=80',
@@ -142,7 +142,7 @@ export const ProductList: ProductType[] = [
     id: 'PRD-RW-002',
     sku: 'RW-FRZ-WG02',
     name: 'Frozen Chicken Wings',
-    image: 'https://images.unsplash.com/photo-1527477321055-43615b629c42?w=500&auto=format&fit=crop&q=80',
+    image: 'assets/images/products/prd-chicken-wings.jpg',
     additionalImages: [
       'https://images.unsplash.com/photo-1527477321055-43615b629c42?w=500&auto=format&fit=crop&q=80'
     ],
@@ -183,7 +183,7 @@ export const ProductList: ProductType[] = [
     id: 'PRD-KN-003',
     sku: 'KN-NG-03',
     name: 'Crispy Chicken Nuggets',
-    image: 'https://images.unsplash.com/photo-1562967914-608f82629710?w=500&auto=format&fit=crop&q=80',
+    image: 'assets/images/products/prd-chicken-nuggets.jpg',
     additionalImages: [
       'https://images.unsplash.com/photo-1562967914-608f82629710?w=500&auto=format&fit=crop&q=80'
     ],
@@ -224,7 +224,7 @@ export const ProductList: ProductType[] = [
     id: 'PRD-DW-004',
     sku: 'DW-PR-04',
     name: 'Aloo Paratha',
-    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500&auto=format&fit=crop&q=80',
+    image: 'assets/images/products/prd-aloo-paratha.jpg',
     additionalImages: [
       'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500&auto=format&fit=crop&q=80'
     ],
@@ -265,7 +265,7 @@ export const ProductList: ProductType[] = [
     id: 'PRD-MN-005',
     sku: 'MN-CK-05',
     name: 'Chicken Chapli Kababs',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=500&auto=format&fit=crop&q=80',
+    image: 'assets/images/products/prd-chapli-kabab.jpg',
     additionalImages: [
       'https://images.unsplash.com/photo-1544025162-d76694265947?w=500&auto=format&fit=crop&q=80'
     ],
@@ -306,7 +306,7 @@ export const ProductList: ProductType[] = [
     id: 'PRD-RW-006',
     sku: 'RW-BC-06',
     name: 'Boneless Chicken Breast',
-    image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=500&auto=format&fit=crop&q=80',
+    image: 'assets/images/products/prd-chicken-breast.jpg',
     additionalImages: [
       'https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=500&auto=format&fit=crop&q=80'
     ],
@@ -347,7 +347,7 @@ export const ProductList: ProductType[] = [
     id: 'PRD-FF-007',
     sku: 'FF-PL-07',
     name: 'Fresh Spinach / Palak (Cleaned)',
-    image: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500&auto=format&fit=crop&q=80',
+    image: 'assets/images/products/prd-spinach.jpg',
     size: ['500g Bunch'],
     weight: '500g',
     mrp: 140,
@@ -385,7 +385,7 @@ export const ProductList: ProductType[] = [
     id: 'PRD-FF-008',
     sku: 'FF-GJ-08',
     name: 'Fresh Red Carrots / Gajar',
-    image: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=500&auto=format&fit=crop&q=80',
+    image: 'assets/images/products/prd-carrots.jpg',
     size: ['1000g'],
     weight: '1 Kg',
     mrp: 110,
@@ -423,7 +423,7 @@ export const ProductList: ProductType[] = [
     id: 'PRD-OL-009',
     sku: 'OL-MK-09',
     name: "Olper's Full Cream Milk 1L",
-    image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500&auto=format&fit=crop&q=80',
+    image: 'assets/images/products/prd-olpers-milk.jpg',
     size: ['1 Litre', '1.5 Litre Family Pack'],
     weight: '1 Litre',
     mrp: 330,
@@ -460,7 +460,7 @@ export const ProductList: ProductType[] = [
     id: 'PRD-DL-010',
     sku: 'DL-OL-10',
     name: 'Dalda Cooking Oil 5L Tin',
-    image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500&auto=format&fit=crop&q=80',
+    image: 'assets/images/products/prd-cooking-oil.jpg',
     size: ['5 Litre Tin'],
     weight: '5 Litres',
     mrp: 2800,
@@ -497,7 +497,7 @@ export const ProductList: ProductType[] = [
     id: 'PRD-TP-011',
     sku: 'TP-DN-11',
     name: 'Tapal Danedar Tea 900g Pouch',
-    image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500&auto=format&fit=crop&q=80',
+    image: 'assets/images/products/prd-danedar-tea.jpg',
     size: ['900g Economy Pouch'],
     weight: '900g',
     mrp: 1550,
@@ -534,7 +534,7 @@ export const ProductList: ProductType[] = [
     id: 'PRD-EG-012',
     sku: 'EG-CR-12',
     name: 'Farm Fresh White Eggs (Crate 30)',
-    image: 'https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=500&auto=format&fit=crop&q=80',
+    image: 'assets/images/products/prd-white-eggs.jpg',
     size: ['Crate of 30 Eggs'],
     weight: '30 pcs',
     mrp: 950,

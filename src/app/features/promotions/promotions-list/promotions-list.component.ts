@@ -440,17 +440,26 @@ export class PromotionsListComponent implements OnInit {
   refreshAllStatuses(): void {
     for (const p of this.promotions) {
       if (p.status !== 'Paused') {
-        p.status = this.computeStatusFromDates(p.startDate, p.endDate);
+        p.status = this.computeStatusFromDates(p.startDate, p.endDate, p.startTime, p.endTime);
       }
     }
   }
 
-  computeStatusFromDates(startDateStr?: string, endDateStr?: string): 'Active' | 'Scheduled' | 'Expired' {
+  computeStatusFromDates(
+    startDateStr?: string,
+    endDateStr?: string,
+    startTimeStr: string = '00:00',
+    endTimeStr: string = '23:59',
+  ): 'Active' | 'Scheduled' | 'Expired' {
     if (!startDateStr || !endDateStr) return 'Active';
-    const todayStr = new Date().toISOString().substring(0, 10);
-    if (todayStr < startDateStr) {
+    const now = new Date();
+    const pad = (n: number) => n.toString().padStart(2, '0');
+    const nowDateTime = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    const startDateTime = `${startDateStr}T${startTimeStr || '00:00'}`;
+    const endDateTime = `${endDateStr}T${endTimeStr || '23:59'}`;
+    if (nowDateTime < startDateTime) {
       return 'Scheduled';
-    } else if (todayStr > endDateStr) {
+    } else if (nowDateTime > endDateTime) {
       return 'Expired';
     } else {
       return 'Active';
@@ -817,8 +826,15 @@ export class PromotionsListComponent implements OnInit {
       targetBranchNames: [],
       startDate: new Date().toISOString().substring(0, 10),
       endDate: new Date(Date.now() + 14 * 86400000).toISOString().substring(0, 10),
+      startTime: '00:00',
+      endTime: '23:59',
     };
-    this.formPromo.status = this.computeStatusFromDates(this.formPromo.startDate, this.formPromo.endDate);
+    this.formPromo.status = this.computeStatusFromDates(
+      this.formPromo.startDate,
+      this.formPromo.endDate,
+      this.formPromo.startTime,
+      this.formPromo.endTime,
+    );
     this.updateEstimatedSkus();
 
     // Initialize branch selection map
@@ -834,7 +850,11 @@ export class PromotionsListComponent implements OnInit {
   // Open modal for Edit
   openEditModal(p: ProductPromotion, content: any) {
     this.isEditing = true;
-    this.formPromo = { ...p };
+    this.formPromo = {
+      ...p,
+      startTime: p.startTime || '00:00',
+      endTime: p.endTime || '23:59',
+    };
 
     // Sync Individual Cascading Selectors
     if (p.scope === 'individual' && p.productId) {
@@ -945,8 +965,24 @@ export class PromotionsListComponent implements OnInit {
       }
     }
 
-    // Automatically compute promotion status relying strictly on the active schedule dates
-    const computedStatus = this.computeStatusFromDates(this.formPromo.startDate, this.formPromo.endDate);
+    const startTime = this.formPromo.startTime || '00:00';
+    const endTime = this.formPromo.endTime || '23:59';
+    if (
+      this.formPromo.startDate &&
+      this.formPromo.endDate &&
+      `${this.formPromo.endDate}T${endTime}` < `${this.formPromo.startDate}T${startTime}`
+    ) {
+      void showSaveValidation('End date and timing must be after start date and timing.');
+      return;
+    }
+
+    // Automatically compute promotion status relying strictly on the active schedule dates & timing
+    const computedStatus = this.computeStatusFromDates(
+      this.formPromo.startDate,
+      this.formPromo.endDate,
+      startTime,
+      endTime,
+    );
     this.formPromo.status = computedStatus;
 
     if (this.isEditing && this.formPromo.id) {
@@ -955,6 +991,8 @@ export class PromotionsListComponent implements OnInit {
         this.promotions[idx] = {
           ...this.promotions[idx],
           ...this.formPromo,
+          startTime,
+          endTime,
           status: computedStatus,
           targetBranchIds: targetedIds,
           targetBranchNames: targetedNames,
@@ -983,6 +1021,8 @@ export class PromotionsListComponent implements OnInit {
         targetBranchNames: targetedNames,
         startDate: this.formPromo.startDate || new Date().toISOString().substring(0, 10),
         endDate: this.formPromo.endDate || new Date(Date.now() + 14 * 86400000).toISOString().substring(0, 10),
+        startTime,
+        endTime,
         status: computedStatus,
         ordersCount: 0,
         totalSavingsGiven: 0,

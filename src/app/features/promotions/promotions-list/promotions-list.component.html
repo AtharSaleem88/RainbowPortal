@@ -811,7 +811,7 @@
       }
     </div>
 
-    <!-- Validity Schedule (Status automatically driven by active dates) -->
+    <!-- Validity Schedule (Status automatically driven by active dates and timing) -->
     <div class="p-3 bg-white rounded-3 border">
       <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
         <span class="fs-11 text-uppercase text-muted fw-bold d-inline-flex align-items-center gap-1">
@@ -825,8 +825,16 @@
           <input type="date" [(ngModel)]="formPromo.startDate" class="form-control form-control-sm form-control-sleek">
         </div>
         <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">Start Timing <span class="text-danger">*</span></label>
+          <input type="time" [(ngModel)]="formPromo.startTime" class="form-control form-control-sm form-control-sleek">
+        </div>
+        <div class="col-md-6">
           <label class="form-label fs-11 text-muted mb-1">End Date <span class="text-danger">*</span></label>
           <input type="date" [(ngModel)]="formPromo.endDate" class="form-control form-control-sm form-control-sleek">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">End Timing <span class="text-danger">*</span></label>
+          <input type="time" [(ngModel)]="formPromo.endTime" class="form-control form-control-sm form-control-sleek">
         </div>
       </div>
     </div>
