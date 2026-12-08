@@ -3,7 +3,8 @@
      ======================================================== -->
 <div class="d-flex flex-wrap align-items-center justify-content-end gap-3 mb-3">
   @if (isBranchLocked) {
-    <span class="badge bg-primary-subtle text-primary border border-primary-subtle"><iconify-icon icon="solar:lock-keyhole-bold" class="align-middle me-1"></iconify-icon>{{currentBranchDisplayName}}</span>
+  <span class="badge bg-primary-subtle text-primary border border-primary-subtle"><iconify-icon
+      icon="solar:lock-keyhole-bold" class="align-middle me-1"></iconify-icon>{{currentBranchDisplayName}}</span>
   }
 
   <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -24,11 +25,15 @@
     </div>
 
     <!-- Actions -->
-    <button type="button" (click)="resetFilters()" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12" title="Reload / Reset Filters">
+    <button type="button" (click)="resetFilters()"
+      class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12"
+      title="Reload / Reset Filters">
       <iconify-icon icon="solar:restart-linear" class="fs-14"></iconify-icon>
       <span>Reload</span>
     </button>
-    <button type="button" (click)="exportToCsv()" class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12" title="Export CSV">
+    <button type="button" (click)="exportToCsv()"
+      class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12"
+      title="Export CSV">
       <iconify-icon icon="solar:file-download-bold" class="fs-14"></iconify-icon>
       <span>Export CSV</span>
     </button>
@@ -39,11 +44,12 @@
      Operational Feedback Alert Banner
      ======================================================== -->
 @if (actionFeedback) {
-  <div class="alert alert-dismissible fade show d-flex align-items-center gap-2 py-2 px-3 mb-3 border fs-12 shadow-sm alert-success border-success-subtle bg-success-subtle text-success">
-    <iconify-icon icon="solar:check-circle-bold" class="fs-16 flex-shrink-0"></iconify-icon>
-    <div class="flex-grow-1 fw-medium">{{ actionFeedback }}</div>
-    <button type="button" class="btn-close p-2 fs-10" (click)="actionFeedback = null"></button>
-  </div>
+<div
+  class="alert alert-dismissible fade show d-flex align-items-center gap-2 py-2 px-3 mb-3 border fs-12 shadow-sm alert-success border-success-subtle bg-success-subtle text-success">
+  <iconify-icon icon="solar:check-circle-bold" class="fs-16 flex-shrink-0"></iconify-icon>
+  <div class="flex-grow-1 fw-medium">{{ actionFeedback }}</div>
+  <button type="button" class="btn-close p-2 fs-10" (click)="actionFeedback = null"></button>
+</div>
 }
 
 <!-- ========================================================
@@ -60,19 +66,23 @@
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
       <!-- Status Filter Segmented Control -->
       <div class="filter-segmented-control">
-        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'all'" (click)="setStatusTab('all')">
+        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'all'"
+          (click)="setStatusTab('all')">
           <span>All Reviews</span>
           <span class="count-pill">{{ counts.all }}</span>
         </button>
-        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Pending Moderation'" (click)="setStatusTab('Pending Moderation')">
+        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Pending Moderation'"
+          (click)="setStatusTab('Pending Moderation')">
           <span>Needs Review</span>
           <span class="count-pill">{{ counts.pending }}</span>
         </button>
-        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Approved'" (click)="setStatusTab('Approved')">
+        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Approved'"
+          (click)="setStatusTab('Approved')">
           <span>Live on App</span>
           <span class="count-pill">{{ counts.approved }}</span>
         </button>
-        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Rejected'" (click)="setStatusTab('Rejected')">
+        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Rejected'"
+          (click)="setStatusTab('Rejected')">
           <span>Hidden / Rejected</span>
           <span class="count-pill">{{ counts.rejected }}</span>
         </button>
@@ -83,17 +93,16 @@
         <div class="search-box-wrapper flex-grow-1">
           <iconify-icon icon="solar:magnifer-linear" class="search-icon"></iconify-icon>
           <input type="text" [(ngModel)]="searchTerm" (input)="onSearchChange()"
-                 class="form-control search-input shadow-none"
-                 placeholder="Search Order#, customer, comment...">
+            class="form-control search-input shadow-none" placeholder="Search Order#, customer, comment...">
           @if (searchTerm) {
-            <button class="clear-search-btn" type="button" (click)="clearSearch()" title="Clear search">
-              <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
-            </button>
+          <button class="clear-search-btn" type="button" (click)="clearSearch()" title="Clear search">
+            <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+          </button>
           }
         </div>
 
         <select appThemedDropdown [ngModel]="pageSize" (ngModelChange)="pageSize = $event; currentPage = 1"
-                class="form-select page-select-input shadow-none" title="Rows per page">
+          class="form-select page-select-input shadow-none" title="Rows per page">
           <option [ngValue]="8">8 / page</option>
           <option [ngValue]="16">16 / page</option>
           <option [ngValue]="24">24 / page</option>
@@ -109,16 +118,17 @@
       <div class="filter-control-wrap">
         <span class="filter-title">Store Branch:</span>
         @if (isBranchLocked) {
-          <div class="d-inline-flex align-items-center gap-1 px-2.5 py-1 bg-white border rounded text-dark fs-12 fw-semibold">
-            <iconify-icon icon="solar:lock-keyhole-bold" class="text-primary fs-14"></iconify-icon>
-            <span>{{ currentBranchDisplayName }}</span>
-          </div>
+        <div
+          class="d-inline-flex align-items-center gap-1 px-2.5 py-1 bg-white border rounded text-dark fs-12 fw-semibold">
+          <iconify-icon icon="solar:lock-keyhole-bold" class="text-primary fs-14"></iconify-icon>
+          <span>{{ currentBranchDisplayName }}</span>
+        </div>
         } @else {
-          <select appThemedDropdown [(ngModel)]="selectedBranch" class="filter-dropdown" (change)="currentPage = 1">
-            @for (b of branches; track b.id) {
-              <option [value]="b.id">{{ b.name }}</option>
-            }
-          </select>
+        <select appThemedDropdown [(ngModel)]="selectedBranch" class="filter-dropdown" (change)="currentPage = 1">
+          @for (b of branches; track b.id) {
+          <option [value]="b.id">{{ b.name }}</option>
+          }
+        </select>
         }
       </div>
 
@@ -141,12 +151,14 @@
       <span class="text-muted fs-11">
         Found <strong>{{ filteredFeedbacks.length }}</strong> reviews
       </span>
-      @if (searchTerm || (!isBranchLocked && selectedBranch !== 'all') || selectedStatus !== 'all' || selectedRating !== 'all') {
-        <button type="button" class="btn btn-sm btn-link text-decoration-none p-0 fs-11 text-danger d-inline-flex align-items-center gap-1"
-                (click)="resetFilters()">
-          <iconify-icon icon="solar:trash-bin-minimalistic-linear"></iconify-icon>
-          <span>Reset</span>
-        </button>
+      @if (searchTerm || (!isBranchLocked && selectedBranch !== 'all') || selectedStatus !== 'all' || selectedRating !==
+      'all') {
+      <button type="button"
+        class="btn btn-sm btn-link text-decoration-none p-0 fs-11 text-danger d-inline-flex align-items-center gap-1"
+        (click)="resetFilters()">
+        <iconify-icon icon="solar:trash-bin-minimalistic-linear"></iconify-icon>
+        <span>Reset</span>
+      </button>
       }
     </div>
   </div>
@@ -167,168 +179,178 @@
       </thead>
       <tbody>
         @for (item of paginatedFeedbacks; track item.id) {
-          <tr class="cat-row" [class.dtr-row-expanded]="isRowExpanded(item.id)">
-            <!-- Mobile Expand Toggle (+) / (-) -->
-            <td class="dtr-control-col d-lg-none text-center">
-              <button type="button" class="dtr-control-btn"
-                      [class.expanded]="isRowExpanded(item.id)"
-                      (click)="toggleRowExpand(item.id); $event.stopPropagation()"
-                      [attr.aria-expanded]="isRowExpanded(item.id)"
-                      [title]="isRowExpanded(item.id) ? 'Collapse details' : 'Expand details'">
-                @if (isRowExpanded(item.id)) {
-                  <iconify-icon icon="solar:minus-circle-bold" class="fs-18 text-danger align-middle"></iconify-icon>
-                } @else {
-                  <iconify-icon icon="solar:add-circle-bold" class="fs-18 text-primary align-middle"></iconify-icon>
-                }
-              </button>
-            </td>
-
-            <!-- Col 1: ORDER & RATING -->
-            <td>
-              <div class="d-inline-block badge bg-primary-subtle text-primary border border-primary-subtle font-monospace fs-11 px-2 py-0.5">
-                #{{ item.orderId }}
-              </div>
-              <div class="feedback-rating d-flex align-items-center gap-0.5 text-warning fs-12 mt-1">
-                @for (star of getStarArray(item.rating); track $index) {
-                  @if (star === 1) {
-                    <iconify-icon icon="solar:star-bold"></iconify-icon>
-                  } @else {
-                    <iconify-icon icon="solar:star-line-duotone" class="text-muted"></iconify-icon>
-                  }
-                }
-                <span class="text-dark fw-bold fs-11 ms-0.5">({{ item.rating }}.0)</span>
-              </div>
-              <small class="feedback-date text-muted fs-11 d-block mt-0.5">{{ item.date }}</small>
-            </td>
-
-            <!-- Col 2: CUSTOMER & BRANCH -->
-            <td>
-              <div class="d-flex align-items-center gap-2 mb-0.5 flex-wrap">
-                <span class="fw-bold text-dark fs-13">{{ item.customer.name }}</span>
-                @if (item.customer.totalOrders > 1) {
-                  <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-10 fw-semibold">
-                    Repeat ({{ item.customer.totalOrders }})
-                  </span>
-                }
-              </div>
-              <a [href]="'tel:' + item.customer.phone" class="text-primary fs-11 text-decoration-none fw-medium d-block">
-                {{ item.customer.phone }}
-              </a>
-              <small class="text-muted text-truncate d-block fs-11" [title]="item.branch">
-                <iconify-icon icon="solar:shop-2-bold" class="text-muted me-1"></iconify-icon>
-                {{ item.branch }}
-              </small>
-            </td>
-
-            <!-- Col 3: REVIEW COMMENT (Desktop) -->
-            <td class="d-none d-lg-table-cell">
-              <p class="feedback-comment fs-12 text-dark mb-0" [title]="item.comment">
-                &ldquo;{{ item.comment }}&rdquo;
-              </p>
-              @if (item.adminReply) {
-                <div class="mt-2 p-2 px-2 rounded-2 bg-light border text-muted fs-11">
-                  <strong class="text-primary">Rainbow Reply:</strong> {{ item.adminReply }}
-                </div>
+        <tr class="cat-row" [class.dtr-row-expanded]="isRowExpanded(item.id)">
+          <!-- Mobile Expand Toggle (+) / (-) -->
+          <td class="dtr-control-col d-lg-none text-center">
+            <button type="button" class="dtr-control-btn" [class.expanded]="isRowExpanded(item.id)"
+              (click)="toggleRowExpand(item.id); $event.stopPropagation()" [attr.aria-expanded]="isRowExpanded(item.id)"
+              [title]="isRowExpanded(item.id) ? 'Collapse details' : 'Expand details'">
+              @if (isRowExpanded(item.id)) {
+              <iconify-icon icon="solar:minus-circle-bold" class="fs-18 text-danger align-middle"></iconify-icon>
+              } @else {
+              <iconify-icon icon="solar:add-circle-bold" class="fs-18 text-primary align-middle"></iconify-icon>
               }
-            </td>
+            </button>
+          </td>
 
-            <!-- Col 4: STATUS (Desktop) -->
-            <td class="text-center d-none d-lg-table-cell">
-              <span class="badge px-2 py-1 fs-11 fw-semibold d-inline-flex align-items-center gap-1" [ngClass]="getStatusBadgeClass(item.status)">
-                @if (item.status === 'Approved') {
-                  <iconify-icon icon="solar:check-circle-bold" class="fs-12"></iconify-icon>
-                  Live on App
-                } @else if (item.status === 'Pending Moderation') {
-                  <iconify-icon icon="solar:clock-circle-bold" class="fs-12"></iconify-icon>
-                  Needs Review
-                } @else {
-                  <iconify-icon icon="solar:close-circle-bold" class="fs-12"></iconify-icon>
-                  Hidden
-                }
+          <!-- Col 1: ORDER & RATING -->
+          <td>
+            <div
+              class="d-inline-block badge bg-primary-subtle text-primary border border-primary-subtle font-monospace fs-11 px-2 py-0.5">
+              #{{ item.orderId }}
+            </div>
+            <div class="feedback-rating d-flex align-items-center gap-0.5 text-warning fs-12 mt-1">
+              @for (star of getStarArray(item.rating); track $index) {
+              @if (star === 1) {
+              <iconify-icon icon="solar:star-bold"></iconify-icon>
+              } @else {
+              <iconify-icon icon="solar:star-line-duotone" class="text-muted"></iconify-icon>
+              }
+              }
+              <span class="text-dark fw-bold fs-11 ms-0.5">({{ item.rating }}.0)</span>
+            </div>
+            <small class="feedback-date text-muted fs-11 d-block mt-0.5">{{ item.date }}</small>
+          </td>
+
+          <!-- Col 2: CUSTOMER & BRANCH -->
+          <td>
+            <div class="d-flex align-items-center gap-2 mb-0.5 flex-wrap">
+              <span class="fw-bold text-dark fs-13">{{ item.customer.name }}</span>
+              @if (item.customer.totalOrders > 1) {
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-10 fw-semibold">
+                Repeat ({{ item.customer.totalOrders }})
               </span>
-            </td>
+              }
+            </div>
+            <a [href]="'tel:' + item.customer.phone" class="text-primary fs-11 text-decoration-none fw-medium d-block">
+              {{ item.customer.phone }}
+            </a>
+            <small class="text-muted text-truncate d-block fs-11" [title]="item.branch">
+              <iconify-icon icon="solar:shop-2-bold" class="text-muted me-1"></iconify-icon>
+              {{ item.branch }}
+            </small>
+          </td>
 
-            <!-- Col 5: ACTIONS (Desktop) -->
-            <td class="text-end d-none d-lg-table-cell">
-              <div class="d-flex gap-2 justify-content-end align-items-center">
-                <button type="button" class="cat-action-btn" (click)="openDetailModal(item, detailModal)" ngbTooltip="Review & Reply" aria-label="Review and reply">
-                  <iconify-icon icon="solar:eye-linear" class="fs-15"></iconify-icon>
-                </button>
-                @if (item.status === 'Pending Moderation') {
-                  <button type="button" class="cat-action-btn btn-approve" (click)="approveFeedback(item)" ngbTooltip="Approve & Publish" aria-label="Approve and publish review">
-                    <iconify-icon icon="solar:check-circle-bold" class="fs-15"></iconify-icon>
-                  </button>
-                  <button type="button" class="cat-action-btn btn-reject" (click)="rejectFeedback(item)" ngbTooltip="Reject Review" aria-label="Reject review">
-                    <iconify-icon icon="solar:close-circle-bold" class="fs-15"></iconify-icon>
-                  </button>
-                } @else {
-                  <button type="button" class="cat-action-btn" (click)="toggleLiveStatus(item)" [attr.aria-label]="item.displayOnStorefront ? 'Hide review' : 'Publish review'" [ngbTooltip]="item.displayOnStorefront ? 'Hide from storefront' : 'Publish to storefront'">
-                    <iconify-icon [icon]="item.displayOnStorefront ? 'solar:eye-closed-bold' : 'solar:eye-bold'" [class.text-danger]="item.displayOnStorefront" [class.text-success]="!item.displayOnStorefront" class="fs-15"></iconify-icon>
-                  </button>
-                }
-              </div>
-            </td>
-          </tr>
+          <!-- Col 3: REVIEW COMMENT (Desktop) -->
+          <td class="d-none d-lg-table-cell">
+            <p class="feedback-comment fs-12 text-dark mb-0" [title]="item.comment">
+              &ldquo;{{ item.comment }}&rdquo;
+            </p>
+            @if (item.adminReply) {
+            <div class="mt-2 p-2 px-2 rounded-2 bg-light border text-muted fs-11">
+              <strong class="text-primary">Rainbow Reply:</strong> {{ item.adminReply }}
+            </div>
+            }
+          </td>
 
-          <!-- Child Details Row (Mobile / Small Screens: Rendered when expanded) -->
-          @if (isRowExpanded(item.id)) {
-            <tr class="dtr-child-row d-lg-none">
-              <td colspan="100%" class="p-0 border-0">
-                <div class="dtr-child-box">
-                  <table class="table dtr-child-table mb-0">
-                    <tbody>
-                      <tr>
-                        <th class="dtr-child-title">Customer Review</th>
-                        <td class="dtr-child-data">
-                          <p class="fs-12 text-dark mb-1">&ldquo;{{ item.comment }}&rdquo;</p>
-                          @if (item.adminReply) {
-                            <div class="p-2 rounded-2 bg-light border text-muted fs-11">
-                              <strong class="text-primary">Reply:</strong> {{ item.adminReply }}
-                            </div>
-                          }
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Storefront Status</th>
-                        <td class="dtr-child-data">
-                          <span class="badge px-2 py-1 fs-11 fw-semibold d-inline-flex align-items-center gap-1" [ngClass]="getStatusBadgeClass(item.status)">
-                            {{ item.status }}
-                          </span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Action</th>
-                        <td class="dtr-child-data">
-                          <div class="d-flex align-items-center gap-1.5 flex-wrap">
-                            <button type="button" class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 py-1 px-2.5 fs-12 cursor-pointer text-nowrap"
-                                    (click)="openDetailModal(item, detailModal)">
-                              <iconify-icon icon="solar:eye-linear" class="fs-14 text-primary"></iconify-icon>
-                              <span>Reply</span>
-                            </button>
-                            @if (item.status === 'Pending Moderation') {
-                              <button type="button" class="btn btn-sm btn-success-subtle d-inline-flex align-items-center gap-1 py-1 px-2.5 fs-12 cursor-pointer text-nowrap"
-                                      (click)="approveFeedback(item)">
-                                <iconify-icon icon="solar:check-circle-bold" class="fs-14 text-success"></iconify-icon>
-                                <span>Publish</span>
-                              </button>
-                            }
-                          </div>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </td>
-            </tr>
-          }
+          <!-- Col 4: STATUS (Desktop) -->
+          <td class="text-center d-none d-lg-table-cell">
+            <span class="badge px-2 py-1 fs-11 fw-semibold d-inline-flex align-items-center gap-1"
+              [ngClass]="getStatusBadgeClass(item.status)">
+              @if (item.status === 'Approved') {
+              <iconify-icon icon="solar:check-circle-bold" class="fs-12"></iconify-icon>
+              Live on App
+              } @else if (item.status === 'Pending Moderation') {
+              <iconify-icon icon="solar:clock-circle-bold" class="fs-12"></iconify-icon>
+              Needs Review
+              } @else {
+              <iconify-icon icon="solar:close-circle-bold" class="fs-12"></iconify-icon>
+              Hidden
+              }
+            </span>
+          </td>
+
+          <!-- Col 5: ACTIONS (Desktop) -->
+          <td class="text-end d-none d-lg-table-cell">
+            <div class="d-flex gap-2 justify-content-end align-items-center">
+              <button type="button" class="cat-action-btn" (click)="openDetailModal(item, detailModal)"
+                ngbTooltip="Review & Reply" aria-label="Review and reply">
+                <iconify-icon icon="solar:eye-linear" class="fs-15"></iconify-icon>
+              </button>
+              @if (item.status === 'Pending Moderation') {
+              <button type="button" class="cat-action-btn btn-approve" (click)="approveFeedback(item)"
+                ngbTooltip="Approve & Publish" aria-label="Approve and publish review">
+                <iconify-icon icon="solar:check-circle-bold" class="fs-15"></iconify-icon>
+              </button>
+              <button type="button" class="cat-action-btn btn-reject" (click)="rejectFeedback(item)"
+                ngbTooltip="Reject Review" aria-label="Reject review">
+                <iconify-icon icon="solar:close-circle-bold" class="fs-15"></iconify-icon>
+              </button>
+              } @else {
+              <button type="button" class="cat-action-btn" (click)="toggleLiveStatus(item)"
+                [attr.aria-label]="item.displayOnStorefront ? 'Hide review' : 'Publish review'"
+                [ngbTooltip]="item.displayOnStorefront ? 'Hide from storefront' : 'Publish to storefront'">
+                <iconify-icon [icon]="item.displayOnStorefront ? 'solar:eye-closed-bold' : 'solar:eye-bold'"
+                  [class.text-danger]="item.displayOnStorefront" [class.text-success]="!item.displayOnStorefront"
+                  class="fs-15"></iconify-icon>
+              </button>
+              }
+            </div>
+          </td>
+        </tr>
+
+        <!-- Child Details Row (Mobile / Small Screens: Rendered when expanded) -->
+        @if (isRowExpanded(item.id)) {
+        <tr class="dtr-child-row d-lg-none">
+          <td colspan="100%" class="p-0 border-0">
+            <div class="dtr-child-box">
+              <table class="table dtr-child-table mb-0">
+                <tbody>
+                  <tr>
+                    <th class="dtr-child-title">Customer Review</th>
+                    <td class="dtr-child-data">
+                      <p class="fs-12 text-dark mb-1">&ldquo;{{ item.comment }}&rdquo;</p>
+                      @if (item.adminReply) {
+                      <div class="p-2 rounded-2 bg-light border text-muted fs-11">
+                        <strong class="text-primary">Reply:</strong> {{ item.adminReply }}
+                      </div>
+                      }
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Storefront Status</th>
+                    <td class="dtr-child-data">
+                      <span class="badge px-2 py-1 fs-11 fw-semibold d-inline-flex align-items-center gap-1"
+                        [ngClass]="getStatusBadgeClass(item.status)">
+                        {{ item.status }}
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Action</th>
+                    <td class="dtr-child-data">
+                      <div class="d-flex align-items-center gap-1.5 flex-wrap">
+                        <button type="button"
+                          class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 py-1 px-2.5 fs-12 cursor-pointer text-nowrap"
+                          (click)="openDetailModal(item, detailModal)">
+                          <iconify-icon icon="solar:eye-linear" class="fs-14 text-primary"></iconify-icon>
+                          <span>Reply</span>
+                        </button>
+                        @if (item.status === 'Pending Moderation') {
+                        <button type="button"
+                          class="btn btn-sm btn-success-subtle d-inline-flex align-items-center gap-1 py-1 px-2.5 fs-12 cursor-pointer text-nowrap"
+                          (click)="approveFeedback(item)">
+                          <iconify-icon icon="solar:check-circle-bold" class="fs-14 text-success"></iconify-icon>
+                          <span>Publish</span>
+                        </button>
+                        }
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </td>
+        </tr>
+        }
         } @empty {
-          <tr>
-            <td colspan="7" class="text-center py-5">
-              <iconify-icon icon="solar:chat-square-like-bold" class="fs-36 text-muted mb-2"></iconify-icon>
-              <h6 class="text-dark font-jost fs-14 fw-bold">No customer reviews match current criteria</h6>
-              <p class="text-muted fs-12 mb-0">Try clearing your search keyword or relaxing rating and branch filters.</p>
-            </td>
-          </tr>
+        <tr>
+          <td colspan="7" class="text-center py-5">
+            <iconify-icon icon="solar:chat-square-like-bold" class="fs-36 text-muted mb-2"></iconify-icon>
+            <h6 class="text-dark font-jost fs-14 fw-bold">No customer reviews match current criteria</h6>
+            <p class="text-muted fs-12 mb-0">Try clearing your search keyword or relaxing rating and branch filters.</p>
+          </td>
+        </tr>
         }
       </tbody>
     </table>
@@ -342,14 +364,9 @@
       <span class="fw-semibold text-dark">{{ filteredFeedbacks.length }}</span>
     </div>
     @if (filteredFeedbacks.length > pageSize) {
-      <ngb-pagination [collectionSize]="filteredFeedbacks.length"
-                      [(page)]="currentPage"
-                      [pageSize]="pageSize"
-                      [maxSize]="3"
-                      [rotate]="true"
-                      [boundaryLinks]="false"
-                      class="pagination-sm mb-0 cursor-pointer">
-      </ngb-pagination>
+    <ngb-pagination [collectionSize]="filteredFeedbacks.length" [(page)]="currentPage" [pageSize]="pageSize"
+      [maxSize]="3" [rotate]="true" [boundaryLinks]="false" class="pagination-sm mb-0 cursor-pointer">
+    </ngb-pagination>
     }
   </div>
 </div>
@@ -359,132 +376,127 @@
      ======================================================== -->
 <ng-template #detailModal let-modal>
   @if (selectedFeedback) {
-    <div class="modal-header border-bottom py-3 px-4 bg-white d-flex align-items-center justify-content-between">
-      <h5 class="modal-title fw-bold text-dark mb-0 fs-16 font-jost">
-        Customer Feedback {{ selectedFeedback.id }}
-      </h5>
-      <button type="button" class="btn-close cursor-pointer" aria-label="Close" (click)="modal.dismiss()"></button>
+  <div class="modal-header border-bottom py-3 px-4 bg-white d-flex align-items-center justify-content-between">
+    <h5 class="modal-title fw-bold text-dark mb-0 fs-16 font-jost">
+      Customer Feedback {{ selectedFeedback.id }}
+    </h5>
+    <button type="button" class="btn-close cursor-pointer" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+
+  <div class="modal-body p-3">
+    <!-- Info Cards -->
+    <div class="row g-3 mb-3">
+      <!-- Order & Customer -->
+      <div class="col-md-6">
+        <div class="p-3 border rounded-3 bg-light-subtle h-100">
+          <h6 class="fs-11 text-uppercase text-muted fw-bold mb-2.5" style="letter-spacing: 0.5px;">Order &amp; Customer
+            Information</h6>
+          <div class="d-flex justify-content-between py-1 border-bottom border-light">
+            <span class="text-muted fs-12">Order Ref:</span>
+            <span class="fw-bold font-monospace text-primary fs-12">#{{ selectedFeedback.orderId }}</span>
+          </div>
+          <div class="d-flex justify-content-between py-1 border-bottom border-light">
+            <span class="text-muted fs-12">Customer:</span>
+            <span class="fw-semibold text-dark fs-12">{{ selectedFeedback.customer.name }}</span>
+          </div>
+          <div class="d-flex justify-content-between py-1 border-bottom border-light">
+            <span class="text-muted fs-12">Phone:</span>
+            <span class="font-monospace text-dark fs-12">{{ selectedFeedback.customer.phone }}</span>
+          </div>
+          <div class="d-flex justify-content-between pt-1">
+            <span class="text-muted fs-12">Branch:</span>
+            <span class="text-dark fs-12 fw-medium">{{ selectedFeedback.branch }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rating & Aspects -->
+      <div class="col-md-6">
+        <div class="p-3 border rounded-3 bg-light-subtle h-100">
+          <h6 class="fs-11 text-uppercase text-muted fw-bold mb-2.5" style="letter-spacing: 0.5px;">Review Assessment
+          </h6>
+          <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-light">
+            <span class="text-muted fs-12">Star Rating:</span>
+            <div class="d-flex align-items-center gap-1 text-warning fs-14">
+              @for (star of getStarArray(selectedFeedback.rating); track $index) {
+              @if (star === 1) {
+              <iconify-icon icon="solar:star-bold"></iconify-icon>
+              } @else {
+              <iconify-icon icon="solar:star-line-duotone" class="text-muted"></iconify-icon>
+              }
+              }
+              <span class="text-dark fw-bold fs-12 ms-1">{{ selectedFeedback.rating }}.0</span>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between py-1 border-bottom border-light">
+            <span class="text-muted fs-12">Feedback Topic:</span>
+            <span class="badge bg-light text-dark border fs-11">{{ selectedFeedback.feedbackType }}</span>
+          </div>
+          @if (selectedFeedback.productMentioned) {
+          <div class="d-flex justify-content-between pt-1">
+            <span class="text-muted fs-12">Product Mentioned:</span>
+            <span class="fw-semibold text-dark fs-12">{{ selectedFeedback.productMentioned }}</span>
+          </div>
+          }
+        </div>
+      </div>
     </div>
 
-    <div class="modal-body p-3">
-      <!-- Info Cards -->
-      <div class="row g-3 mb-3">
-        <!-- Order & Customer -->
-        <div class="col-md-6">
-          <div class="p-3 border rounded-3 bg-light-subtle h-100">
-            <h6 class="fs-11 text-uppercase text-muted fw-bold mb-2.5" style="letter-spacing: 0.5px;">Order &amp; Customer Information</h6>
-            <div class="d-flex justify-content-between py-1 border-bottom border-light">
-              <span class="text-muted fs-12">Order Ref:</span>
-              <span class="fw-bold font-monospace text-primary fs-12">#{{ selectedFeedback.orderId }}</span>
-            </div>
-            <div class="d-flex justify-content-between py-1 border-bottom border-light">
-              <span class="text-muted fs-12">Customer:</span>
-              <span class="fw-semibold text-dark fs-12">{{ selectedFeedback.customer.name }}</span>
-            </div>
-            <div class="d-flex justify-content-between py-1 border-bottom border-light">
-              <span class="text-muted fs-12">Phone:</span>
-              <span class="font-monospace text-dark fs-12">{{ selectedFeedback.customer.phone }}</span>
-            </div>
-            <div class="d-flex justify-content-between pt-1">
-              <span class="text-muted fs-12">Branch:</span>
-              <span class="text-dark fs-12 fw-medium">{{ selectedFeedback.branch }}</span>
-            </div>
-          </div>
-        </div>
+    <!-- Customer's Review Comment Card -->
+    <div class="review-comment-card mb-3">
+      <div class="review-comment-header">
+        <iconify-icon icon="solar:chat-square-bold" class="fs-15"></iconify-icon>
+        <span>Customer Review Comment</span>
+      </div>
+      <p class="review-comment-quote">
+        &ldquo;{{ selectedFeedback.comment }}&rdquo;
+      </p>
+    </div>
 
-        <!-- Rating & Aspects -->
-        <div class="col-md-6">
-          <div class="p-3 border rounded-3 bg-light-subtle h-100">
-            <h6 class="fs-11 text-uppercase text-muted fw-bold mb-2.5" style="letter-spacing: 0.5px;">Review Assessment</h6>
-            <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-light">
-              <span class="text-muted fs-12">Star Rating:</span>
-              <div class="d-flex align-items-center gap-1 text-warning fs-14">
-                @for (star of getStarArray(selectedFeedback.rating); track $index) {
-                  @if (star === 1) {
-                    <iconify-icon icon="solar:star-bold"></iconify-icon>
-                  } @else {
-                    <iconify-icon icon="solar:star-line-duotone" class="text-muted"></iconify-icon>
-                  }
-                }
-                <span class="text-dark fw-bold fs-12 ms-1">{{ selectedFeedback.rating }}.0</span>
-              </div>
-            </div>
-            <div class="d-flex justify-content-between py-1 border-bottom border-light">
-              <span class="text-muted fs-12">Feedback Topic:</span>
-              <span class="badge bg-light text-dark border fs-11">{{ selectedFeedback.feedbackType }}</span>
-            </div>
-            @if (selectedFeedback.productMentioned) {
-              <div class="d-flex justify-content-between pt-1">
-                <span class="text-muted fs-12">Product Mentioned:</span>
-                <span class="fw-semibold text-dark fs-12">{{ selectedFeedback.productMentioned }}</span>
-              </div>
-            }
-          </div>
-        </div>
+    <!-- Moderation Notes & Reply Inputs -->
+    <div class="p-3 border rounded-3 bg-light-subtle">
+      <div class="mb-2.5">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">
+          Store Reply (Visible to customer on mobile app)
+        </label>
+        <input type="text" [(ngModel)]="storeReplyInput" class="form-control form-control-sm shadow-none"
+          placeholder="e.g. Thank you for your feedback! We look forward to serving you again.">
       </div>
 
-      <!-- Customer's Review Comment Card -->
-      <div class="p-3 border rounded-3 bg-light mb-3">
-        <div class="d-flex align-items-center gap-1.5 mb-1.5 text-primary">
-          <iconify-icon icon="solar:chat-square-bold" class="fs-15"></iconify-icon>
-          <span class="fw-semibold fs-12">Customer Review Comment</span>
-        </div>
-        <p class="fs-13 text-dark mb-0 bg-white p-2.5 rounded-2 border">
-          &ldquo;{{ selectedFeedback.comment }}&rdquo;
-        </p>
-      </div>
-
-      <!-- Moderation Notes & Reply Inputs -->
-      <div class="p-3 border rounded-3 bg-light-subtle">
-        <div class="mb-2.5">
-          <label class="form-label fs-12 fw-semibold text-dark mb-1">
-            Store Reply (Visible to customer on mobile app)
-          </label>
-          <input type="text" 
-                 [(ngModel)]="storeReplyInput" 
-                 class="form-control form-control-sm shadow-none" 
-                 placeholder="e.g. Thank you for your feedback! We look forward to serving you again.">
-        </div>
-
-        <div>
-          <label class="form-label fs-12 fw-semibold text-dark mb-1">
-            Internal Moderator Remarks
-          </label>
-          <textarea [(ngModel)]="moderatorNoteInput" 
-                    rows="2" 
-                    class="form-control form-control-sm shadow-none" 
-                    placeholder="Enter internal moderation remarks...">
+      <div>
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">
+          Internal Moderator Remarks
+        </label>
+        <textarea [(ngModel)]="moderatorNoteInput" rows="2" class="form-control form-control-sm shadow-none"
+          placeholder="Enter internal moderation remarks...">
           </textarea>
-        </div>
-
-        @if (selectedFeedback.reviewedBy) {
-          <div class="mt-2 text-muted fs-11 d-flex align-items-center gap-1">
-            <iconify-icon icon="solar:user-check-bold" class="text-success fs-13"></iconify-icon>
-            <span>Reviewed by <strong>{{ selectedFeedback.reviewedBy }}</strong> on {{ selectedFeedback.reviewedAt }}</span>
-          </div>
-        }
       </div>
-    </div>
 
-    <div class="modal-footer border-top py-2.5 px-4 bg-light d-flex justify-content-between align-items-center">
-      <button type="button" class="btn btn-sm btn-outline-secondary fs-12 cursor-pointer px-3" (click)="modal.dismiss()">
-        Close
+      @if (selectedFeedback.reviewedBy) {
+      <div class="mt-2 text-muted fs-11 d-flex align-items-center gap-1">
+        <iconify-icon icon="solar:user-check-bold" class="text-success fs-13"></iconify-icon>
+        <span>Reviewed by <strong>{{ selectedFeedback.reviewedBy }}</strong> on {{ selectedFeedback.reviewedAt }}</span>
+      </div>
+      }
+    </div>
+  </div>
+
+  <div class="modal-footer border-top py-2.5 px-4 bg-light d-flex justify-content-between align-items-center">
+    <button type="button" class="btn btn-sm btn-outline-secondary fs-12 cursor-pointer px-3" (click)="modal.dismiss()">
+      Close
+    </button>
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" class="btn btn-sm btn-outline-danger fs-12 cursor-pointer px-3"
+        (click)="rejectFeedback(selectedFeedback, modal)">
+        <iconify-icon icon="solar:close-circle-bold" class="align-middle me-1"></iconify-icon>
+        Reject / Hide Review
       </button>
-      <div class="d-flex align-items-center gap-2">
-        <button type="button" 
-                class="btn btn-sm btn-outline-danger fs-12 cursor-pointer px-3" 
-                (click)="rejectFeedback(selectedFeedback, modal)">
-          <iconify-icon icon="solar:close-circle-bold" class="align-middle me-1"></iconify-icon>
-          Reject / Hide Review
-        </button>
-        <button type="button" 
-                class="btn btn-sm btn-primary fs-12 cursor-pointer px-3" 
-                style="background: #2e3192; border-color: #2e3192;"
-                (click)="approveFeedback(selectedFeedback, modal)">
-          <iconify-icon icon="solar:check-circle-bold" class="fs-15 align-middle me-1"></iconify-icon>
-          Approve &amp; Make Live
-        </button>
-      </div>
+      <button type="button" class="btn btn-sm btn-primary fs-12 cursor-pointer px-3"
+        style="background: #0351bd; border-color: #0351bd;" (click)="approveFeedback(selectedFeedback, modal)">
+        <iconify-icon icon="solar:check-circle-bold" class="fs-15 align-middle me-1"></iconify-icon>
+        Approve &amp; Make Live
+      </button>
     </div>
+  </div>
   }
 </ng-template>

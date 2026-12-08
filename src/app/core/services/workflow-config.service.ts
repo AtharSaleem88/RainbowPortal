@@ -682,15 +682,21 @@ export class WorkflowConfigService {
     let targetPickMinutes = 20;
 
     const slotLower = (order.deliverySlotWindow || '').toLowerCase();
-    const isAsap = order.deliveryType === 'Express' ||
+    const isAsap = order.urgency === 'Urgent' ||
+                   order.priorityTier === 'P1' ||
+                   order.source === 'Foodpanda' ||
+                   order.deliveryType === 'Express' ||
                    order.orderType === 'ASAP' ||
                    slotLower.includes('instant') ||
                    slotLower.includes('30 min') ||
                    slotLower.includes('asap');
 
-    const isScheduled = order.deliveryType === 'Scheduled' ||
+    const isScheduled = !isAsap && (
+                        order.urgency === 'Scheduled' ||
+                        order.priorityTier === 'P4' ||
+                        order.deliveryType === 'Scheduled' ||
                         slotLower.includes('slot') ||
-                        slotLower.includes('tomorrow');
+                        slotLower.includes('tomorrow'));
 
     if (isAsap) {
       urgency = 'Urgent';

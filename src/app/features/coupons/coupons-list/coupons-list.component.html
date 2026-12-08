@@ -3,15 +3,16 @@
      ======================================================== -->
 <div class="d-flex flex-wrap align-items-center justify-content-end gap-3 mb-3">
   <div class="d-flex align-items-center gap-2 flex-wrap">
-    <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12 cursor-pointer"
-            (click)="resetFilters()" ngbTooltip="Reset all filters">
+    <button type="button"
+      class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12 cursor-pointer"
+      (click)="resetFilters()" ngbTooltip="Reset all filters">
       <iconify-icon icon="solar:restart-linear" class="fs-15"></iconify-icon>
       <span>Reset Filters</span>
     </button>
 
-    <button type="button" class="btn btn-sm btn-primary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12 cursor-pointer shadow-sm"
-            style="background: #2e3192; border-color: #2e3192;"
-            (click)="openCreateModal(couponModal)">
+    <button type="button"
+      class="btn btn-sm btn-primary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12 cursor-pointer shadow-sm"
+      style="background: #0351bd; border-color: #0351bd;" (click)="openCreateModal(couponModal)">
       <iconify-icon icon="solar:add-circle-bold" class="fs-16"></iconify-icon>
       <span>Create Customer Coupon</span>
     </button>
@@ -22,11 +23,12 @@
      Operational Feedback Alert
      ======================================================== -->
 @if (actionFeedback) {
-  <div class="alert alert-dismissible fade show d-flex align-items-center gap-2 py-2 px-3 mb-3 border fs-12 shadow-sm alert-success border-success-subtle bg-success-subtle text-success">
-    <iconify-icon icon="solar:check-circle-bold" class="fs-16 flex-shrink-0"></iconify-icon>
-    <div class="flex-grow-1 fw-medium">{{ actionFeedback }}</div>
-    <button type="button" class="btn-close p-2 fs-10" (click)="actionFeedback = null"></button>
-  </div>
+<div
+  class="alert alert-dismissible fade show d-flex align-items-center gap-2 py-2 px-3 mb-3 border fs-12 shadow-sm alert-success border-success-subtle bg-success-subtle text-success">
+  <iconify-icon icon="solar:check-circle-bold" class="fs-16 flex-shrink-0"></iconify-icon>
+  <div class="flex-grow-1 fw-medium">{{ actionFeedback }}</div>
+  <button type="button" class="btn-close p-2 fs-10" (click)="actionFeedback = null"></button>
+</div>
 }
 
 <!-- ========================================================
@@ -38,27 +40,31 @@
      Main Coupons Console Card
      ======================================================== -->
 <div class="cat-main-card overflow-hidden mb-4">
-  
+
   <!-- Header Toolbar: 2-Row Unified Layout -->
   <div class="p-3 border-bottom bg-white">
     <!-- Top Row: Status Tabs + Search Box -->
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-      
+
       <!-- Left: Status Filter Segmented Control -->
       <div class="filter-segmented-control">
-        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'all'" (click)="setStatusTab('all')">
+        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'all'"
+          (click)="setStatusTab('all')">
           <span>All Coupons</span>
           <span class="count-pill">{{ counts.all }}</span>
         </button>
-        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Active'" (click)="setStatusTab('Active')">
+        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Active'"
+          (click)="setStatusTab('Active')">
           <span>Active</span>
           <span class="count-pill">{{ counts.active }}</span>
         </button>
-        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Scheduled'" (click)="setStatusTab('Scheduled')">
+        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Scheduled'"
+          (click)="setStatusTab('Scheduled')">
           <span>Scheduled</span>
           <span class="count-pill">{{ counts.scheduled }}</span>
         </button>
-        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Expired'" (click)="setStatusTab('Expired')">
+        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Expired'"
+          (click)="setStatusTab('Expired')">
           <span>Expired</span>
           <span class="count-pill">{{ counts.expired }}</span>
         </button>
@@ -69,16 +75,16 @@
         <div class="search-box-wrapper">
           <iconify-icon icon="solar:magnifer-linear" class="search-icon"></iconify-icon>
           <input type="text" [(ngModel)]="searchTerm" (input)="onSearchChange()"
-                 class="form-control search-input shadow-none"
-                 placeholder="Search coupon code...">
+            class="form-control search-input shadow-none" placeholder="Search coupon code...">
           @if (searchTerm) {
-            <button class="clear-search-btn" type="button" (click)="clearSearch()" title="Clear search">
-              <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
-            </button>
+          <button class="clear-search-btn" type="button" (click)="clearSearch()" title="Clear search">
+            <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+          </button>
           }
         </div>
 
-        <select appThemedDropdown [ngModel]="pageSize" (ngModelChange)="onPageSizeChange($event)" class="form-select page-select-input shadow-none">
+        <select appThemedDropdown [ngModel]="pageSize" (ngModelChange)="onPageSizeChange($event)"
+          class="form-select page-select-input shadow-none">
           <option [ngValue]="8">8 / page</option>
           <option [ngValue]="16">16 / page</option>
           <option [ngValue]="32">32 / page</option>
@@ -89,14 +95,15 @@
 
     <!-- Secondary Filter Strip: Branch, Discount Type, Customer Segment & Reset -->
     <div class="filter-bar-strip d-flex flex-wrap align-items-center gap-3 mt-3 rounded-2">
-      
+
       <!-- Branch Selector -->
       <div class="filter-control-wrap">
         <span class="filter-title">Branch:</span>
-        <select appThemedDropdown [(ngModel)]="selectedBranch" (change)="onSearchChange()" class="form-select filter-dropdown shadow-none" style="min-width: 230px; max-width: 270px;">
+        <select appThemedDropdown [(ngModel)]="selectedBranch" (change)="onSearchChange()"
+          class="form-select filter-dropdown shadow-none" style="min-width: 230px; max-width: 270px;">
           <option value="all">Consolidated (All 10 Superstores)</option>
           @for (b of branches; track b.id) {
-            <option [value]="b.id">{{ b.name }}</option>
+          <option [value]="b.id">{{ b.name }}</option>
           }
         </select>
       </div>
@@ -104,7 +111,8 @@
       <!-- Discount Type Filter -->
       <div class="filter-control-wrap">
         <span class="filter-title">Discount:</span>
-        <select appThemedDropdown [(ngModel)]="selectedDiscountType" (change)="onSearchChange()" class="form-select filter-dropdown shadow-none" style="min-width: 170px;">
+        <select appThemedDropdown [(ngModel)]="selectedDiscountType" (change)="onSearchChange()"
+          class="form-select filter-dropdown shadow-none" style="min-width: 170px;">
           <option value="all">All Discount Types</option>
           <option value="percentage">Percentage</option>
           <option value="fixed_amount">Fixed Amount</option>
@@ -115,7 +123,8 @@
       <!-- Customer Segment Filter -->
       <div class="filter-control-wrap">
         <span class="filter-title">Customer:</span>
-        <select appThemedDropdown [(ngModel)]="selectedSegment" (change)="onSearchChange()" class="form-select filter-dropdown shadow-none" style="min-width: 170px;">
+        <select appThemedDropdown [(ngModel)]="selectedSegment" (change)="onSearchChange()"
+          class="form-select filter-dropdown shadow-none" style="min-width: 170px;">
           <option value="all">All Customer Types</option>
           <option value="All Customers">All Shoppers</option>
           <option value="New Customers (First Order)">New Customers</option>
@@ -124,8 +133,9 @@
       </div>
 
       <!-- Reset Action Button -->
-      <button type="button" class="btn btn-sm btn-light border text-muted fs-12 ms-auto d-inline-flex align-items-center gap-1.5 px-2.5 py-1 cursor-pointer"
-              (click)="resetFilters()">
+      <button type="button"
+        class="btn btn-sm btn-light border text-muted fs-12 ms-auto d-inline-flex align-items-center gap-1.5 px-2.5 py-1 cursor-pointer"
+        (click)="resetFilters()">
         <iconify-icon icon="solar:restart-linear" class="fs-14"></iconify-icon>
         <span>Reset Filters</span>
       </button>
@@ -150,288 +160,288 @@
       </thead>
       <tbody>
         @for (coupon of paginatedCoupons; track coupon.id) {
-          <tr>
-            <!-- 0. Mobile expand/collapse control -->
-            <td class="dtr-control-col d-lg-none text-center">
-              <button type="button" 
-                      class="dtr-control-btn border-0 bg-transparent p-0" 
-                      (click)="toggleRowExpand(coupon.id)" 
-                      [attr.aria-expanded]="isRowExpanded(coupon.id)"
-                      [title]="isRowExpanded(coupon.id) ? 'Collapse details' : 'Expand details'">
-                <iconify-icon [icon]="isRowExpanded(coupon.id) ? 'solar:minus-circle-bold' : 'solar:add-circle-bold'" 
-                              [class.text-danger]="isRowExpanded(coupon.id)" 
-                              [class.text-primary]="!isRowExpanded(coupon.id)" 
-                              class="fs-18"></iconify-icon>
+        <tr>
+          <!-- 0. Mobile expand/collapse control -->
+          <td class="dtr-control-col d-lg-none text-center">
+            <button type="button" class="dtr-control-btn border-0 bg-transparent p-0"
+              (click)="toggleRowExpand(coupon.id)" [attr.aria-expanded]="isRowExpanded(coupon.id)"
+              [title]="isRowExpanded(coupon.id) ? 'Collapse details' : 'Expand details'">
+              <iconify-icon [icon]="isRowExpanded(coupon.id) ? 'solar:minus-circle-bold' : 'solar:add-circle-bold'"
+                [class.text-danger]="isRowExpanded(coupon.id)" [class.text-primary]="!isRowExpanded(coupon.id)"
+                class="fs-18"></iconify-icon>
+            </button>
+          </td>
+
+          <!-- 1. Coupon Code -->
+          <td>
+            <div class="d-flex align-items-center gap-1.5">
+              <span
+                class="badge bg-primary-subtle text-primary border border-primary-subtle font-monospace fs-12 px-2 py-1 fw-bold tracking-wider">
+                {{ coupon.code }}
+              </span>
+              <button type="button" (click)="copyCode(coupon.code)"
+                [ngbTooltip]="copiedCode === coupon.code ? 'Copied!' : 'Copy Code'"
+                class="cat-action-btn cursor-pointer" style="width: 24px; height: 24px;">
+                <iconify-icon [icon]="copiedCode === coupon.code ? 'solar:check-circle-bold' : 'solar:copy-bold'"
+                  [class.text-success]="copiedCode === coupon.code" class="fs-13"></iconify-icon>
               </button>
-            </td>
+            </div>
+          </td>
 
-            <!-- 1. Coupon Code -->
-            <td>
-              <div class="d-flex align-items-center gap-1.5">
-                <span class="badge bg-primary-subtle text-primary border border-primary-subtle font-monospace fs-12 px-2 py-1 fw-bold tracking-wider">
-                  {{ coupon.code }}
-                </span>
-                <button type="button" 
-                        (click)="copyCode(coupon.code)" 
-                        [ngbTooltip]="copiedCode === coupon.code ? 'Copied!' : 'Copy Code'" 
-                        class="cat-action-btn cursor-pointer" 
-                        style="width: 24px; height: 24px;">
-                  <iconify-icon [icon]="copiedCode === coupon.code ? 'solar:check-circle-bold' : 'solar:copy-bold'" [class.text-success]="copiedCode === coupon.code" class="fs-13"></iconify-icon>
-                </button>
-              </div>
-            </td>
-
-            <!-- 2. Offer & Min Spend -->
-            <td>
-              <div>
-                <div class="fw-bold text-dark fs-14 font-jost">
-                  @if (coupon.discountType === 'percentage') {
-                    <span class="text-success">{{ coupon.discountValue }}% OFF</span>
-                    @if (coupon.maxDiscountCap) {
-                      <span class="text-muted fs-11 fw-normal ms-1">(Cap: Rs. {{ coupon.maxDiscountCap | number }})</span>
-                    }
-                  } @else if (coupon.discountType === 'fixed_amount') {
-                    <span class="text-success">Rs. {{ coupon.discountValue | number }} OFF</span>
-                  } @else {
-                    <span class="text-info d-inline-flex align-items-center gap-1">
-                      <iconify-icon icon="solar:delivery-bold" class="fs-13"></iconify-icon>
-                      Free Delivery
-                    </span>
-                  }
-                </div>
-                <small class="text-muted fs-11 d-block mt-0.5">
-                  Min Spend: <strong class="text-dark">Rs. {{ coupon.minCartValue | number }}</strong>
-                </small>
-              </div>
-            </td>
-
-            <!-- 3. Branch Coverage -->
-            <td class="d-none d-lg-table-cell">
-              @if (coupon.branchSelection === 'all') {
-                <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-11 d-inline-flex align-items-center gap-1">
-                  <iconify-icon icon="solar:shop-2-bold" class="fs-12"></iconify-icon>
-                  <span>All 10 Superstores</span>
-                </span>
-              } @else {
-                <div>
-                  <span class="badge bg-info-subtle text-info border border-info-subtle fs-11 d-inline-flex align-items-center gap-1">
-                    <iconify-icon icon="solar:buildings-bold" class="fs-12"></iconify-icon>
-                    <span>{{ coupon.targetBranchIds.length }} Branches</span>
-                  </span>
-                  <div class="text-muted fs-11 text-truncate mt-0.5" style="max-width: 160px;" [title]="coupon.targetBranchNames.join(', ')">
-                    {{ coupon.targetBranchNames.join(', ') }}
-                  </div>
-                </div>
-              }
-            </td>
-
-            <!-- 4. Target Customers -->
-            <td class="d-none d-lg-table-cell">
-              <div>
-                @if (coupon.customerSegment.includes('New')) {
-                  <span class="badge bg-success-subtle text-success border border-success-subtle fs-11">
-                    New Customers
-                  </span>
-                } @else if (coupon.customerSegment.includes('Repeat')) {
-                  <span class="badge bg-warning-subtle text-warning border border-warning-subtle fs-11">
-                    Repeat VIP
-                  </span>
-                } @else {
-                  <span class="badge bg-light text-dark border fs-11">
-                    All Shoppers
-                  </span>
+          <!-- 2. Offer & Min Spend -->
+          <td>
+            <div>
+              <div class="fw-bold text-dark fs-14 font-jost">
+                @if (coupon.discountType === 'percentage') {
+                <span class="text-success">{{ coupon.discountValue }}% OFF</span>
+                @if (coupon.maxDiscountCap) {
+                <span class="text-muted fs-11 fw-normal ms-1">(Cap: Rs. {{ coupon.maxDiscountCap | number }})</span>
                 }
-                <small class="text-muted fs-11 d-block mt-0.5">
-                  Limit: {{ coupon.usageLimitPerCustomer }}x per user
-                </small>
+                } @else if (coupon.discountType === 'fixed_amount') {
+                <span class="text-success">Rs. {{ coupon.discountValue | number }} OFF</span>
+                } @else {
+                <span class="text-info d-inline-flex align-items-center gap-1">
+                  <iconify-icon icon="solar:delivery-bold" class="fs-13"></iconify-icon>
+                  Free Delivery
+                </span>
+                }
               </div>
-            </td>
+              <small class="text-muted fs-11 d-block mt-0.5">
+                Min Spend: <strong class="text-dark">Rs. {{ coupon.minCartValue | number }}</strong>
+              </small>
+            </div>
+          </td>
 
-            <!-- 5. Usage & Limits -->
-            <td class="d-none d-lg-table-cell">
-              <div>
-                <div class="d-flex justify-content-between fs-11 mb-1">
-                  <span class="text-dark fw-semibold">{{ coupon.usageCount | number }} / {{ coupon.usageLimitTotal | number }}</span>
-                  <span class="text-muted">{{ getUsagePercent(coupon.usageCount, coupon.usageLimitTotal) }}%</span>
-                </div>
-                <div class="progress" style="height: 5px; border-radius: 4px;">
-                  <div class="progress-bar" 
-                       role="progressbar" 
-                       style="background-color: #2e3192;"
-                       [style.width.%]="getUsagePercent(coupon.usageCount, coupon.usageLimitTotal)">
-                  </div>
-                </div>
-                <small class="text-muted fs-10 d-block mt-1">
-                  Saved: Rs. {{ coupon.totalSavingsAwarded | number }}
-                </small>
+          <!-- 3. Branch Coverage -->
+          <td class="d-none d-lg-table-cell">
+            @if (coupon.branchSelection === 'all') {
+            <span
+              class="badge bg-primary-subtle text-primary border border-primary-subtle fs-11 d-inline-flex align-items-center gap-1">
+              <iconify-icon icon="solar:shop-2-bold" class="fs-12"></iconify-icon>
+              <span>All 10 Superstores</span>
+            </span>
+            } @else {
+            <div>
+              <span
+                class="badge bg-info-subtle text-info border border-info-subtle fs-11 d-inline-flex align-items-center gap-1">
+                <iconify-icon icon="solar:buildings-bold" class="fs-12"></iconify-icon>
+                <span>{{ coupon.targetBranchIds.length }} Branches</span>
+              </span>
+              <div class="text-muted fs-11 text-truncate mt-0.5" style="max-width: 160px;"
+                [title]="coupon.targetBranchNames.join(', ')">
+                {{ coupon.targetBranchNames.join(', ') }}
               </div>
-            </td>
+            </div>
+            }
+          </td>
 
-            <!-- 6. Status -->
-            <td class="d-none d-lg-table-cell">
-              @if (coupon.status === 'Active') {
-                <span class="badge bg-success-subtle text-success border border-success-subtle fs-11">
-                  Active
-                </span>
-              } @else if (coupon.status === 'Scheduled') {
-                <span class="badge bg-info-subtle text-info border border-info-subtle fs-11">
-                  Scheduled
-                </span>
-              } @else if (coupon.status === 'Paused') {
-                <span class="badge bg-warning-subtle text-warning border border-warning-subtle fs-11">
-                  Paused
-                </span>
+          <!-- 4. Target Customers -->
+          <td class="d-none d-lg-table-cell">
+            <div>
+              @if (coupon.customerSegment.includes('New')) {
+              <span class="badge bg-success-subtle text-success border border-success-subtle fs-11">
+                New Customers
+              </span>
+              } @else if (coupon.customerSegment.includes('Repeat')) {
+              <span class="badge bg-warning-subtle text-warning border border-warning-subtle fs-11">
+                Repeat VIP
+              </span>
               } @else {
-                <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle fs-11">
-                  Expired
-                </span>
+              <span class="badge bg-light text-dark border fs-11">
+                All Shoppers
+              </span>
               }
-            </td>
+              <small class="text-muted fs-11 d-block mt-0.5">
+                Limit: {{ coupon.usageLimitPerCustomer }}x per user
+              </small>
+            </div>
+          </td>
 
-            <!-- 7. Actions (Edit & Delete only, play/pause removed) -->
-            <td class="d-none d-lg-table-cell text-end">
-              <div class="d-flex align-items-center justify-content-end gap-1.5">
-                <!-- Edit Coupon -->
-                <button type="button" 
-                        (click)="openEditModal(coupon, couponModal)" 
-                        class="cat-action-btn cursor-pointer"
-                        ngbTooltip="Edit Coupon">
-                  <iconify-icon icon="solar:pen-2-broken" class="fs-15"></iconify-icon>
-                </button>
-
-                <!-- Delete Coupon -->
-                <button type="button" 
-                        (click)="deleteCoupon(coupon)" 
-                        class="cat-action-btn btn-delete cursor-pointer"
-                        ngbTooltip="Delete Coupon">
-                  <iconify-icon icon="solar:trash-bin-minimalistic-2-broken" class="fs-15"></iconify-icon>
-                </button>
+          <!-- 5. Usage & Limits -->
+          <td class="d-none d-lg-table-cell">
+            <div>
+              <div class="d-flex justify-content-between fs-11 mb-1">
+                <span class="text-dark fw-semibold">{{ coupon.usageCount | number }} / {{ coupon.usageLimitTotal |
+                  number }}</span>
+                <span class="text-muted">{{ getUsagePercent(coupon.usageCount, coupon.usageLimitTotal) }}%</span>
               </div>
-            </td>
-          </tr>
-
-          <!-- Mobile Child Row -->
-          @if (isRowExpanded(coupon.id)) {
-            <tr class="dtr-child-row d-lg-none">
-              <td colspan="100%" class="p-0 border-0">
-                <div class="dtr-child-box">
-                  <table class="table dtr-child-table mb-0">
-                    <tbody>
-                      <tr>
-                        <th class="dtr-child-title">Branch Coverage</th>
-                        <td class="dtr-child-data">
-                          @if (coupon.branchSelection === 'all') {
-                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-11 d-inline-flex align-items-center gap-1">
-                              <iconify-icon icon="solar:shop-2-bold" class="fs-12"></iconify-icon>
-                              <span>All 10 Superstores</span>
-                            </span>
-                          } @else {
-                            <div>
-                              <span class="badge bg-info-subtle text-info border border-info-subtle fs-11 d-inline-flex align-items-center gap-1">
-                                <iconify-icon icon="solar:buildings-bold" class="fs-12"></iconify-icon>
-                                <span>{{ coupon.targetBranchIds.length }} Branches</span>
-                              </span>
-                              <div class="text-muted fs-11 mt-0.5">
-                                {{ coupon.targetBranchNames.join(', ') }}
-                              </div>
-                            </div>
-                          }
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Target Customers</th>
-                        <td class="dtr-child-data">
-                          @if (coupon.customerSegment.includes('New')) {
-                            <span class="badge bg-success-subtle text-success border border-success-subtle fs-11">
-                              New Customers
-                            </span>
-                          } @else if (coupon.customerSegment.includes('Repeat')) {
-                            <span class="badge bg-warning-subtle text-warning border border-warning-subtle fs-11">
-                              Repeat VIP
-                            </span>
-                          } @else {
-                            <span class="badge bg-light text-dark border fs-11">
-                              All Shoppers
-                            </span>
-                          }
-                          <div class="text-muted fs-11 mt-0.5">
-                            Limit: {{ coupon.usageLimitPerCustomer }}x per user
-                          </div>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Usage & Limits</th>
-                        <td class="dtr-child-data">
-                          <div class="d-flex justify-content-between fs-11 mb-1" style="max-width: 220px;">
-                            <span class="text-dark fw-semibold">{{ coupon.usageCount | number }} / {{ coupon.usageLimitTotal | number }}</span>
-                            <span class="text-muted">{{ getUsagePercent(coupon.usageCount, coupon.usageLimitTotal) }}%</span>
-                          </div>
-                          <div class="progress" style="height: 5px; border-radius: 4px; max-width: 220px;">
-                            <div class="progress-bar" 
-                                 role="progressbar" 
-                                 style="background-color: #2e3192;"
-                                 [style.width.%]="getUsagePercent(coupon.usageCount, coupon.usageLimitTotal)">
-                            </div>
-                          </div>
-                          <small class="text-muted fs-10 d-block mt-1">
-                            Saved: Rs. {{ coupon.totalSavingsAwarded | number }}
-                          </small>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Status</th>
-                        <td class="dtr-child-data">
-                          @if (coupon.status === 'Active') {
-                            <span class="badge bg-success-subtle text-success border border-success-subtle fs-11">Active</span>
-                          } @else if (coupon.status === 'Scheduled') {
-                            <span class="badge bg-info-subtle text-info border border-info-subtle fs-11">Scheduled</span>
-                          } @else if (coupon.status === 'Paused') {
-                            <span class="badge bg-warning-subtle text-warning border border-warning-subtle fs-11">Paused</span>
-                          } @else {
-                            <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle fs-11">Expired</span>
-                          }
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Actions</th>
-                        <td class="dtr-child-data">
-                          <div class="d-flex align-items-center gap-2">
-                            <button type="button" 
-                                    (click)="openEditModal(coupon, couponModal)" 
-                                    class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1">
-                              <iconify-icon icon="solar:pen-2-broken" class="fs-14 text-primary"></iconify-icon>
-                              <span>Edit</span>
-                            </button>
-                            <button type="button" 
-                                    (click)="deleteCoupon(coupon)" 
-                                    class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1 text-danger">
-                              <iconify-icon icon="solar:trash-bin-minimalistic-2-broken" class="fs-14"></iconify-icon>
-                              <span>Delete</span>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
+              <div class="progress" style="height: 5px; border-radius: 4px;">
+                <div class="progress-bar" role="progressbar" style="background-color: #0351bd;"
+                  [style.width.%]="getUsagePercent(coupon.usageCount, coupon.usageLimitTotal)">
                 </div>
-              </td>
-            </tr>
-          }
+              </div>
+              <small class="text-muted fs-10 d-block mt-1">
+                Saved: Rs. {{ coupon.totalSavingsAwarded | number }}
+              </small>
+            </div>
+          </td>
+
+          <!-- 6. Status -->
+          <td class="d-none d-lg-table-cell">
+            @if (coupon.status === 'Active') {
+            <span class="badge bg-success-subtle text-success border border-success-subtle fs-11">
+              Active
+            </span>
+            } @else if (coupon.status === 'Scheduled') {
+            <span class="badge bg-info-subtle text-info border border-info-subtle fs-11">
+              Scheduled
+            </span>
+            } @else if (coupon.status === 'Paused') {
+            <span class="badge bg-warning-subtle text-warning border border-warning-subtle fs-11">
+              Paused
+            </span>
+            } @else {
+            <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle fs-11">
+              Expired
+            </span>
+            }
+          </td>
+
+          <!-- 7. Actions (Edit & Delete only, play/pause removed) -->
+          <td class="d-none d-lg-table-cell text-end">
+            <div class="d-flex align-items-center justify-content-end gap-1.5">
+              <!-- Edit Coupon -->
+              <button type="button" (click)="openEditModal(coupon, couponModal)" class="cat-action-btn cursor-pointer"
+                ngbTooltip="Edit Coupon">
+                <iconify-icon icon="solar:pen-2-broken" class="fs-15"></iconify-icon>
+              </button>
+
+              <!-- Delete Coupon -->
+              <button type="button" (click)="deleteCoupon(coupon)" class="cat-action-btn btn-delete cursor-pointer"
+                ngbTooltip="Delete Coupon">
+                <iconify-icon icon="solar:trash-bin-minimalistic-2-broken" class="fs-15"></iconify-icon>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Mobile Child Row -->
+        @if (isRowExpanded(coupon.id)) {
+        <tr class="dtr-child-row d-lg-none">
+          <td colspan="100%" class="p-0 border-0">
+            <div class="dtr-child-box">
+              <table class="table dtr-child-table mb-0">
+                <tbody>
+                  <tr>
+                    <th class="dtr-child-title">Branch Coverage</th>
+                    <td class="dtr-child-data">
+                      @if (coupon.branchSelection === 'all') {
+                      <span
+                        class="badge bg-primary-subtle text-primary border border-primary-subtle fs-11 d-inline-flex align-items-center gap-1">
+                        <iconify-icon icon="solar:shop-2-bold" class="fs-12"></iconify-icon>
+                        <span>All 10 Superstores</span>
+                      </span>
+                      } @else {
+                      <div>
+                        <span
+                          class="badge bg-info-subtle text-info border border-info-subtle fs-11 d-inline-flex align-items-center gap-1">
+                          <iconify-icon icon="solar:buildings-bold" class="fs-12"></iconify-icon>
+                          <span>{{ coupon.targetBranchIds.length }} Branches</span>
+                        </span>
+                        <div class="text-muted fs-11 mt-0.5">
+                          {{ coupon.targetBranchNames.join(', ') }}
+                        </div>
+                      </div>
+                      }
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Target Customers</th>
+                    <td class="dtr-child-data">
+                      @if (coupon.customerSegment.includes('New')) {
+                      <span class="badge bg-success-subtle text-success border border-success-subtle fs-11">
+                        New Customers
+                      </span>
+                      } @else if (coupon.customerSegment.includes('Repeat')) {
+                      <span class="badge bg-warning-subtle text-warning border border-warning-subtle fs-11">
+                        Repeat VIP
+                      </span>
+                      } @else {
+                      <span class="badge bg-light text-dark border fs-11">
+                        All Shoppers
+                      </span>
+                      }
+                      <div class="text-muted fs-11 mt-0.5">
+                        Limit: {{ coupon.usageLimitPerCustomer }}x per user
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Usage & Limits</th>
+                    <td class="dtr-child-data">
+                      <div class="d-flex justify-content-between fs-11 mb-1" style="max-width: 220px;">
+                        <span class="text-dark fw-semibold">{{ coupon.usageCount | number }} / {{ coupon.usageLimitTotal
+                          | number }}</span>
+                        <span class="text-muted">{{ getUsagePercent(coupon.usageCount, coupon.usageLimitTotal)
+                          }}%</span>
+                      </div>
+                      <div class="progress" style="height: 5px; border-radius: 4px; max-width: 220px;">
+                        <div class="progress-bar" role="progressbar" style="background-color: #0351bd;"
+                          [style.width.%]="getUsagePercent(coupon.usageCount, coupon.usageLimitTotal)">
+                        </div>
+                      </div>
+                      <small class="text-muted fs-10 d-block mt-1">
+                        Saved: Rs. {{ coupon.totalSavingsAwarded | number }}
+                      </small>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Status</th>
+                    <td class="dtr-child-data">
+                      @if (coupon.status === 'Active') {
+                      <span
+                        class="badge bg-success-subtle text-success border border-success-subtle fs-11">Active</span>
+                      } @else if (coupon.status === 'Scheduled') {
+                      <span class="badge bg-info-subtle text-info border border-info-subtle fs-11">Scheduled</span>
+                      } @else if (coupon.status === 'Paused') {
+                      <span
+                        class="badge bg-warning-subtle text-warning border border-warning-subtle fs-11">Paused</span>
+                      } @else {
+                      <span
+                        class="badge bg-secondary-subtle text-secondary border border-secondary-subtle fs-11">Expired</span>
+                      }
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Actions</th>
+                    <td class="dtr-child-data">
+                      <div class="d-flex align-items-center gap-2">
+                        <button type="button" (click)="openEditModal(coupon, couponModal)"
+                          class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1">
+                          <iconify-icon icon="solar:pen-2-broken" class="fs-14 text-primary"></iconify-icon>
+                          <span>Edit</span>
+                        </button>
+                        <button type="button" (click)="deleteCoupon(coupon)"
+                          class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1 text-danger">
+                          <iconify-icon icon="solar:trash-bin-minimalistic-2-broken" class="fs-14"></iconify-icon>
+                          <span>Delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </td>
+        </tr>
+        }
         } @empty {
-          <tr>
-            <td colspan="8" class="text-center py-5">
-              <div class="d-flex flex-column align-items-center justify-content-center">
-                <div class="rounded-circle p-3 bg-light text-muted mb-2">
-                  <iconify-icon icon="solar:ticket-sale-bold-duotone" class="fs-32"></iconify-icon>
-                </div>
-                <h6 class="fw-bold text-dark mb-1">No Coupons Found</h6>
-                <p class="text-muted fs-12 mb-3">No promotional coupons match the selected branch, discount, or status filters.</p>
-                <button type="button" class="btn btn-sm btn-outline-primary fs-12 cursor-pointer" (click)="resetFilters()">
-                  Reset All Filters
-                </button>
+        <tr>
+          <td colspan="8" class="text-center py-5">
+            <div class="d-flex flex-column align-items-center justify-content-center">
+              <div class="rounded-circle p-3 bg-light text-muted mb-2">
+                <iconify-icon icon="solar:ticket-sale-bold-duotone" class="fs-32"></iconify-icon>
               </div>
-            </td>
-          </tr>
+              <h6 class="fw-bold text-dark mb-1">No Coupons Found</h6>
+              <p class="text-muted fs-12 mb-3">No promotional coupons match the selected branch, discount, or status
+                filters.</p>
+              <button type="button" class="btn btn-sm btn-outline-primary fs-12 cursor-pointer"
+                (click)="resetFilters()">
+                Reset All Filters
+              </button>
+            </div>
+          </td>
+        </tr>
         }
       </tbody>
     </table>
@@ -440,22 +450,17 @@
   <!-- Footer Pagination -->
   <div class="p-2.5 p-sm-3 bg-white border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
     <div class="fs-11 fs-sm-12 text-muted">
-      Showing <span class="fw-semibold text-dark">{{ filteredCoupons.length ? ((currentPage - 1) * pageSize) + 1 : 0 }}</span> to
+      Showing <span class="fw-semibold text-dark">{{ filteredCoupons.length ? ((currentPage - 1) * pageSize) + 1 : 0
+        }}</span> to
       <span class="fw-semibold text-dark">{{ currentEndIndex }}</span> of
       <span class="fw-semibold text-dark">{{ filteredCoupons.length }}</span>
     </div>
 
     @if (filteredCoupons.length > pageSize) {
-      <ngb-pagination
-        [(page)]="currentPage"
-        [pageSize]="pageSize"
-        [collectionSize]="filteredCoupons.length"
-        [maxSize]="3"
-        [rotate]="true"
-        [boundaryLinks]="false"
-        (pageChange)="onPageChange($event)"
-        class="pagination-sm mb-0 cursor-pointer">
-      </ngb-pagination>
+    <ngb-pagination [(page)]="currentPage" [pageSize]="pageSize" [collectionSize]="filteredCoupons.length" [maxSize]="3"
+      [rotate]="true" [boundaryLinks]="false" (pageChange)="onPageChange($event)"
+      class="pagination-sm mb-0 cursor-pointer">
+    </ngb-pagination>
     }
   </div>
 
@@ -474,13 +479,24 @@
   </div>
 
   <!-- Modal Body -->
-  <div class="modal-body p-4">
-    <!-- Coupon Promo Code -->
+  <div class="modal-body p-4 cpn-modal-body">
+    <!-- Coupon Promo Code + Bulk Promocodes -->
     <div class="mb-3">
-      <label class="form-label fs-12 fw-semibold text-dark mb-1">Coupon Promo Code <span class="text-danger">*</span></label>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+        <label class="form-label fs-12 fw-semibold text-dark mb-0">Coupon Promo Code <span
+            class="text-danger">*</span></label>
+        <div class="form-check form-switch mb-0 d-inline-flex align-items-center gap-2">
+          <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="bulkPromoSwitch"
+            [(ngModel)]="formCoupon.bulkPromoCodes">
+          <label class="form-check-label fs-11 fw-semibold text-dark cursor-pointer" for="bulkPromoSwitch">Bulk
+            Promocodes</label>
+        </div>
+      </div>
       <div class="input-group input-group-sm">
-        <input type="text" [(ngModel)]="formCoupon.code" class="form-control form-control-sleek font-monospace fw-bold text-uppercase" placeholder="e.g. RAINBOW10">
-        <button type="button" (click)="generateRandomCode()" class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1.5 px-3" title="Generate Random Code">
+        <input type="text" [(ngModel)]="formCoupon.code"
+          class="form-control form-control-sleek font-monospace fw-bold text-uppercase" placeholder="e.g. RAINBOW10">
+        <button type="button" (click)="generateRandomCode()"
+          class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1.5 px-3" title="Generate Random Code">
           <iconify-icon icon="solar:magic-stick-3-bold" class="fs-15"></iconify-icon>
           <span class="fs-11 fw-semibold">Generate Code</span>
         </button>
@@ -493,7 +509,8 @@
       <div class="row g-3 align-items-center">
         <div class="col-md-4">
           <label class="form-label fs-11 text-muted mb-1">Discount Type</label>
-          <select appThemedDropdown [(ngModel)]="formCoupon.discountType" class="form-select form-select-sm form-control-sleek">
+          <select appThemedDropdown [(ngModel)]="formCoupon.discountType"
+            class="form-select form-select-sm form-control-sleek">
             <option value="percentage">Percentage Discount</option>
             <option value="fixed_amount">Fixed Amount Discount</option>
             <option value="free_delivery">Free Delivery</option>
@@ -502,7 +519,8 @@
         <div class="col-md-4">
           <label class="form-label fs-11 text-muted mb-1">Discount Value</label>
           <div class="input-group input-group-sm">
-            <input type="number" [(ngModel)]="formCoupon.discountValue" class="form-control form-control-sleek font-jost fw-bold" placeholder="e.g. 15">
+            <input type="number" [(ngModel)]="formCoupon.discountValue"
+              class="form-control form-control-sleek font-jost fw-bold" placeholder="e.g. 15">
             <span class="input-group-text bg-light text-muted fw-semibold">
               {{ formCoupon.discountType === 'percentage' ? '%' : 'PKR' }}
             </span>
@@ -512,19 +530,26 @@
           <label class="form-label fs-11 text-muted mb-1">Min. Order Value (Rs.)</label>
           <div class="input-group input-group-sm">
             <span class="input-group-text bg-light text-muted fw-semibold">PKR</span>
-            <input type="number" [(ngModel)]="formCoupon.minCartValue" class="form-control form-control-sleek font-jost" placeholder="e.g. 2500">
+            <input type="number" [(ngModel)]="formCoupon.minCartValue" class="form-control form-control-sleek font-jost"
+              placeholder="e.g. 2500">
           </div>
         </div>
         @if (formCoupon.discountType === 'percentage') {
-          <div class="col-md-6 mt-2">
-            <label class="form-label fs-11 text-muted mb-1">Maximum Discount Cap (Rs.)</label>
-            <div class="input-group input-group-sm">
-              <span class="input-group-text bg-light text-muted fw-semibold">PKR</span>
-              <input type="number" [(ngModel)]="formCoupon.maxDiscountCap" class="form-control form-control-sleek font-jost" placeholder="e.g. 500">
-            </div>
+        <div class="col-md-6 mt-2">
+          <label class="form-label fs-11 text-muted mb-1">Maximum Discount Cap (Rs.)</label>
+          <div class="input-group input-group-sm">
+            <span class="input-group-text bg-light text-muted fw-semibold">PKR</span>
+            <input type="number" [(ngModel)]="formCoupon.maxDiscountCap"
+              class="form-control form-control-sleek font-jost" placeholder="e.g. 500">
           </div>
+        </div>
         }
       </div>
+      <small class="text-muted fs-11 d-flex align-items-start gap-1.5 mt-2.5">
+        <iconify-icon icon="solar:info-circle-linear" class="fs-14 flex-shrink-0 mt-0.5"></iconify-icon>
+        <span>In case of flat discount, the minimum order amount must be greater than the discount amount to avoid any
+          negative value.</span>
+      </small>
     </div>
 
     <!-- Branch Targeting -->
@@ -535,26 +560,30 @@
           <span>Branch Geolocation Applicability</span>
         </span>
         @if (formCoupon.branchSelection === 'specific') {
-          <div class="d-flex align-items-center gap-2">
-            <button type="button" (click)="selectAllBranches(true)" class="btn btn-xs btn-outline-primary py-0.5 px-2.5 fs-10 cursor-pointer">
-              Select All
-            </button>
-            <button type="button" (click)="selectAllBranches(false)" class="btn btn-xs btn-outline-secondary py-0.5 px-2.5 fs-10 cursor-pointer">
-              Clear All
-            </button>
-          </div>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" (click)="selectAllBranches(true)"
+            class="btn btn-xs btn-outline-primary py-0.5 px-2.5 fs-10 cursor-pointer">
+            Select All
+          </button>
+          <button type="button" (click)="selectAllBranches(false)"
+            class="btn btn-xs btn-outline-secondary py-0.5 px-2.5 fs-10 cursor-pointer">
+            Clear All
+          </button>
+        </div>
         }
       </div>
 
       <div class="d-flex gap-3 mb-2">
         <div class="form-check cursor-pointer">
-          <input class="form-check-input cursor-pointer" type="radio" name="couponBranchType" id="couponBranchAll" value="all" [(ngModel)]="formCoupon.branchSelection">
+          <input class="form-check-input cursor-pointer" type="radio" name="couponBranchType" id="couponBranchAll"
+            value="all" [(ngModel)]="formCoupon.branchSelection">
           <label class="form-check-label fs-12 fw-medium text-dark cursor-pointer" for="couponBranchAll">
             Consolidated (All 10 Superstores)
           </label>
         </div>
         <div class="form-check cursor-pointer">
-          <input class="form-check-input cursor-pointer" type="radio" name="couponBranchType" id="couponBranchSpecific" value="specific" [(ngModel)]="formCoupon.branchSelection">
+          <input class="form-check-input cursor-pointer" type="radio" name="couponBranchType" id="couponBranchSpecific"
+            value="specific" [(ngModel)]="formCoupon.branchSelection">
           <label class="form-check-label fs-12 fw-medium text-dark cursor-pointer" for="couponBranchSpecific">
             Specific Branch / Multi-Branch
           </label>
@@ -563,18 +592,19 @@
 
       <!-- Specific Branch Checkboxes -->
       @if (formCoupon.branchSelection === 'specific') {
-        <div class="row g-2 mt-1 p-2 bg-white rounded-2 border" style="max-height: 140px; overflow-y: auto;">
-          @for (b of branches; track b.id) {
-            <div class="col-md-6">
-              <div class="form-check cursor-pointer">
-                <input class="form-check-input cursor-pointer" type="checkbox" [id]="'couponBranchCheck_' + b.id" [(ngModel)]="selectedBranchMap[b.id]">
-                <label class="form-check-label fs-11 text-dark cursor-pointer" [for]="'couponBranchCheck_' + b.id">
-                  {{ b.name }}
-                </label>
-              </div>
-            </div>
-          }
+      <div class="row g-2 mt-1 p-2 bg-white rounded-2 border" style="max-height: 140px; overflow-y: auto;">
+        @for (b of branches; track b.id) {
+        <div class="col-md-6">
+          <div class="form-check cursor-pointer">
+            <input class="form-check-input cursor-pointer" type="checkbox" [id]="'couponBranchCheck_' + b.id"
+              [(ngModel)]="selectedBranchMap[b.id]">
+            <label class="form-check-label fs-11 text-dark cursor-pointer" [for]="'couponBranchCheck_' + b.id">
+              {{ b.name }}
+            </label>
+          </div>
         </div>
+        }
+      </div>
       }
     </div>
 
@@ -582,7 +612,8 @@
     <div class="row g-3 mb-3">
       <div class="col-md-4">
         <label class="form-label fs-11 text-muted mb-1">Customer Eligibility</label>
-        <select appThemedDropdown [(ngModel)]="formCoupon.customerSegment" class="form-select form-select-sm form-control-sleek">
+        <select appThemedDropdown [(ngModel)]="formCoupon.customerSegment"
+          class="form-select form-select-sm form-control-sleek">
           <option value="All Customers">All Customers</option>
           <option value="New Customers (First Order)">New Customers (First Order)</option>
           <option value="Repeat Customers (3+ Orders)">Repeat VIP Customers</option>
@@ -590,23 +621,192 @@
       </div>
       <div class="col-md-4">
         <label class="form-label fs-11 text-muted mb-1">Total Redemptions Pool</label>
-        <input type="number" [(ngModel)]="formCoupon.usageLimitTotal" class="form-control form-control-sm form-control-sleek font-jost" placeholder="e.g. 1000">
+        <input type="number" [(ngModel)]="formCoupon.usageLimitTotal"
+          class="form-control form-control-sm form-control-sleek font-jost" placeholder="e.g. 1000">
       </div>
       <div class="col-md-4">
         <label class="form-label fs-11 text-muted mb-1">Usage Per Customer</label>
-        <input type="number" [(ngModel)]="formCoupon.usageLimitPerCustomer" class="form-control form-control-sm form-control-sleek font-jost" placeholder="e.g. 1">
+        <input type="number" [(ngModel)]="formCoupon.usageLimitPerCustomer"
+          class="form-control form-control-sm form-control-sleek font-jost" placeholder="e.g. 1">
       </div>
     </div>
 
-    <!-- Validity Schedule -->
-    <div class="row g-3">
-      <div class="col-md-6">
+    <!-- Validity Schedule & Active Hours -->
+    <div class="row g-3 mb-3">
+      <div class="col-md-3 col-6">
         <label class="form-label fs-11 text-muted mb-1">Valid From</label>
         <input type="date" [(ngModel)]="formCoupon.startDate" class="form-control form-control-sm form-control-sleek">
       </div>
-      <div class="col-md-6">
+      <div class="col-md-3 col-6">
         <label class="form-label fs-11 text-muted mb-1">Valid Until</label>
         <input type="date" [(ngModel)]="formCoupon.endDate" class="form-control form-control-sm form-control-sleek">
+      </div>
+      <div class="col-md-3 col-6">
+        <label class="form-label fs-11 text-muted mb-1">Opening Hour (0-23)</label>
+        <input type="number" min="0" max="23" [(ngModel)]="formCoupon.openingHour"
+          class="form-control form-control-sm form-control-sleek" placeholder="0">
+      </div>
+      <div class="col-md-3 col-6">
+        <label class="form-label fs-11 text-muted mb-1">Closing Hour (0-23)</label>
+        <input type="number" min="0" max="23" [(ngModel)]="formCoupon.closingHour"
+          class="form-control form-control-sm form-control-sleek" placeholder="23">
+      </div>
+    </div>
+
+    <!-- Constraints -->
+    <div class="p-3 bg-light rounded-3 border mb-3">
+      <span class="fs-11 text-uppercase text-muted fw-bold d-block mb-2">Constraints</span>
+      <div class="row g-2">
+        <div class="col-md-6 col-12">
+          <div class="cpn-toggle-box">
+            <span class="fs-12 fw-medium text-dark">For First Order Only</span>
+            <div class="form-check form-switch mb-0">
+              <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="cpnFirstOrderSwitch"
+                [(ngModel)]="formCoupon.forFirstOrderOnly">
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-12">
+          <div class="cpn-toggle-box">
+            <span class="fs-12 fw-medium text-dark">Free Delivery</span>
+            <div class="form-check form-switch mb-0">
+              <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="cpnFreeDeliverySwitch"
+                [(ngModel)]="formCoupon.freeDelivery">
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-12">
+          <div class="cpn-toggle-box">
+            <span class="fs-12 fw-medium text-dark">Applicable with other discounts</span>
+            <div class="form-check form-switch mb-0">
+              <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="cpnStackableSwitch"
+                [(ngModel)]="formCoupon.applicableWithOtherDiscounts">
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-12">
+          <div class="cpn-toggle-box">
+            <span class="fs-12 fw-medium text-dark">Show in App</span>
+            <div class="form-check form-switch mb-0">
+              <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="cpnShowInAppSwitch"
+                [(ngModel)]="formCoupon.showInApp">
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-12">
+          <div class="cpn-toggle-box">
+            <span class="fs-12 fw-medium text-dark">For Specific Customers</span>
+            <div class="form-check form-switch mb-0">
+              <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="cpnSpecificCustSwitch"
+                [(ngModel)]="formCoupon.forSpecificCustomers">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Restricted Applicability -->
+    <div class="p-3 bg-light rounded-3 border">
+      <span class="fs-11 text-uppercase text-muted fw-bold d-block mb-2">Restricted Applicability</span>
+      <div class="row g-2.5">
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">Allowed Email Domains</label>
+          <input type="text" [(ngModel)]="formCoupon.allowedEmailDomains"
+            class="form-control form-control-sm form-control-sleek" placeholder="e.g. gmail.com, rainbow.com">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">Search City</label>
+          <select appThemedDropdown [(ngModel)]="formCoupon.searchCity"
+            class="form-select form-select-sm form-control-sleek">
+            @for (city of cityOptions; track city) {
+            <option [value]="city">{{ city }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">Applicable on Sub Category(s)</label>
+          <select appThemedDropdown [(ngModel)]="formCoupon.applicableSubCategory"
+            class="form-select form-select-sm form-control-sleek">
+            <option value="All Sub Category(s)">All Sub Category(s)</option>
+            @for (sub of subCategoryOptions; track sub) {
+            <option [value]="sub">{{ sub }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">Applicable on Sub Sub Category(s)</label>
+          <select appThemedDropdown [(ngModel)]="formCoupon.applicableSubSubCategory"
+            class="form-select form-select-sm form-control-sleek">
+            <option value="All Sub Sub Category(s)">All Sub Sub Category(s)</option>
+            @for (subSub of subSubCategoryOptions; track subSub) {
+            <option [value]="subSub">{{ subSub }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">Add a Free Product to This Promo</label>
+          <select appThemedDropdown [(ngModel)]="formCoupon.freeProductName"
+            class="form-select form-select-sm form-control-sleek">
+            <option value="">Select Item (None)</option>
+            @for (item of freeProductOptions; track item) {
+            <option [value]="item">{{ item }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">Order Type</label>
+          <select appThemedDropdown [(ngModel)]="formCoupon.orderType"
+            class="form-select form-select-sm form-control-sleek">
+            @for (ot of orderTypeOptions; track ot) {
+            <option [value]="ot">{{ ot }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">App/Web Only</label>
+          <select appThemedDropdown [(ngModel)]="formCoupon.appWebOnly"
+            class="form-select form-select-sm form-control-sleek">
+            <option value="Both">Both</option>
+            <option value="App Only">App Only</option>
+            <option value="Web Only">Web Only</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">Valid Source</label>
+          <select appThemedDropdown [(ngModel)]="formCoupon.validSource"
+            class="form-select form-select-sm form-control-sleek">
+            @for (src of validSourceOptions; track src) {
+            <option [value]="src">{{ src }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label fs-11 text-muted mb-1">Restricted Payment Methods</label>
+          <div class="d-flex flex-wrap gap-1.5">
+            @for (pm of paymentMethodOptions; track pm) {
+            <button type="button" class="cpn-pill-btn"
+              [class.active]="formCoupon.restrictedPaymentMethods?.includes(pm)" (click)="togglePaymentMethod(pm)">
+              {{ pm }}
+            </button>
+            }
+          </div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label fs-11 text-muted mb-1">Valid Days</label>
+          <div class="d-flex flex-wrap gap-1.5">
+            @for (day of dayOptions; track day) {
+            <button type="button" class="cpn-pill-btn" [class.active]="formCoupon.validDays?.includes(day)"
+              (click)="toggleValidDay(day)">
+              {{ day }}
+            </button>
+            }
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -617,8 +817,7 @@
       Cancel
     </button>
     <button type="button" class="btn btn-sm btn-primary px-3 cursor-pointer shadow-sm d-flex align-items-center gap-1.5"
-            style="background: #2e3192; border-color: #2e3192;"
-            (click)="saveCoupon()">
+      style="background: #0351bd; border-color: #0351bd;" (click)="saveCoupon()">
       <iconify-icon icon="solar:check-circle-bold" class="fs-16"></iconify-icon>
       <span>{{ isEditing ? 'Update Coupon' : 'Publish Coupon' }}</span>
     </button>

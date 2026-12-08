@@ -9,6 +9,24 @@ export interface CustomerCoupon {
   discountValue: number; // 10 for 10%, 500 for Rs. 500, or 0 for free delivery
   maxDiscountCap?: number; // e.g. 500
   minCartValue: number; // e.g. 2500
+  bulkPromoCodes?: boolean;
+  openingHour?: number;
+  closingHour?: number;
+  forFirstOrderOnly?: boolean;
+  freeDelivery?: boolean;
+  applicableWithOtherDiscounts?: boolean;
+  showInApp?: boolean;
+  forSpecificCustomers?: boolean;
+  allowedEmailDomains?: string;
+  restrictedPaymentMethods?: string[];
+  searchCity?: string;
+  applicableSubCategory?: string;
+  applicableSubSubCategory?: string;
+  freeProductName?: string;
+  orderType?: string;
+  appWebOnly?: 'Both' | 'App Only' | 'Web Only';
+  validSource?: string;
+  validDays?: string[];
   customerSegment: 'All Customers' | 'New Customers (First Order)' | 'Repeat Customers (3+ Orders)';
   branchSelection: 'all' | 'specific';
   targetBranchIds: string[];

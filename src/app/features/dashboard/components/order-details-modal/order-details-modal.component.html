@@ -1,0 +1,437 @@
+@if (order) {
+<!-- Modal Header -->
+<div class="od-modal-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+  <div class="d-flex align-items-center gap-2.5 flex-wrap min-w-0">
+    <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+      style="width: 34px; height: 34px; background: rgba(46, 49, 146, 0.08); color: #0351bd;">
+      <iconify-icon icon="solar:clipboard-text-bold-duotone" class="fs-18"></iconify-icon>
+    </div>
+    <div class="min-w-0">
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <h5 class="modal-title fw-bold text-dark mb-0 fs-15 font-jost">
+          Order Details ({{ order.deliveryTimeType }})
+        </h5>
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle font-monospace fs-11">
+          #{{ order.id }}
+        </span>
+        @if (order.source === 'Foodpanda' && (order.urgency === 'Urgent' || order.priorityTier === 'P1' ||
+        order.priorityTier === 'P2')) {
+        <span class="badge rounded-pill d-inline-flex align-items-center gap-1 px-2.5 py-1 fs-11 fw-bold shadow-sm"
+          style="background-color: #D70F64; color: #ffffff; letter-spacing: 0.2px;">
+          <iconify-icon icon="solar:bag-smile-bold" class="fs-13"></iconify-icon>
+          <span>foodpanda</span>
+        </span>
+        }
+      </div>
+      <small class="text-muted fs-11">Ref: {{ order.uniqueCode }} &bull; {{ order.branch }}</small>
+    </div>
+  </div>
+
+  <div class="d-flex align-items-center gap-2 flex-wrap">
+    <button type="button"
+      class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1.5 fs-11.5 fw-semibold"
+      (click)="copyOrderData()">
+      <iconify-icon [icon]="copied ? 'solar:check-circle-bold' : 'solar:copy-linear'" [class.text-success]="copied"
+        class="fs-14"></iconify-icon>
+      <span>{{ copied ? 'Copied!' : 'Copy Order Data' }}</span>
+    </button>
+
+    <a routerLink="/orders/list" (click)="activeModal.close()"
+      class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1.5 fs-11.5 fw-semibold"
+      style="background: #0351bd; border-color: #0351bd;">
+      <iconify-icon icon="solar:pen-new-square-linear" class="fs-14"></iconify-icon>
+      <span>Edit Order</span>
+    </a>
+
+    <button type="button" class="btn-close ms-1" aria-label="Close" (click)="activeModal.dismiss()"></button>
+  </div>
+</div>
+
+<!-- Modal Body -->
+<div class="od-modal-body">
+  @if (order.source === 'Foodpanda' && (order.urgency === 'Urgent' || order.priorityTier === 'P1' || order.priorityTier
+  === 'P2')) {
+  <div class="od-section-card p-3 mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2"
+    style="border-left: 3px solid #D70F64 !important;">
+    <div class="d-flex align-items-center gap-2.5">
+      <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+        style="width: 36px; height: 36px; background: rgba(215, 15, 100, 0.12); color: #D70F64;">
+        <iconify-icon icon="solar:bag-smile-bold" class="fs-18"></iconify-icon>
+      </div>
+      <div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="fw-bold text-dark fs-13 font-jost">Foodpanda Partner Dispatch</span>
+          <span class="badge bg-danger-subtle text-danger border border-danger-subtle fs-10 fw-bold">Urgent
+            (ASAP)</span>
+        </div>
+        <small class="text-muted fs-11">
+          Fulfilled via Foodpanda Rider Fleet &bull; Tracking: <span class="font-monospace">{{ order.trackingId
+            }}</span>
+        </small>
+      </div>
+    </div>
+    <span class="badge rounded-pill px-3 py-1.5 fs-11 fw-bold d-inline-flex align-items-center gap-1.5"
+      style="background-color: #D70F64; color: #ffffff;">
+      <iconify-icon icon="solar:scooter-bold" class="fs-14"></iconify-icon>
+      <span>Foodpanda Rider Pickup</span>
+    </span>
+  </div>
+  }
+  <div class="row g-3">
+    <!-- Left Column: Customer Details & Order Details -->
+    <div class="col-xl-4 col-lg-5 col-12 d-flex flex-column gap-3">
+      <!-- Customer Details -->
+      <div class="od-section-card">
+        <div class="od-section-header">
+          <span class="fw-bold text-dark fs-13 font-jost">Customer Details</span>
+          @if (order.customer.isRepeatCustomer || order.customer.totalOrders > 1) {
+          <span class="badge rounded-pill px-2.5 py-1 fs-10 fw-semibold"
+            style="background: rgba(46, 49, 146, 0.1); color: #0351bd;">
+            Repeat Customer
+          </span>
+          } @else {
+          <span class="badge rounded-pill bg-info-subtle text-info px-2.5 py-1 fs-10 fw-semibold">
+            New Customer
+          </span>
+          }
+        </div>
+
+        <table class="table od-kv-table">
+          <tbody>
+            <tr>
+              <th>Name</th>
+              <td class="fw-semibold text-dark">{{ order.customer.name }}</td>
+            </tr>
+            <tr>
+              <th>Phone</th>
+              <td>
+                <a [href]="'tel:' + order.customer.phone" class="text-primary text-decoration-none fw-medium">
+                  {{ order.customer.phone }}
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <th>Email</th>
+              <td class="font-monospace fs-11">{{ order.customer.email }}</td>
+            </tr>
+            <tr>
+              <th>Delivery Address</th>
+              <td>{{ order.customer.deliveryAddress }}</td>
+            </tr>
+            <tr>
+              <th>Delivery Location</th>
+              <td>
+                <a [href]="'https://maps.google.com/?q=' + (order.customer.locationCoordinates?.lat || 31.4015) + ',' + (order.customer.locationCoordinates?.lng || 74.2612)"
+                  target="_blank" rel="noopener noreferrer"
+                  class="btn btn-xs btn-outline-primary py-1 px-2.5 fs-11 fw-semibold d-inline-flex align-items-center gap-1">
+                  <iconify-icon icon="solar:map-point-bold" class="fs-13"></iconify-icon>
+                  <span>Show Location on Map</span>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <th>Branch Details</th>
+              <td class="fw-medium">{{ order.branch }}</td>
+            </tr>
+            <tr>
+              <th>Trade Area</th>
+              <td>{{ order.customer.tradeArea }}</td>
+            </tr>
+            <tr>
+              <th>Total Orders</th>
+              <td class="fw-bold font-jost">{{ order.customer.totalOrders }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Order Details -->
+      <div class="od-section-card">
+        <div class="od-section-header">
+          <span class="fw-bold text-dark fs-13 font-jost">Order Details</span>
+          <span class="badge rounded-pill px-2.5 py-1 fs-10 fw-semibold" [ngClass]="{
+                    'bg-success-subtle text-success': order.status === 'Delivered',
+                    'bg-info-subtle text-info': order.status === 'Dispatch' || order.status === 'Out for delivery',
+                    'bg-warning-subtle text-warning': order.status === 'Accepted' || order.status === 'Pending' || order.status === 'Placed',
+                    'bg-danger-subtle text-danger': order.status === 'Rejected' || order.status === 'Cancelled'
+                  }">
+            {{ order.status }}
+          </span>
+        </div>
+
+        <table class="table od-kv-table">
+          <tbody>
+            <tr>
+              <th>Daily Order #</th>
+              <td class="fw-semibold font-jost">{{ order.dailyOrderNo }}</td>
+            </tr>
+            <tr>
+              <th>Order #</th>
+              <td class="font-monospace fw-semibold">{{ order.id }}</td>
+            </tr>
+            <tr>
+              <th>Order Unique Id</th>
+              <td class="font-monospace">{{ order.uniqueCode }}</td>
+            </tr>
+            <tr>
+              <th>Order Status</th>
+              <td>
+                <span class="badge rounded-pill px-2 py-0.5 fs-10 fw-semibold" [ngClass]="{
+                          'bg-success-subtle text-success': order.status === 'Delivered',
+                          'bg-info-subtle text-info': order.status === 'Dispatch' || order.status === 'Out for delivery',
+                          'bg-warning-subtle text-warning': order.status === 'Accepted' || order.status === 'Pending' || order.status === 'Placed',
+                          'bg-danger-subtle text-danger': order.status === 'Rejected' || order.status === 'Cancelled'
+                        }">
+                  {{ order.status }}
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>Source</th>
+              <td>
+                @if (order.source === 'Foodpanda' && (order.urgency === 'Urgent' || order.priorityTier === 'P1' ||
+                order.priorityTier === 'P2')) {
+                <span class="badge rounded-pill d-inline-flex align-items-center gap-1 px-2 py-0.5 fs-10 fw-bold"
+                  style="background-color: #D70F64; color: #ffffff; letter-spacing: 0.2px;">
+                  <iconify-icon icon="solar:bag-smile-bold" class="fs-11"></iconify-icon>
+                  <span>foodpanda</span>
+                </span>
+                } @else {
+                {{ order.source || 'App' }}
+                }
+              </td>
+            </tr>
+            <tr>
+              <th>Time</th>
+              <td class="font-monospace fs-11">{{ order.fullTimestamp }}</td>
+            </tr>
+            <tr>
+              <th>Delivery By</th>
+              <td>{{ order.deliveryBy }}</td>
+            </tr>
+            <tr>
+              <th>Delivery Time</th>
+              <td class="fw-semibold">{{ order.deliveryTimeType }}</td>
+            </tr>
+            <tr>
+              <th>Payment Type</th>
+              <td>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                  <span class="fw-semibold text-danger">{{ order.paymentChannel }}</span>
+                  <button type="button" class="btn btn-xs btn-outline-success py-0.5 px-2 fs-10 fw-semibold"
+                    (click)="togglePaymentType()">
+                    Change to {{ order.paymentType === 'COD' ? 'CAOD' : 'COD' }}
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>Payment Channel</th>
+              <td>{{ order.paymentType }}</td>
+            </tr>
+            <tr>
+              <th>Payment Verified Status</th>
+              <td>
+                <span class="badge rounded-pill fs-10 fw-semibold"
+                  [ngClass]="order.paymentVerified ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning'">
+                  {{ order.paymentVerified ? 'Verified' : 'Pending' }}
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>Device Type</th>
+              <td>{{ order.deviceType }}</td>
+            </tr>
+            <tr>
+              <th>App Version</th>
+              <td class="font-monospace fs-11">{{ order.appVersion || '1.1.9 + 19' }}</td>
+            </tr>
+            <tr>
+              <th>Delivery ETA</th>
+              <td>
+                <div class="d-flex align-items-center gap-1.5">
+                  <input type="text" class="form-control od-input-inline" [(ngModel)]="editableEta"
+                    aria-label="Delivery ETA" />
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>Tracking ID (If Any)</th>
+              <td>
+                <input type="text" class="form-control od-input-inline font-monospace" [(ngModel)]="editableTrackingId"
+                  placeholder="Enter tracking ID" aria-label="Tracking ID" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Right Column: Items Details & Order Total -->
+    <div class="col-xl-8 col-lg-7 col-12 d-flex flex-column gap-3">
+      <!-- Items Details -->
+      <div class="od-section-card">
+        <div class="od-section-header">
+          <span class="fw-bold text-dark fs-13 font-jost">Items Details ({{ order.items.length }})</span>
+          <span class="badge bg-light text-muted border fs-10">Currency: PKR</span>
+        </div>
+
+        <!-- Desktop / Tablet Table -->
+        <div class="table-responsive d-none d-md-block">
+          <table class="table od-items-table align-middle">
+            <thead>
+              <tr>
+                <th>Item ID</th>
+                <th>Image</th>
+                <th style="min-width: 190px;">Item Details</th>
+                <th class="text-center">Delivered Qty</th>
+                <th class="text-center">Ordered Qty</th>
+                <th class="text-end">Original Price</th>
+                <th class="text-center">Discount %</th>
+                <th class="text-end">Final Price</th>
+                <th class="text-end">Total Price</th>
+                <th class="text-end">Ordered Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of order.items; track item.itemId) {
+              <tr>
+                <td class="font-monospace fs-11 text-muted">{{ item.itemId }}</td>
+                <td>
+                  <div class="od-item-thumb">
+                    <img [src]="item.image" [alt]="item.name" loading="lazy" />
+                  </div>
+                </td>
+                <td>
+                  <div class="fw-semibold text-dark fs-12">{{ item.name }}</div>
+                  <small class="text-muted d-block font-monospace fs-10">Barcode/EAN: {{ item.barcode }}</small>
+                  <small class="text-muted d-block font-monospace fs-10">SKU: {{ item.sku }}</small>
+                </td>
+                <td class="text-center fw-semibold">{{ item.deliveredQty }}</td>
+                <td class="text-center fw-semibold">{{ item.orderedQty }}</td>
+                <td class="text-end font-monospace">{{ item.originalPrice | number:'1.2-2' }}</td>
+                <td class="text-center">{{ item.discountPercent }}%</td>
+                <td class="text-end font-monospace">{{ item.finalPrice | number:'1.2-2' }}</td>
+                <td class="text-end">
+                  <div class="font-monospace fw-bold text-dark">{{ item.totalPrice | number:'1.2-2' }}</div>
+                  @if (item.isOverridden) {
+                  <span class="badge rounded-pill bg-danger-subtle text-danger fs-9 mt-0.5">Overridden</span>
+                  }
+                </td>
+                <td class="text-end font-monospace">
+                  {{ (item.originalPrice * item.orderedQty) | number:'1.2-2' }}
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Card List (< 768px) -->
+        <div class="d-md-none">
+          @for (item of order.items; track item.itemId) {
+          <div class="od-mobile-item-card">
+            <div class="d-flex gap-2.5 align-items-start mb-2">
+              <div class="od-item-thumb">
+                <img [src]="item.image" [alt]="item.name" loading="lazy" />
+              </div>
+              <div class="min-w-0 flex-grow-1">
+                <div class="fw-semibold text-dark fs-12">{{ item.name }}</div>
+                <small class="text-muted d-block font-monospace fs-10">ID: {{ item.itemId }} &bull; SKU: {{ item.sku
+                  }}</small>
+                <small class="text-muted d-block font-monospace fs-10">EAN: {{ item.barcode }}</small>
+              </div>
+            </div>
+            <div class="row g-2 fs-11 bg-light rounded-2 p-2 mx-0">
+              <div class="col-4">
+                <span class="text-muted d-block fs-10">Ordered / Del.</span>
+                <span class="fw-semibold text-dark">{{ item.orderedQty }} / {{ item.deliveredQty }}</span>
+              </div>
+              <div class="col-4">
+                <span class="text-muted d-block fs-10">Unit (Disc.)</span>
+                <span class="fw-semibold text-dark">{{ item.finalPrice | number:'1.2-2' }} ({{ item.discountPercent
+                  }}%)</span>
+              </div>
+              <div class="col-4 text-end">
+                <span class="text-muted d-block fs-10">Total</span>
+                <span class="fw-bold text-dark">{{ item.totalPrice | number:'1.2-2' }}</span>
+                @if (item.isOverridden) {
+                <span class="badge rounded-pill bg-danger-subtle text-danger fs-9 d-inline-block ms-1">Overridden</span>
+                }
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Order Total -->
+      <div class="row g-3 justify-content-end">
+        <div class="col-xl-6 col-lg-7 col-md-7 col-12">
+          <div class="od-section-card">
+            <div class="od-section-header">
+              <span class="fw-bold text-dark fs-13 font-jost">Order Total</span>
+              <span class="text-muted fs-11">PKR</span>
+            </div>
+            <table class="table od-totals-table">
+              <tbody>
+                <tr>
+                  <th>Sub Total</th>
+                  <td>{{ order.subtotal | number:'1.2-2' }}</td>
+                </tr>
+                <tr>
+                  <th>Delivery Charges</th>
+                  <td>{{ order.deliveryFee | number:'1.2-2' }}</td>
+                </tr>
+                @if (order.packagingFee > 0) {
+                <tr>
+                  <th>Packaging Fee</th>
+                  <td>{{ order.packagingFee | number:'1.2-2' }}</td>
+                </tr>
+                }
+                <tr>
+                  <th>Tax (0%)</th>
+                  <td>0.00</td>
+                </tr>
+                <tr>
+                  <th>Promo Code</th>
+                  <td class="text-muted fw-normal">—</td>
+                </tr>
+                <tr>
+                  <th>Promo Discount</th>
+                  <td class="text-danger">{{ order.discount | number:'1.2-2' }}</td>
+                </tr>
+                <tr>
+                  <th>Wallet Amount</th>
+                  <td class="text-danger">0.00</td>
+                </tr>
+                <tr>
+                  <th>Loyalty Amount</th>
+                  <td class="text-danger">0.00</td>
+                </tr>
+                <tr>
+                  <th>Delivery note</th>
+                  <td class="text-muted fw-normal">{{ order.substitutionNotes || '—' }}</td>
+                </tr>
+                <tr class="bg-light">
+                  <th class="fw-bold text-dark fs-13">Grand Total</th>
+                  <td class="fw-bold fs-14 font-jost" style="color: #0351bd;">
+                    PKR {{ order.totalAmount | number:'1.2-2' }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Footer -->
+<div class="modal-footer bg-white border-top py-2.5 px-3">
+  <button type="button" class="btn btn-sm btn-outline-secondary px-3 fs-12 fw-semibold" (click)="activeModal.close()">
+    Close
+  </button>
+</div>
+}

@@ -21,15 +21,20 @@ export const SUPERSTORE_COMPETITORS: string[] = [
 
 export type ProductType = {
   id: string;
+  slug?: string;
   sku: string;
   barcode?: string; // Product Barcode
   name: string;
   image: string;
+  imageAltText?: string;
   additionalImages?: string[];
   size?: string[]; // Pack weights e.g. ['500g', '1Kg']
   weight?: string;
+  uom?: string;
+  priceType?: 'Price' | 'Starting From';
   sellingPrice?: number; // Regular Selling Price (NO MRP)
   discountPrice?: number; // Optional Discount Price (if any)
+  promoTaxPrice?: number;
   price: number; // Current active price
   mrp?: number;
   savings?: number;
@@ -39,6 +44,21 @@ export type ProductType = {
   subCategory: string;
   subSubCategory?: string;
   brand: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  isDeal?: boolean;
+  isAvailable?: boolean;
+  promoCodeOnly?: boolean;
+  appOnly?: boolean;
+  onlinePaymentOnly?: boolean;
+  upsellingItem?: boolean;
+  priority?: number;
+  orderType?: string;
+  prepTimeMins?: number;
+  calories?: number;
+  searchTags?: string;
+  customTag?: string;
+  frequentlyBoughtTogether?: string[];
   storageType?: 'Freezed' | 'Chilled' | 'Ambient';
   shelfLife?: string;
   priceMatch?: boolean;
@@ -566,5 +586,23 @@ ProductList.forEach((p, idx) => {
   if (!p.priceMatchCompetitors || p.priceMatchCompetitors.length === 0) {
     p.priceMatchCompetitors = idx % 2 === 0 ? ['Imtiaz Super Market', 'Chase Up'] : ['Imtiaz Super Market', 'Naheed Supermarket'];
   }
+  if (!p.slug) {
+    p.slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  if (p.isAvailable === undefined) p.isAvailable = p.items_left > 0;
+  if (p.isDeal === undefined) p.isDeal = false;
+  if (p.promoCodeOnly === undefined) p.promoCodeOnly = false;
+  if (p.appOnly === undefined) p.appOnly = false;
+  if (p.onlinePaymentOnly === undefined) p.onlinePaymentOnly = false;
+  if (p.upsellingItem === undefined) p.upsellingItem = false;
+  if (!p.priceType) p.priceType = 'Price';
+  if (p.priority === undefined) p.priority = idx + 1;
+  if (!p.orderType) p.orderType = 'Delivery & Take-Away';
+  if (p.prepTimeMins === undefined) p.prepTimeMins = 0;
+  if (p.calories === undefined) p.calories = 0;
+  if (p.promoTaxPrice === undefined) p.promoTaxPrice = 0;
+  if (!p.uom) p.uom = p.weight || '1 Unit';
+  if (!p.additionalImages) p.additionalImages = [];
+  if (!p.frequentlyBoughtTogether) p.frequentlyBoughtTogether = [];
 });
 

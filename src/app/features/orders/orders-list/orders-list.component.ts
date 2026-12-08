@@ -98,7 +98,7 @@ import {
 
       &.active {
         background: #ffffff;
-        color: #2e3192;
+        color: #0351bd;
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
       }
     }
@@ -112,7 +112,7 @@ import {
 
       .active & {
         background: #eef2ff;
-        color: #2e3192;
+        color: #0351bd;
       }
     }
 
@@ -144,7 +144,7 @@ import {
         transition: all 0.15s ease;
 
         &:focus {
-          border-color: #2e3192;
+          border-color: #0351bd;
           box-shadow: 0 0 0 3px rgba(46, 49, 146, 0.1);
         }
       }
@@ -201,7 +201,7 @@ import {
         cursor: pointer;
 
         &:focus {
-          border-color: #2e3192;
+          border-color: #0351bd;
           box-shadow: 0 0 0 2px rgba(46, 49, 146, 0.1);
         }
       }
@@ -257,7 +257,7 @@ import {
       &.bg-primary-subtle,
       &.bg-primary-subtle:hover {
         background-color: #e0e7ff !important;
-        color: #2e3192 !important;
+        color: #0351bd !important;
         border-color: #c7d2fe !important;
       }
 
@@ -325,7 +325,7 @@ import {
 
       &:hover {
         background: #f1f5f9;
-        color: #2e3192;
+        color: #0351bd;
         border-color: #cbd5e1;
       }
 
@@ -345,7 +345,7 @@ import {
       transition: all 0.15s ease;
 
       &:focus {
-        border-color: #2e3192;
+        border-color: #0351bd;
         box-shadow: 0 0 0 3px rgba(46, 49, 146, 0.1);
       }
     }
@@ -463,8 +463,8 @@ import {
       font-size: 12.5px;
       font-weight: 600;
       border-radius: 7px;
-      border: 1px solid #2e3192;
-      background: #2e3192;
+      border: 1px solid #0351bd;
+      background: #0351bd;
       color: #ffffff;
       cursor: pointer;
       display: inline-flex;
@@ -1004,7 +1004,7 @@ export class OrdersListComponent implements OnInit {
     const isCurrentlyPriority = this.isOrderPriority(order);
     const newUrgency: 'Urgent' | 'Standard' = isCurrentlyPriority ? 'Standard' : 'Urgent';
     const reason = isCurrentlyPriority
-      ? 'Order queue priority reverted to Standard'
+      ? 'Order queue priority reverted to Regular'
       : 'Moderator expedited order: Fast-track Priority set for Dispatcher and Rider queues';
 
     this.workflowService.overridePriority(order.id, newUrgency, reason, this.currentUser);
@@ -1012,7 +1012,7 @@ export class OrdersListComponent implements OnInit {
     order.priorityTier = isCurrentlyPriority ? 'P3' : 'P1';
 
     this.assignmentToast = isCurrentlyPriority
-      ? `Order #${order.id} set to Standard Queue.`
+      ? `Order #${order.id} set to Regular Queue.`
       : `Order #${order.id} set to Priority (Fast-track for Dispatcher & Rider)!`;
     setTimeout(() => this.assignmentToast = null, 3500);
   }
@@ -1133,7 +1133,7 @@ export class OrdersListComponent implements OnInit {
         icon: 'info',
         title: 'Customer Choices',
         text: 'No pre-selected specific alternative was specified by the customer for this item.',
-        confirmButtonColor: '#2e3192'
+        confirmButtonColor: '#0351bd'
       });
       return;
     }
@@ -1151,10 +1151,10 @@ export class OrdersListComponent implements OnInit {
             <img src="${c.image || 'assets/images/products/img-01.png'}" style="width: 36px; height: 36px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; flex-shrink: 0;" />
             <div style="min-width: 0;">
               <div style="font-weight: 600; color: #0f172a; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px;">${c.name}</div>
-              <small style="color: #64748b; font-family: monospace; font-size: 11px;">Choice #${idx + 1} &bull; <strong style="color: #2e3192;">Rs ${c.price.toFixed(2)}</strong></small>
+              <small style="color: #64748b; font-family: monospace; font-size: 11px;">Choice #${idx + 1} &bull; <strong style="color: #0351bd;">Rs ${c.price.toFixed(2)}</strong></small>
             </div>
           </div>
-          <button id="swal-select-choice-${idx}" class="btn btn-sm btn-primary" style="background: #2e3192; border-color: #2e3192; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 6px; cursor: pointer; flex-shrink: 0;">
+          <button id="swal-select-choice-${idx}" class="btn btn-sm btn-primary" style="background: #0351bd; border-color: #0351bd; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 6px; cursor: pointer; flex-shrink: 0;">
             Select
           </button>
         </div>

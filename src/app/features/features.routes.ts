@@ -84,6 +84,13 @@ export const FEATURES_ROUTES: Route[] = [
     loadChildren: () =>
       import('./charts/charts.routes').then((mod) => mod.CHART_ROUTES),
   },
+  {
+    path: 'reports',
+    canActivate: [roleGuard],
+    data: { roles: ['Admin', 'Branch Manager', 'Moderator'] },
+    loadChildren: () =>
+      import('./reporting/reporting.routes').then((mod) => mod.REPORTING_ROUTES),
+  },
 ];
 
 export const VIEW_ROUTES = FEATURES_ROUTES;

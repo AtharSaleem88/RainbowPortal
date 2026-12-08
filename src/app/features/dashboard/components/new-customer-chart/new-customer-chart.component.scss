@@ -1,0 +1,140 @@
+.op-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.02);
+  transition: all 0.2s ease-in-out;
+}
+
+.font-jost {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.cust-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+
+  &.cust-card-expanded {
+    position: fixed;
+    inset: 20px;
+    z-index: 1080;
+    height: auto !important;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  }
+}
+
+.cust-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 1075;
+}
+
+.cust-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(37, 170, 225, 0.1);
+  color: #25aae1;
+}
+
+.cust-periods {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: #f3f5f9;
+  padding: 3px;
+  border-radius: 8px;
+}
+
+.cust-period-pill {
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #62718a;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &.active {
+    background: #ffffff;
+    color: #0351bd;
+    box-shadow: 0 1px 4px rgba(30, 40, 90, 0.12);
+  }
+
+  &:hover:not(.active) {
+    color: #0351bd;
+  }
+}
+
+.cust-select {
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #dfe4ed;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:focus {
+    outline: none;
+    border-color: #0351bd;
+    box-shadow: 0 0 0 3px rgba(46, 49, 146, 0.1);
+  }
+}
+
+.cust-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+
+  &:hover {
+    background: #f8fafc;
+    color: #0351bd;
+    border-color: #cbd5e1;
+  }
+}
+
+.spin-refresh {
+  animation: cust-spin 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes cust-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .cust-card.cust-card-expanded {
+    inset: 8px;
+    max-height: calc(100dvh - 16px);
+  }
+}

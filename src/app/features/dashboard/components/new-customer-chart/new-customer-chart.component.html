@@ -1,0 +1,86 @@
+@if (isExpanded) {
+  <div class="cust-backdrop" (click)="isExpanded = false"></div>
+}
+
+<div class="op-card p-3 p-md-4 h-100 d-flex flex-column cust-card"
+     [class.cust-card-expanded]="isExpanded">
+  <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+    <div class="d-flex align-items-center gap-2.5 min-w-0">
+      <div class="cust-icon-box">
+        <iconify-icon icon="solar:user-plus-bold-duotone" class="fs-18"></iconify-icon>
+      </div>
+      <div class="min-w-0">
+        <h5 class="fw-bold text-dark mb-0 fs-15 font-jost text-truncate">New Customer</h5>
+        <small class="text-muted fs-11 d-block text-truncate">Customer signups across selected period</small>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-1 flex-shrink-0">
+      <button type="button" class="cust-icon-btn" (click)="isCollapsed = !isCollapsed"
+              [ngbTooltip]="isCollapsed ? 'Expand' : 'Collapse'"
+              [attr.aria-expanded]="!isCollapsed">
+        <iconify-icon [icon]="isCollapsed ? 'solar:alt-arrow-down-linear' : 'solar:alt-arrow-up-linear'" class="fs-14"></iconify-icon>
+      </button>
+      <button type="button" class="cust-icon-btn" (click)="isExpanded = !isExpanded"
+              [ngbTooltip]="isExpanded ? 'Exit Fullscreen' : 'Fullscreen'">
+        <iconify-icon [icon]="isExpanded ? 'solar:minimize-square-linear' : 'solar:maximize-square-linear'" class="fs-14"></iconify-icon>
+      </button>
+      <button type="button" class="cust-icon-btn" (click)="refresh()"
+              ngbTooltip="Refresh" aria-label="Refresh New Customer Chart">
+        <iconify-icon icon="solar:restart-bold" class="fs-14" [class.spin-refresh]="isRefreshing"></iconify-icon>
+      </button>
+    </div>
+  </div>
+
+  @if (!isCollapsed) {
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <div class="cust-periods">
+        <button type="button" class="cust-period-pill"
+                [class.active]="selectedPeriod === 'Day'"
+                (click)="setPeriod('Day')">Day</button>
+        <button type="button" class="cust-period-pill"
+                [class.active]="selectedPeriod === 'Month'"
+                (click)="setPeriod('Month')">Month</button>
+        <button type="button" class="cust-period-pill"
+                [class.active]="selectedPeriod === 'Year'"
+                (click)="setPeriod('Year')">Year</button>
+      </div>
+
+      <select class="cust-select"
+              [(ngModel)]="selectedYear"
+              (ngModelChange)="initChart()"
+              aria-label="New Customer Year">
+        @for (y of availableYears; track y) {
+          <option [value]="y">{{ y }}</option>
+        }
+      </select>
+
+      @if (selectedPeriod !== 'Year') {
+        <select class="cust-select"
+                [(ngModel)]="selectedMonthIndex"
+                (ngModelChange)="initChart()"
+                aria-label="New Customer Month">
+          @for (m of monthsList; track m.value) {
+            <option [value]="m.value">{{ m.label }}</option>
+          }
+        </select>
+      }
+    </div>
+
+    @if (customerChart) {
+      <div class="flex-grow-1" style="min-height: 235px;">
+        <apx-chart
+          [series]="customerChart.series!"
+          [chart]="customerChart.chart!"
+          [colors]="customerChart.colors!"
+          [plotOptions]="customerChart.plotOptions!"
+          [dataLabels]="customerChart.dataLabels!"
+          [xaxis]="customerChart.xaxis!"
+          [yaxis]="customerChart.yaxis!"
+          [grid]="customerChart.grid!"
+          [tooltip]="customerChart.tooltip!">
+        </apx-chart>
+      </div>
+    }
+  }
+</div>

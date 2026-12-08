@@ -3,15 +3,16 @@
      ======================================================== -->
 <div class="d-flex flex-wrap align-items-center justify-content-end gap-3 mb-3">
   <div class="d-flex align-items-center gap-2 flex-wrap">
-    <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12 cursor-pointer"
-            (click)="resetFilters()" ngbTooltip="Reset all filters">
+    <button type="button"
+      class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12 cursor-pointer"
+      (click)="resetFilters()" ngbTooltip="Reset all filters">
       <iconify-icon icon="solar:restart-linear" class="fs-15"></iconify-icon>
       <span>Reset Filters</span>
     </button>
 
-    <button type="button" class="btn btn-sm btn-primary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12 cursor-pointer shadow-sm"
-            style="background: #2e3192; border-color: #2e3192;"
-            (click)="openCreateModal(promoModal)">
+    <button type="button"
+      class="btn btn-sm btn-primary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12 cursor-pointer shadow-sm"
+      style="background: #0351bd; border-color: #0351bd;" (click)="openCreateModal(promoModal)">
       <iconify-icon icon="solar:add-circle-bold" class="fs-16"></iconify-icon>
       <span>Create Promotion</span>
     </button>
@@ -22,11 +23,12 @@
      Operational Feedback Alert
      ======================================================== -->
 @if (actionFeedback) {
-  <div class="alert alert-dismissible fade show d-flex align-items-center gap-2 py-2 px-3 mb-3 border fs-12 shadow-sm alert-success border-success-subtle bg-success-subtle text-success">
-    <iconify-icon icon="solar:check-circle-bold" class="fs-16 flex-shrink-0"></iconify-icon>
-    <div class="flex-grow-1 fw-medium">{{ actionFeedback }}</div>
-    <button type="button" class="btn-close p-2 fs-10" (click)="actionFeedback = null"></button>
-  </div>
+<div
+  class="alert alert-dismissible fade show d-flex align-items-center gap-2 py-2 px-3 mb-3 border fs-12 shadow-sm alert-success border-success-subtle bg-success-subtle text-success">
+  <iconify-icon icon="solar:check-circle-bold" class="fs-16 flex-shrink-0"></iconify-icon>
+  <div class="flex-grow-1 fw-medium">{{ actionFeedback }}</div>
+  <button type="button" class="btn-close p-2 fs-10" (click)="actionFeedback = null"></button>
+</div>
 }
 
 <!-- ========================================================
@@ -56,7 +58,8 @@
           <iconify-icon icon="solar:fire-bold-duotone"></iconify-icon>
         </div>
       </div>
-      <div class="fs-22 fw-bold text-dark font-jost mb-0">{{ counts.active }} <span class="fs-13 text-muted fw-normal">Live</span></div>
+      <div class="fs-22 fw-bold text-dark font-jost mb-0">{{ counts.active }} <span
+          class="fs-13 text-muted fw-normal">Live</span></div>
       <small class="text-muted fs-11">Published on storefront</small>
     </div>
   </div>
@@ -70,7 +73,8 @@
           <iconify-icon icon="solar:calendar-bold-duotone"></iconify-icon>
         </div>
       </div>
-      <div class="fs-22 fw-bold text-dark font-jost mb-0">{{ counts.scheduled }} <span class="fs-13 text-muted fw-normal">Upcoming</span></div>
+      <div class="fs-22 fw-bold text-dark font-jost mb-0">{{ counts.scheduled }} <span
+          class="fs-13 text-muted fw-normal">Upcoming</span></div>
       <small class="text-muted fs-11">Ready to activate</small>
     </div>
   </div>
@@ -94,27 +98,31 @@
      Main Promotions Console Card
      ======================================================== -->
 <div class="cat-main-card overflow-hidden mb-4">
-  
+
   <!-- Header Toolbar: 2-Row Unified Layout -->
   <div class="p-3 border-bottom bg-white">
     <!-- Top Row: Status Tabs + Scope Tabs + Search -->
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-      
+
       <!-- Left: Status Filter Segmented Control -->
       <div class="filter-segmented-control">
-        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'all'" (click)="setStatusTab('all')">
+        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'all'"
+          (click)="setStatusTab('all')">
           <span>All Deals</span>
           <span class="count-pill">{{ counts.all }}</span>
         </button>
-        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Active'" (click)="setStatusTab('Active')">
+        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Active'"
+          (click)="setStatusTab('Active')">
           <span>Active</span>
           <span class="count-pill">{{ counts.active }}</span>
         </button>
-        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Scheduled'" (click)="setStatusTab('Scheduled')">
+        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Scheduled'"
+          (click)="setStatusTab('Scheduled')">
           <span>Scheduled</span>
           <span class="count-pill">{{ counts.scheduled }}</span>
         </button>
-        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Expired'" (click)="setStatusTab('Expired')">
+        <button type="button" class="segment-btn" [class.active]="selectedStatus === 'Expired'"
+          (click)="setStatusTab('Expired')">
           <span>Expired</span>
           <span class="count-pill">{{ counts.expired }}</span>
         </button>
@@ -124,13 +132,16 @@
       <div class="d-flex align-items-center gap-2 ms-auto flex-wrap" style="gap: 12px;">
         <!-- Scope Pills -->
         <div class="d-inline-flex align-items-center gap-1 bg-light p-1 rounded-2 border">
-          <button type="button" class="scope-pill-btn" [class.active]="selectedScope === 'all'" (click)="setScopeTab('all')">
+          <button type="button" class="scope-pill-btn" [class.active]="selectedScope === 'all'"
+            (click)="setScopeTab('all')">
             All Scopes
           </button>
-          <button type="button" class="scope-pill-btn" [class.active]="selectedScope === 'individual'" (click)="setScopeTab('individual')">
+          <button type="button" class="scope-pill-btn" [class.active]="selectedScope === 'individual'"
+            (click)="setScopeTab('individual')">
             Individual SKU
           </button>
-          <button type="button" class="scope-pill-btn" [class.active]="selectedScope === 'bulk'" (click)="setScopeTab('bulk')">
+          <button type="button" class="scope-pill-btn" [class.active]="selectedScope === 'bulk'"
+            (click)="setScopeTab('bulk')">
             Bulk Category/Brand
           </button>
         </div>
@@ -139,12 +150,11 @@
         <div class="search-box-wrapper">
           <iconify-icon icon="solar:magnifer-linear" class="search-icon"></iconify-icon>
           <input type="text" [(ngModel)]="searchTerm" (input)="onSearchChange()"
-                 class="form-control search-input shadow-none"
-                 placeholder="Search campaign, SKU, brand...">
+            class="form-control search-input shadow-none" placeholder="Search campaign, SKU, brand...">
           @if (searchTerm) {
-            <button class="clear-search-btn" type="button" (click)="clearSearch()" title="Clear search">
-              <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
-            </button>
+          <button class="clear-search-btn" type="button" (click)="clearSearch()" title="Clear search">
+            <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+          </button>
           }
         </div>
       </div>
@@ -153,14 +163,15 @@
 
     <!-- Secondary Filter Strip: Branch, Discount Type & Reset -->
     <div class="filter-bar-strip d-flex flex-wrap align-items-center gap-3 mt-3 rounded-2">
-      
+
       <!-- Branch Selector -->
       <div class="filter-control-wrap">
         <span class="filter-title">Branch:</span>
-        <select appThemedDropdown [(ngModel)]="selectedBranch" (change)="onSearchChange()" class="form-select filter-dropdown shadow-none" style="min-width: 230px; max-width: 280px;">
+        <select appThemedDropdown [(ngModel)]="selectedBranch" (change)="onSearchChange()"
+          class="form-select filter-dropdown shadow-none" style="min-width: 230px; max-width: 280px;">
           <option value="all">Consolidated (All 10 Superstores)</option>
           @for (b of branches; track b.id) {
-            <option [value]="b.id">{{ b.name }}</option>
+          <option [value]="b.id">{{ b.name }}</option>
           }
         </select>
       </div>
@@ -168,7 +179,8 @@
       <!-- Discount Type Filter -->
       <div class="filter-control-wrap">
         <span class="filter-title">Discount Type:</span>
-        <select appThemedDropdown [(ngModel)]="selectedDiscountType" (change)="onSearchChange()" class="form-select filter-dropdown shadow-none" style="min-width: 180px;">
+        <select appThemedDropdown [(ngModel)]="selectedDiscountType" (change)="onSearchChange()"
+          class="form-select filter-dropdown shadow-none" style="min-width: 180px;">
           <option value="all">All Discount Types</option>
           <option value="percentage">Percentage</option>
           <option value="fixed_amount">Fixed Amount</option>
@@ -176,8 +188,9 @@
       </div>
 
       <!-- Reset Action Button -->
-      <button type="button" class="btn btn-sm btn-light border text-muted fs-12 ms-auto d-inline-flex align-items-center gap-1.5 px-2.5 py-1 cursor-pointer"
-              (click)="resetFilters()">
+      <button type="button"
+        class="btn btn-sm btn-light border text-muted fs-12 ms-auto d-inline-flex align-items-center gap-1.5 px-2.5 py-1 cursor-pointer"
+        (click)="resetFilters()">
         <iconify-icon icon="solar:restart-linear" class="fs-14"></iconify-icon>
         <span>Reset Filters</span>
       </button>
@@ -200,215 +213,217 @@
       </thead>
       <tbody>
         @for (promo of paginatedPromotions; track promo.id) {
-          <tr>
-            <!-- 0. Mobile expand/collapse control -->
-            <td class="dtr-control-col d-lg-none text-center">
-              <button type="button" 
-                      class="dtr-control-btn border-0 bg-transparent p-0" 
-                      (click)="toggleRowExpand(promo.id)" 
-                      [attr.aria-expanded]="isRowExpanded(promo.id)"
-                      [title]="isRowExpanded(promo.id) ? 'Collapse details' : 'Expand details'">
-                <iconify-icon [icon]="isRowExpanded(promo.id) ? 'solar:minus-circle-bold' : 'solar:add-circle-bold'" 
-                              [class.text-danger]="isRowExpanded(promo.id)" 
-                              [class.text-primary]="!isRowExpanded(promo.id)" 
-                              class="fs-18"></iconify-icon>
-              </button>
-            </td>
+        <tr>
+          <!-- 0. Mobile expand/collapse control -->
+          <td class="dtr-control-col d-lg-none text-center">
+            <button type="button" class="dtr-control-btn border-0 bg-transparent p-0"
+              (click)="toggleRowExpand(promo.id)" [attr.aria-expanded]="isRowExpanded(promo.id)"
+              [title]="isRowExpanded(promo.id) ? 'Collapse details' : 'Expand details'">
+              <iconify-icon [icon]="isRowExpanded(promo.id) ? 'solar:minus-circle-bold' : 'solar:add-circle-bold'"
+                [class.text-danger]="isRowExpanded(promo.id)" [class.text-primary]="!isRowExpanded(promo.id)"
+                class="fs-18"></iconify-icon>
+            </button>
+          </td>
 
-            <!-- 1. Promotion Details: Title Only -->
-            <td>
-              <span class="fw-bold text-dark fs-13 d-block" [title]="promo.title">
-                {{ promo.title }}
+          <!-- 1. Promotion Details: Title Only -->
+          <td>
+            <span class="fw-bold text-dark fs-13 d-block" [title]="promo.title">
+              {{ promo.title }}
+            </span>
+          </td>
+
+          <!-- 2. Product Info (No Image, No SKU Sub-label) -->
+          <td class="d-none d-lg-table-cell">
+            @if (promo.scope === 'individual') {
+            <div class="overflow-hidden">
+              <span class="fw-semibold text-dark fs-12 d-block text-truncate" style="max-width: 240px;"
+                [title]="promo.productName">
+                {{ promo.productName }}
               </span>
-            </td>
+            </div>
+            } @else {
+            <div class="d-flex align-items-center gap-1.5">
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-10">
+                {{ promo.bulkTargetType === 'subcategory' ? 'Sub Category' : (promo.bulkTargetType === 'subsubcategory'
+                ? 'Sub Sub Category' : (promo.bulkTargetType | titlecase)) }}
+              </span>
+              <span class="fw-semibold text-dark fs-12">{{ promo.bulkTargetValue }}</span>
+            </div>
+            }
+          </td>
 
-            <!-- 2. Product Info (No Image, No SKU Sub-label) -->
-            <td class="d-none d-lg-table-cell">
-              @if (promo.scope === 'individual') {
-                <div class="overflow-hidden">
-                  <span class="fw-semibold text-dark fs-12 d-block text-truncate" style="max-width: 240px;" [title]="promo.productName">
-                    {{ promo.productName }}
-                  </span>
-                </div>
-              } @else {
-                <div class="d-flex align-items-center gap-1.5">
-                  <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-10">
-                    {{ promo.bulkTargetType === 'subcategory' ? 'Sub Category' : (promo.bulkTargetType === 'subsubcategory' ? 'Sub Sub Category' : (promo.bulkTargetType | titlecase)) }}
-                  </span>
-                  <span class="fw-semibold text-dark fs-12">{{ promo.bulkTargetValue }}</span>
-                </div>
-              }
-            </td>
+          <!-- 3. Price & Discount (Clean Price & Discount, No Sub-labels) -->
+          <td class="d-none d-lg-table-cell">
+            @if (promo.scope === 'individual' && promo.originalPrice && promo.promoPrice) {
+            <div class="d-flex align-items-baseline gap-1.5"
+              [title]="promo.discountType === 'percentage' ? promo.discountValue + '% OFF' : 'Save Rs. ' + (promo.discountValue | number)">
+              <span class="fw-bold text-dark fs-14 font-jost">Rs. {{ promo.promoPrice | number }}</span>
+              <span class="text-muted text-decoration-line-through fs-11">Rs. {{ promo.originalPrice | number }}</span>
+            </div>
+            } @else {
+            <div>
+              <span class="fw-bold text-success fs-14 font-jost d-block">
+                @if (promo.discountType === 'percentage') {
+                {{ promo.discountValue }}% OFF Flat
+                } @else {
+                Rs. {{ promo.discountValue | number }} OFF Flat
+                }
+              </span>
+            </div>
+            }
+          </td>
 
-            <!-- 3. Price & Discount (Clean Price & Discount, No Sub-labels) -->
-            <td class="d-none d-lg-table-cell">
-              @if (promo.scope === 'individual' && promo.originalPrice && promo.promoPrice) {
-                <div class="d-flex align-items-baseline gap-1.5" [title]="promo.discountType === 'percentage' ? promo.discountValue + '% OFF' : 'Save Rs. ' + (promo.discountValue | number)">
-                  <span class="fw-bold text-dark fs-14 font-jost">Rs. {{ promo.promoPrice | number }}</span>
-                  <span class="text-muted text-decoration-line-through fs-11">Rs. {{ promo.originalPrice | number }}</span>
-                </div>
-              } @else {
-                <div>
-                  <span class="fw-bold text-success fs-14 font-jost d-block">
-                    @if (promo.discountType === 'percentage') {
-                      {{ promo.discountValue }}% OFF Flat
-                    } @else {
-                      Rs. {{ promo.discountValue | number }} OFF Flat
-                    }
-                  </span>
-                </div>
-              }
-            </td>
+          <!-- 4. Branch Covered (Only Total Branch Covered, No Sub-label) -->
+          <td class="d-none d-lg-table-cell">
+            @if (promo.branchSelection === 'all') {
+            <span
+              class="badge bg-primary-subtle text-primary border border-primary-subtle fs-11 d-inline-flex align-items-center gap-1">
+              <iconify-icon icon="solar:shop-2-bold" class="fs-12"></iconify-icon>
+              <span>All 10 Superstores</span>
+            </span>
+            } @else {
+            <span
+              class="badge bg-info-subtle text-info border border-info-subtle fs-11 d-inline-flex align-items-center gap-1"
+              [title]="promo.targetBranchNames.join(', ')">
+              <iconify-icon icon="solar:buildings-bold" class="fs-12"></iconify-icon>
+              <span>{{ promo.targetBranchIds.length }} Branches</span>
+            </span>
+            }
+          </td>
 
-            <!-- 4. Branch Covered (Only Total Branch Covered, No Sub-label) -->
-            <td class="d-none d-lg-table-cell">
-              @if (promo.branchSelection === 'all') {
-                <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-11 d-inline-flex align-items-center gap-1">
-                  <iconify-icon icon="solar:shop-2-bold" class="fs-12"></iconify-icon>
-                  <span>All 10 Superstores</span>
-                </span>
-              } @else {
-                <span class="badge bg-info-subtle text-info border border-info-subtle fs-11 d-inline-flex align-items-center gap-1"
-                      [title]="promo.targetBranchNames.join(', ')">
-                  <iconify-icon icon="solar:buildings-bold" class="fs-12"></iconify-icon>
-                  <span>{{ promo.targetBranchIds.length }} Branches</span>
-                </span>
-              }
-            </td>
+          <!-- 5. Actions (Edit & Delete only, no play/pause) -->
+          <td class="d-none d-lg-table-cell text-end">
+            <div class="d-flex align-items-center justify-content-end gap-1.5">
+              <!-- Edit Promotion -->
+              <button type="button" (click)="openEditModal(promo, promoModal)" class="cat-action-btn cursor-pointer"
+                ngbTooltip="Edit Promotion">
+                <iconify-icon icon="solar:pen-2-broken" class="fs-15"></iconify-icon>
+              </button>
 
-            <!-- 5. Actions (Edit & Delete only, no play/pause) -->
-            <td class="d-none d-lg-table-cell text-end">
-              <div class="d-flex align-items-center justify-content-end gap-1.5">
-                <!-- Edit Promotion -->
-                <button type="button" 
-                        (click)="openEditModal(promo, promoModal)" 
-                        class="cat-action-btn cursor-pointer"
-                        ngbTooltip="Edit Promotion">
-                  <iconify-icon icon="solar:pen-2-broken" class="fs-15"></iconify-icon>
-                </button>
+              <!-- Delete Promotion -->
+              <button type="button" (click)="deletePromotion(promo)" class="cat-action-btn btn-delete cursor-pointer"
+                ngbTooltip="Delete Promotion">
+                <iconify-icon icon="solar:trash-bin-minimalistic-2-broken" class="fs-15"></iconify-icon>
+              </button>
+            </div>
+          </td>
+        </tr>
 
-                <!-- Delete Promotion -->
-                <button type="button" 
-                        (click)="deletePromotion(promo)" 
-                        class="cat-action-btn btn-delete cursor-pointer"
-                        ngbTooltip="Delete Promotion">
-                  <iconify-icon icon="solar:trash-bin-minimalistic-2-broken" class="fs-15"></iconify-icon>
-                </button>
-              </div>
-            </td>
-          </tr>
-
-          <!-- Mobile Child Row -->
-          @if (isRowExpanded(promo.id)) {
-            <tr class="dtr-child-row d-lg-none">
-              <td colspan="100%" class="p-0 border-0">
-                <div class="dtr-child-box">
-                  <table class="table dtr-child-table mb-0">
-                    <tbody>
-                      <tr>
-                        <th class="dtr-child-title">Product Info</th>
-                        <td class="dtr-child-data">
-                          @if (promo.scope === 'individual') {
-                            <div class="fw-semibold text-dark fs-12">
-                              {{ promo.productName }}
-                            </div>
+        <!-- Mobile Child Row -->
+        @if (isRowExpanded(promo.id)) {
+        <tr class="dtr-child-row d-lg-none">
+          <td colspan="100%" class="p-0 border-0">
+            <div class="dtr-child-box">
+              <table class="table dtr-child-table mb-0">
+                <tbody>
+                  <tr>
+                    <th class="dtr-child-title">Product Info</th>
+                    <td class="dtr-child-data">
+                      @if (promo.scope === 'individual') {
+                      <div class="fw-semibold text-dark fs-12">
+                        {{ promo.productName }}
+                      </div>
+                      } @else {
+                      <div class="d-flex align-items-center gap-1.5 flex-wrap">
+                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-10">
+                          {{ promo.bulkTargetType === 'subcategory' ? 'Sub Category' : (promo.bulkTargetType ===
+                          'subsubcategory' ? 'Sub Sub Category' : (promo.bulkTargetType | titlecase)) }}
+                        </span>
+                        <span class="fw-semibold text-dark fs-12">{{ promo.bulkTargetValue }}</span>
+                      </div>
+                      }
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Price & Discount</th>
+                    <td class="dtr-child-data">
+                      @if (promo.scope === 'individual' && promo.originalPrice && promo.promoPrice) {
+                      <div class="d-flex align-items-baseline gap-1.5 flex-wrap">
+                        <span class="fw-bold text-dark fs-14 font-jost">Rs. {{ promo.promoPrice | number }}</span>
+                        <span class="text-muted text-decoration-line-through fs-12">Rs. {{ promo.originalPrice | number
+                          }}</span>
+                        <span class="badge bg-success-subtle text-success fs-10">
+                          @if (promo.discountType === 'percentage') {
+                          {{ promo.discountValue }}% OFF
                           } @else {
-                            <div class="d-flex align-items-center gap-1.5 flex-wrap">
-                              <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-10">
-                                {{ promo.bulkTargetType === 'subcategory' ? 'Sub Category' : (promo.bulkTargetType === 'subsubcategory' ? 'Sub Sub Category' : (promo.bulkTargetType | titlecase)) }}
-                              </span>
-                              <span class="fw-semibold text-dark fs-12">{{ promo.bulkTargetValue }}</span>
-                            </div>
+                          Save Rs. {{ promo.discountValue | number }}
                           }
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Price & Discount</th>
-                        <td class="dtr-child-data">
-                          @if (promo.scope === 'individual' && promo.originalPrice && promo.promoPrice) {
-                            <div class="d-flex align-items-baseline gap-1.5 flex-wrap">
-                              <span class="fw-bold text-dark fs-14 font-jost">Rs. {{ promo.promoPrice | number }}</span>
-                              <span class="text-muted text-decoration-line-through fs-12">Rs. {{ promo.originalPrice | number }}</span>
-                              <span class="badge bg-success-subtle text-success fs-10">
-                                @if (promo.discountType === 'percentage') {
-                                  {{ promo.discountValue }}% OFF
-                                } @else {
-                                  Save Rs. {{ promo.discountValue | number }}
-                                }
-                              </span>
-                            </div>
-                          } @else {
-                            <span class="fw-bold text-success fs-14 font-jost">
-                              @if (promo.discountType === 'percentage') {
-                                {{ promo.discountValue }}% OFF Flat
-                              } @else {
-                                Rs. {{ promo.discountValue | number }} OFF Flat
-                              }
-                            </span>
-                          }
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Branch Covered</th>
-                        <td class="dtr-child-data">
-                          @if (promo.branchSelection === 'all') {
-                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-11 d-inline-flex align-items-center gap-1">
-                              <iconify-icon icon="solar:shop-2-bold" class="fs-12"></iconify-icon>
-                              <span>All 10 Superstores</span>
-                            </span>
-                          } @else {
-                            <div>
-                              <span class="badge bg-info-subtle text-info border border-info-subtle fs-11 d-inline-flex align-items-center gap-1">
-                                <iconify-icon icon="solar:buildings-bold" class="fs-12"></iconify-icon>
-                                <span>{{ promo.targetBranchIds.length }} Branches</span>
-                              </span>
-                              <div class="text-muted fs-11 mt-1">
-                                {{ promo.targetBranchNames.join(', ') }}
-                              </div>
-                            </div>
-                          }
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Actions</th>
-                        <td class="dtr-child-data">
-                          <div class="d-flex align-items-center gap-1.5 flex-wrap">
-                            <button type="button" 
-                                    (click)="openEditModal(promo, promoModal)" 
-                                    class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1 cursor-pointer">
-                              <iconify-icon icon="solar:pen-2-broken" class="fs-14 text-primary"></iconify-icon>
-                              <span>Edit</span>
-                            </button>
-                            <button type="button" 
-                                    (click)="deletePromotion(promo)" 
-                                    class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1 text-danger cursor-pointer">
-                              <iconify-icon icon="solar:trash-bin-minimalistic-2-broken" class="fs-14"></iconify-icon>
-                              <span>Delete</span>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </td>
-            </tr>
-          }
+                        </span>
+                      </div>
+                      } @else {
+                      <span class="fw-bold text-success fs-14 font-jost">
+                        @if (promo.discountType === 'percentage') {
+                        {{ promo.discountValue }}% OFF Flat
+                        } @else {
+                        Rs. {{ promo.discountValue | number }} OFF Flat
+                        }
+                      </span>
+                      }
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Branch Covered</th>
+                    <td class="dtr-child-data">
+                      @if (promo.branchSelection === 'all') {
+                      <span
+                        class="badge bg-primary-subtle text-primary border border-primary-subtle fs-11 d-inline-flex align-items-center gap-1">
+                        <iconify-icon icon="solar:shop-2-bold" class="fs-12"></iconify-icon>
+                        <span>All 10 Superstores</span>
+                      </span>
+                      } @else {
+                      <div>
+                        <span
+                          class="badge bg-info-subtle text-info border border-info-subtle fs-11 d-inline-flex align-items-center gap-1">
+                          <iconify-icon icon="solar:buildings-bold" class="fs-12"></iconify-icon>
+                          <span>{{ promo.targetBranchIds.length }} Branches</span>
+                        </span>
+                        <div class="text-muted fs-11 mt-1">
+                          {{ promo.targetBranchNames.join(', ') }}
+                        </div>
+                      </div>
+                      }
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Actions</th>
+                    <td class="dtr-child-data">
+                      <div class="d-flex align-items-center gap-1.5 flex-wrap">
+                        <button type="button" (click)="openEditModal(promo, promoModal)"
+                          class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1 cursor-pointer">
+                          <iconify-icon icon="solar:pen-2-broken" class="fs-14 text-primary"></iconify-icon>
+                          <span>Edit</span>
+                        </button>
+                        <button type="button" (click)="deletePromotion(promo)"
+                          class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1 text-danger cursor-pointer">
+                          <iconify-icon icon="solar:trash-bin-minimalistic-2-broken" class="fs-14"></iconify-icon>
+                          <span>Delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </td>
+        </tr>
+        }
         } @empty {
-          <tr>
-            <td colspan="6" class="text-center py-5">
-              <div class="d-flex flex-column align-items-center justify-content-center">
-                <div class="rounded-circle p-3 bg-light text-muted mb-2">
-                  <iconify-icon icon="solar:tag-price-bold-duotone" class="fs-32"></iconify-icon>
-                </div>
-                <h6 class="fw-bold text-dark mb-1">No Promotions Found</h6>
-                <p class="text-muted fs-12 mb-3">No promotional campaigns match the selected branch, scope, or status filters.</p>
-                <button type="button" class="btn btn-sm btn-outline-primary fs-12 cursor-pointer" (click)="resetFilters()">
-                  Reset All Filters
-                </button>
+        <tr>
+          <td colspan="6" class="text-center py-5">
+            <div class="d-flex flex-column align-items-center justify-content-center">
+              <div class="rounded-circle p-3 bg-light text-muted mb-2">
+                <iconify-icon icon="solar:tag-price-bold-duotone" class="fs-32"></iconify-icon>
               </div>
-            </td>
-          </tr>
+              <h6 class="fw-bold text-dark mb-1">No Promotions Found</h6>
+              <p class="text-muted fs-12 mb-3">No promotional campaigns match the selected branch, scope, or status
+                filters.</p>
+              <button type="button" class="btn btn-sm btn-outline-primary fs-12 cursor-pointer"
+                (click)="resetFilters()">
+                Reset All Filters
+              </button>
+            </div>
+          </td>
+        </tr>
         }
       </tbody>
     </table>
@@ -417,22 +432,17 @@
   <!-- Footer Pagination -->
   <div class="p-2.5 p-sm-3 bg-white border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
     <div class="fs-11 fs-sm-12 text-muted">
-      Showing <span class="fw-semibold text-dark">{{ filteredPromotions.length ? ((currentPage - 1) * pageSize) + 1 : 0 }}</span> to
+      Showing <span class="fw-semibold text-dark">{{ filteredPromotions.length ? ((currentPage - 1) * pageSize) + 1 : 0
+        }}</span> to
       <span class="fw-semibold text-dark">{{ currentEndIndex }}</span> of
       <span class="fw-semibold text-dark">{{ filteredPromotions.length }}</span>
     </div>
 
     @if (filteredPromotions.length > pageSize) {
-      <ngb-pagination
-        [(page)]="currentPage"
-        [pageSize]="pageSize"
-        [collectionSize]="filteredPromotions.length"
-        [maxSize]="3"
-        [rotate]="true"
-        [boundaryLinks]="false"
-        (pageChange)="onPageChange($event)"
-        class="pagination-sm mb-0 cursor-pointer">
-      </ngb-pagination>
+    <ngb-pagination [(page)]="currentPage" [pageSize]="pageSize" [collectionSize]="filteredPromotions.length"
+      [maxSize]="3" [rotate]="true" [boundaryLinks]="false" (pageChange)="onPageChange($event)"
+      class="pagination-sm mb-0 cursor-pointer">
+    </ngb-pagination>
     }
   </div>
 
@@ -452,26 +462,25 @@
 
   <!-- Modal Body -->
   <div class="promotion-form modal-body p-4">
-    
+
     <!-- Promotion Scope Selector (Individual vs Bulk) -->
     <div class="mb-3">
       <div class="promotion-scope">
-        <button type="button" 
-                class="btn flex-fill py-2 fs-12 fw-semibold d-inline-flex align-items-center justify-content-center gap-2 cursor-pointer border"
-                [class]="formPromo.scope === 'individual' ? 'btn-primary shadow-sm' : 'btn-light text-muted'"
-                [style.background]="formPromo.scope === 'individual' ? '#2e3192' : ''"
-                [style.border-color]="formPromo.scope === 'individual' ? '#2e3192' : '#e2e8f0'"
-                (click)="formPromo.scope = 'individual'; calculatePromoPrice()">
+        <button type="button"
+          class="btn flex-fill py-2 fs-12 fw-semibold d-inline-flex align-items-center justify-content-center gap-2 cursor-pointer border"
+          [class]="formPromo.scope === 'individual' ? 'btn-primary shadow-sm' : 'btn-light text-muted'"
+          [style.background]="formPromo.scope === 'individual' ? '#0351bd' : ''"
+          [style.border-color]="formPromo.scope === 'individual' ? '#0351bd' : '#e2e8f0'"
+          (click)="formPromo.scope = 'individual'; calculatePromoPrice()">
           <iconify-icon icon="solar:box-minimalistic-bold" class="fs-16"></iconify-icon>
           <span>Individual Product Promotion</span>
         </button>
 
-        <button type="button" 
-                class="btn flex-fill py-2 fs-12 fw-semibold d-inline-flex align-items-center justify-content-center gap-2 cursor-pointer border"
-                [class]="formPromo.scope === 'bulk' ? 'btn-primary shadow-sm' : 'btn-light text-muted'"
-                [style.background]="formPromo.scope === 'bulk' ? '#2e3192' : ''"
-                [style.border-color]="formPromo.scope === 'bulk' ? '#2e3192' : '#e2e8f0'"
-                (click)="formPromo.scope = 'bulk'">
+        <button type="button"
+          class="btn flex-fill py-2 fs-12 fw-semibold d-inline-flex align-items-center justify-content-center gap-2 cursor-pointer border"
+          [class]="formPromo.scope === 'bulk' ? 'btn-primary shadow-sm' : 'btn-light text-muted'"
+          [style.background]="formPromo.scope === 'bulk' ? '#0351bd' : ''"
+          [style.border-color]="formPromo.scope === 'bulk' ? '#0351bd' : '#e2e8f0'" (click)="formPromo.scope = 'bulk'">
           <iconify-icon icon="solar:layers-minimalistic-bold" class="fs-16"></iconify-icon>
           <span>Bulk Category / Brand Deal</span>
         </button>
@@ -481,208 +490,230 @@
     <!-- Basic Campaign Information -->
     <div class="row g-3 mb-3">
       <div class="col-md-8">
-        <label class="form-label fs-12 fw-semibold text-dark mb-1">Promotion Title <span class="text-danger">*</span></label>
-        <input type="text" [(ngModel)]="formPromo.title" class="form-control form-control-sm form-control-sleek" 
-               placeholder="e.g. Weekend Poultry Flash Deal, Ramadan Oil Promotion">
+        <label class="form-label fs-12 fw-semibold text-dark mb-1">Promotion Title <span
+            class="text-danger">*</span></label>
+        <input type="text" [(ngModel)]="formPromo.title" class="form-control form-control-sm form-control-sleek"
+          placeholder="e.g. Weekend Poultry Flash Deal, Ramadan Oil Promotion">
       </div>
       <div class="col-md-4">
         <label class="form-label fs-12 fw-semibold text-dark mb-1">Badge Tag Label</label>
-        <input type="text" [(ngModel)]="formPromo.badgeText" class="form-control form-control-sm form-control-sleek" 
-               placeholder="e.g. 15% OFF, SAVE RS. 120">
+        <input type="text" [(ngModel)]="formPromo.badgeText" class="form-control form-control-sm form-control-sleek"
+          placeholder="e.g. 15% OFF, SAVE RS. 120">
       </div>
     </div>
 
     <!-- Target Configuration (Conditional on Scope) -->
     @if (formPromo.scope === 'individual') {
-      <div class="p-3 bg-light rounded-3 border mb-3">
-        <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
-          <span class="fs-11 text-uppercase text-muted fw-bold">Individual Product Selection (Cascading Catalog)</span>
-          <span class="badge bg-light text-secondary border fs-10">Category &rarr; Sub Category &rarr; Sub Sub Category &rarr; Brand &rarr; Product</span>
-        </div>
+    <div class="p-3 bg-light rounded-3 border mb-3">
+      <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+        <span class="fs-11 text-uppercase text-muted fw-bold">Individual Product Selection (Cascading Catalog)</span>
+        <span class="badge bg-light text-secondary border fs-10">Category &rarr; Sub Category &rarr; Sub Sub Category
+          &rarr; Brand &rarr; Product</span>
+      </div>
 
-        <!-- Row 1: Category & Sub Category -->
-        <div class="row g-3 mb-3">
-          <div class="col-md-6">
-            <label class="form-label fs-11 text-muted mb-1">1. Master Category</label>
-            <select appThemedDropdown [(ngModel)]="individualCategory" (change)="onIndividualCategoryChange()" class="form-select form-select-sm form-control-sleek">
-              @for (cat of masterCategories; track cat.id) {
-                <option [value]="cat.name">{{ cat.name }}</option>
-              }
-            </select>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label fs-11 text-muted mb-1">2. Sub Category</label>
-            <select appThemedDropdown [(ngModel)]="individualSubCategory" (change)="onIndividualSubCategoryChange()" class="form-select form-select-sm form-control-sleek">
-              @for (sub of individualFilteredSubCategories; track sub.id) {
-                <option [value]="sub.name">{{ sub.name }}</option>
-              }
-            </select>
-          </div>
+      <!-- Row 1: Category & Sub Category -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">1. Master Category</label>
+          <select appThemedDropdown [(ngModel)]="individualCategory" (change)="onIndividualCategoryChange()"
+            class="form-select form-select-sm form-control-sleek">
+            @for (cat of masterCategories; track cat.id) {
+            <option [value]="cat.name">{{ cat.name }}</option>
+            }
+          </select>
         </div>
-
-        <!-- Row 2: Sub-Sub Category & Brand -->
-        <div class="row g-3 mb-3">
-          <div class="col-md-6">
-            <label class="form-label fs-11 text-muted mb-1">3. Sub-Sub Category</label>
-            <select appThemedDropdown [(ngModel)]="individualSubSubCategory" (change)="onIndividualSubSubCategoryChange()" class="form-select form-select-sm form-control-sleek">
-              @for (ssc of individualFilteredSubSubCategories; track ssc.id) {
-                <option [value]="ssc.name">{{ ssc.name }}</option>
-              }
-            </select>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label fs-11 text-muted mb-1">4. Brand</label>
-            <select appThemedDropdown [(ngModel)]="individualBrand" (change)="onIndividualBrandChange()" class="form-select form-select-sm form-control-sleek">
-              @for (b of individualFilteredBrands; track b.id) {
-                <option [value]="b.name">{{ b.name }}</option>
-              }
-            </select>
-          </div>
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">2. Sub Category</label>
+          <select appThemedDropdown [(ngModel)]="individualSubCategory" (change)="onIndividualSubCategoryChange()"
+            class="form-select form-select-sm form-control-sleek">
+            @for (sub of individualFilteredSubCategories; track sub.id) {
+            <option [value]="sub.name">{{ sub.name }}</option>
+            }
+          </select>
         </div>
+      </div>
 
-        <!-- Row 3: Product SKU & Live Card Preview -->
-        <div class="row g-3 align-items-end">
-          <div class="col-md-7">
-            <label class="form-label fs-11 text-muted mb-1">
-              5. Select Product (SKU) <span class="badge bg-white text-muted border font-monospace ms-1">{{ individualFilteredProducts.length }} available</span>
-            </label>
-            <select appThemedDropdown [(ngModel)]="formPromo.productId" (change)="onProductSelectChange()" class="form-select form-select-sm form-control-sleek">
-              @for (prod of individualFilteredProducts; track prod.id) {
-                <option [value]="prod.id">{{ prod.name }} &bull; Rs. {{ (prod.sellingPrice || prod.price) | number }}</option>
+      <!-- Row 2: Sub-Sub Category & Brand -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">3. Sub-Sub Category</label>
+          <select appThemedDropdown [(ngModel)]="individualSubSubCategory" (change)="onIndividualSubSubCategoryChange()"
+            class="form-select form-select-sm form-control-sleek">
+            @for (ssc of individualFilteredSubSubCategories; track ssc.id) {
+            <option [value]="ssc.name">{{ ssc.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">4. Brand</label>
+          <select appThemedDropdown [(ngModel)]="individualBrand" (change)="onIndividualBrandChange()"
+            class="form-select form-select-sm form-control-sleek">
+            @for (b of individualFilteredBrands; track b.id) {
+            <option [value]="b.name">{{ b.name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <!-- Row 3: Product SKU & Live Card Preview -->
+      <div class="row g-3 align-items-end">
+        <div class="col-md-7">
+          <label class="form-label fs-11 text-muted mb-1">
+            5. Select Product (SKU) <span class="badge bg-white text-muted border font-monospace ms-1">{{
+              individualFilteredProducts.length }} available</span>
+          </label>
+          <select appThemedDropdown [(ngModel)]="formPromo.productId" (change)="onProductSelectChange()"
+            class="form-select form-select-sm form-control-sleek">
+            @for (prod of individualFilteredProducts; track prod.id) {
+            <option [value]="prod.id">{{ prod.name }} &bull; Rs. {{ (prod.sellingPrice || prod.price) | number }}
+            </option>
+            }
+          </select>
+        </div>
+        <div class="col-md-5">
+          <span class="form-label fs-11 text-muted mb-1 d-block">Selected Product</span>
+          <div class="promotion-product-preview d-flex align-items-center gap-2 bg-white rounded-2 border">
+            <div class="rounded border bg-light d-flex align-items-center justify-content-center flex-shrink-0"
+              style="width: 32px; height: 32px; overflow: hidden;">
+              @if (formPromo.productImage) {
+              <img [src]="formPromo.productImage" alt="" style="width: 100%; height: 100%; object-fit: cover;">
+              } @else {
+              <iconify-icon icon="solar:gallery-wide-linear" class="text-muted fs-18"></iconify-icon>
               }
-            </select>
-          </div>
-          <div class="col-md-5">
-            <span class="form-label fs-11 text-muted mb-1 d-block">Selected Product</span>
-            <div class="promotion-product-preview d-flex align-items-center gap-2 bg-white rounded-2 border">
-              <div class="rounded border bg-light d-flex align-items-center justify-content-center flex-shrink-0"
-                   style="width: 32px; height: 32px; overflow: hidden;">
-                @if (formPromo.productImage) {
-                  <img [src]="formPromo.productImage" alt="" style="width: 100%; height: 100%; object-fit: cover;">
-                } @else {
-                  <iconify-icon icon="solar:gallery-wide-linear" class="text-muted fs-18"></iconify-icon>
-                }
-              </div>
-              <div class="overflow-hidden">
-                <span class="fw-semibold text-dark fs-12 d-block text-truncate"  [title]="formPromo.productName">
-                  {{ formPromo.productName || 'Select product' }}
-                </span>
-                <span class="text-muted fs-11">Selling: <strong class="text-dark">Rs. {{ (formPromo.originalPrice || 0) | number }}</strong></span>
-              </div>
+            </div>
+            <div class="overflow-hidden">
+              <span class="fw-semibold text-dark fs-12 d-block text-truncate" [title]="formPromo.productName">
+                {{ formPromo.productName || 'Select product' }}
+              </span>
+              <span class="text-muted fs-11">Selling: <strong class="text-dark">Rs. {{ (formPromo.originalPrice || 0) |
+                  number }}</strong></span>
             </div>
           </div>
         </div>
       </div>
+    </div>
     } @else {
-      <div class="p-3 bg-light rounded-3 border mb-3">
-        <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
-          <span class="fs-11 text-uppercase text-muted fw-bold">Bulk Target Configuration (Cascading Hierarchy)</span>
-          <span class="badge bg-light text-secondary border fs-10">
-            {{ formPromo.bulkTargetType === 'category' ? 'Category Level' : formPromo.bulkTargetType === 'subcategory' ? 'Sub Category Level' : formPromo.bulkTargetType === 'subsubcategory' ? 'Sub Sub Category Level' : 'Brand Level' }}
-          </span>
-        </div>
-
-        <!-- Row 1: Target Level & Est. SKUs Summary -->
-        <!-- Row 1: Target Level Selector -->
-        <div class="row g-3 mb-3">
-          <div class="col-12">
-            <label class="form-label fs-11 text-muted mb-1">1. Apply Bulk Promotion To</label>
-            <select appThemedDropdown [(ngModel)]="formPromo.bulkTargetType" (change)="onBulkTargetTypeChange()" class="form-select form-select-sm form-control-sleek">
-              <option value="category">Category Level</option>
-              <option value="subcategory">Sub Category Level</option>
-              <option value="subsubcategory">Sub Sub Category Level</option>
-              <option value="brand">Brand Level</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Row 2: Cascading Target Selectors (Spacious & Clean Layout) -->
-        @if (formPromo.bulkTargetType === 'category') {
-          <div class="row g-3">
-            <div class="col-12">
-              <label class="form-label fs-11 text-muted mb-1">2. Select Target Category</label>
-              <select appThemedDropdown [(ngModel)]="bulkCategory" (change)="onBulkCategoryChange()" class="form-select form-select-sm form-control-sleek">
-                @for (cat of masterCategories; track cat.id) {
-                  <option [value]="cat.name">{{ cat.name }} ({{ cat.totalProducts }} items)</option>
-                }
-              </select>
-            </div>
-          </div>
-        } @else if (formPromo.bulkTargetType === 'subcategory') {
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label class="form-label fs-11 text-muted mb-1">2. Parent Category</label>
-              <select appThemedDropdown [(ngModel)]="bulkCategory" (change)="onBulkCategoryChange()" class="form-select form-select-sm form-control-sleek">
-                @for (cat of masterCategories; track cat.id) {
-                  <option [value]="cat.name">{{ cat.name }}</option>
-                }
-              </select>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label fs-11 text-muted mb-1">3. Select Target Sub Category</label>
-              <select appThemedDropdown [(ngModel)]="bulkSubCategory" (change)="onBulkSubCategoryChange()" class="form-select form-select-sm form-control-sleek">
-                @for (sub of bulkFilteredSubCategories; track sub.id) {
-                  <option [value]="sub.name">{{ sub.name }} ({{ sub.totalProducts }} items)</option>
-                }
-              </select>
-            </div>
-          </div>
-        } @else if (formPromo.bulkTargetType === 'subsubcategory') {
-          <div class="row g-3">
-            <div class="col-md-4">
-              <label class="form-label fs-11 text-muted mb-1">2. Parent Category</label>
-              <select appThemedDropdown [(ngModel)]="bulkCategory" (change)="onBulkCategoryChange()" class="form-select form-select-sm form-control-sleek">
-                @for (cat of masterCategories; track cat.id) {
-                  <option [value]="cat.name">{{ cat.name }}</option>
-                }
-              </select>
-            </div>
-            <div class="col-md-4">
-              <label class="form-label fs-11 text-muted mb-1">3. Sub Category</label>
-              <select appThemedDropdown [(ngModel)]="bulkSubCategory" (change)="onBulkSubCategoryChange()" class="form-select form-select-sm form-control-sleek">
-                @for (sub of bulkFilteredSubCategories; track sub.id) {
-                  <option [value]="sub.name">{{ sub.name }}</option>
-                }
-              </select>
-            </div>
-            <div class="col-md-4">
-              <label class="form-label fs-11 text-muted mb-1">4. Select Target Sub-Sub Category</label>
-              <select appThemedDropdown [(ngModel)]="bulkSubSubCategory" (change)="onBulkSubSubCategoryChange()" class="form-select form-select-sm form-control-sleek">
-                @for (ssc of bulkFilteredSubSubCategories; track ssc.id) {
-                  <option [value]="ssc.name">{{ ssc.name }}</option>
-                }
-              </select>
-            </div>
-          </div>
-        } @else if (formPromo.bulkTargetType === 'brand') {
-          <div class="row g-3">
-            <div class="col-md-4">
-              <label class="form-label fs-11 text-muted mb-1">2. Category Filter</label>
-              <select appThemedDropdown [(ngModel)]="bulkCategory" (change)="onBulkCategoryChange()" class="form-select form-select-sm form-control-sleek">
-                @for (cat of masterCategories; track cat.id) {
-                  <option [value]="cat.name">{{ cat.name }}</option>
-                }
-              </select>
-            </div>
-            <div class="col-md-4">
-              <label class="form-label fs-11 text-muted mb-1">3. Sub Category Filter</label>
-              <select appThemedDropdown [(ngModel)]="bulkSubCategory" (change)="onBulkSubCategoryChange()" class="form-select form-select-sm form-control-sleek">
-                @for (sub of bulkFilteredSubCategories; track sub.id) {
-                  <option [value]="sub.name">{{ sub.name }}</option>
-                }
-              </select>
-            </div>
-            <div class="col-md-4">
-              <label class="form-label fs-11 text-muted mb-1">4. Select Target Brand</label>
-              <select appThemedDropdown [(ngModel)]="bulkBrand" (change)="onBulkBrandChange()" class="form-select form-select-sm form-control-sleek">
-                @for (b of bulkFilteredBrands; track b.id) {
-                  <option [value]="b.name">{{ b.name }} ({{ b.totalProducts }} items)</option>
-                }
-              </select>
-            </div>
-          </div>
-        }
+    <div class="p-3 bg-light rounded-3 border mb-3">
+      <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+        <span class="fs-11 text-uppercase text-muted fw-bold">Bulk Target Configuration (Cascading Hierarchy)</span>
+        <span class="badge bg-light text-secondary border fs-10">
+          {{ formPromo.bulkTargetType === 'category' ? 'Category Level' : formPromo.bulkTargetType === 'subcategory' ?
+          'Sub Category Level' : formPromo.bulkTargetType === 'subsubcategory' ? 'Sub Sub Category Level' : 'Brand
+          Level' }}
+        </span>
       </div>
+
+      <!-- Row 1: Target Level & Est. SKUs Summary -->
+      <!-- Row 1: Target Level Selector -->
+      <div class="row g-3 mb-3">
+        <div class="col-12">
+          <label class="form-label fs-11 text-muted mb-1">1. Apply Bulk Promotion To</label>
+          <select appThemedDropdown [(ngModel)]="formPromo.bulkTargetType" (change)="onBulkTargetTypeChange()"
+            class="form-select form-select-sm form-control-sleek">
+            <option value="category">Category Level</option>
+            <option value="subcategory">Sub Category Level</option>
+            <option value="subsubcategory">Sub Sub Category Level</option>
+            <option value="brand">Brand Level</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Row 2: Cascading Target Selectors (Spacious & Clean Layout) -->
+      @if (formPromo.bulkTargetType === 'category') {
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label fs-11 text-muted mb-1">2. Select Target Category</label>
+          <select appThemedDropdown [(ngModel)]="bulkCategory" (change)="onBulkCategoryChange()"
+            class="form-select form-select-sm form-control-sleek">
+            @for (cat of masterCategories; track cat.id) {
+            <option [value]="cat.name">{{ cat.name }} ({{ cat.totalProducts }} items)</option>
+            }
+          </select>
+        </div>
+      </div>
+      } @else if (formPromo.bulkTargetType === 'subcategory') {
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">2. Parent Category</label>
+          <select appThemedDropdown [(ngModel)]="bulkCategory" (change)="onBulkCategoryChange()"
+            class="form-select form-select-sm form-control-sleek">
+            @for (cat of masterCategories; track cat.id) {
+            <option [value]="cat.name">{{ cat.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fs-11 text-muted mb-1">3. Select Target Sub Category</label>
+          <select appThemedDropdown [(ngModel)]="bulkSubCategory" (change)="onBulkSubCategoryChange()"
+            class="form-select form-select-sm form-control-sleek">
+            @for (sub of bulkFilteredSubCategories; track sub.id) {
+            <option [value]="sub.name">{{ sub.name }} ({{ sub.totalProducts }} items)</option>
+            }
+          </select>
+        </div>
+      </div>
+      } @else if (formPromo.bulkTargetType === 'subsubcategory') {
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label fs-11 text-muted mb-1">2. Parent Category</label>
+          <select appThemedDropdown [(ngModel)]="bulkCategory" (change)="onBulkCategoryChange()"
+            class="form-select form-select-sm form-control-sleek">
+            @for (cat of masterCategories; track cat.id) {
+            <option [value]="cat.name">{{ cat.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fs-11 text-muted mb-1">3. Sub Category</label>
+          <select appThemedDropdown [(ngModel)]="bulkSubCategory" (change)="onBulkSubCategoryChange()"
+            class="form-select form-select-sm form-control-sleek">
+            @for (sub of bulkFilteredSubCategories; track sub.id) {
+            <option [value]="sub.name">{{ sub.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fs-11 text-muted mb-1">4. Select Target Sub-Sub Category</label>
+          <select appThemedDropdown [(ngModel)]="bulkSubSubCategory" (change)="onBulkSubSubCategoryChange()"
+            class="form-select form-select-sm form-control-sleek">
+            @for (ssc of bulkFilteredSubSubCategories; track ssc.id) {
+            <option [value]="ssc.name">{{ ssc.name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      } @else if (formPromo.bulkTargetType === 'brand') {
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label fs-11 text-muted mb-1">2. Category Filter</label>
+          <select appThemedDropdown [(ngModel)]="bulkCategory" (change)="onBulkCategoryChange()"
+            class="form-select form-select-sm form-control-sleek">
+            @for (cat of masterCategories; track cat.id) {
+            <option [value]="cat.name">{{ cat.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fs-11 text-muted mb-1">3. Sub Category Filter</label>
+          <select appThemedDropdown [(ngModel)]="bulkSubCategory" (change)="onBulkSubCategoryChange()"
+            class="form-select form-select-sm form-control-sleek">
+            @for (sub of bulkFilteredSubCategories; track sub.id) {
+            <option [value]="sub.name">{{ sub.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fs-11 text-muted mb-1">4. Select Target Brand</label>
+          <select appThemedDropdown [(ngModel)]="bulkBrand" (change)="onBulkBrandChange()"
+            class="form-select form-select-sm form-control-sleek">
+            @for (b of bulkFilteredBrands; track b.id) {
+            <option [value]="b.name">{{ b.name }} ({{ b.totalProducts }} items)</option>
+            }
+          </select>
+        </div>
+      </div>
+      }
+    </div>
     }
 
     <!-- Discount Formula & Resulting Price -->
@@ -691,7 +722,8 @@
       <div class="row g-3 align-items-end">
         <div class="col-md-4">
           <label class="form-label fs-11 text-muted mb-1">Discount Type</label>
-          <select appThemedDropdown [(ngModel)]="formPromo.discountType" (change)="calculatePromoPrice()" class="form-select form-select-sm form-control-sleek">
+          <select appThemedDropdown [(ngModel)]="formPromo.discountType" (change)="calculatePromoPrice()"
+            class="form-select form-select-sm form-control-sleek">
             <option value="percentage">Percentage Discount</option>
             <option value="fixed_amount">Fixed Amount Discount</option>
           </select>
@@ -699,23 +731,25 @@
         <div class="col-md-4">
           <label class="form-label fs-11 text-muted mb-1">Discount Value</label>
           <div class="input-group input-group-sm">
-            <input type="number" [(ngModel)]="formPromo.discountValue" (input)="calculatePromoPrice()" 
-                   class="form-control form-control-sleek font-jost fw-bold" placeholder="e.g. 15">
+            <input type="number" [(ngModel)]="formPromo.discountValue" (input)="calculatePromoPrice()"
+              class="form-control form-control-sleek font-jost fw-bold" placeholder="e.g. 15">
             <span class="input-group-text bg-light text-muted fw-semibold">
               {{ formPromo.discountType === 'percentage' ? '%' : 'PKR' }}
             </span>
           </div>
         </div>
         <div class="col-md-4">
-          <span class="form-label fs-11 text-muted mb-1 d-block">{{ formPromo.scope === 'individual' ? 'Resulting Promo Price' : 'Bulk Application' }}</span>
+          <span class="form-label fs-11 text-muted mb-1 d-block">{{ formPromo.scope === 'individual' ? 'Resulting Promo
+            Price' : 'Bulk Application' }}</span>
           @if (formPromo.scope === 'individual') {
-            <div class="promotion-price-result rounded-2 bg-success-subtle border border-success-subtle text-center">
-              <span class="fw-bold text-success fs-15 font-jost">Rs. {{ formPromo.promoPrice | number }}</span>
-            </div>
+          <div class="promotion-price-result rounded-2 bg-success-subtle border border-success-subtle text-center">
+            <span class="fw-bold text-success fs-15 font-jost">Rs. {{ formPromo.promoPrice | number }}</span>
+          </div>
           } @else {
-            <div class="promotion-price-result rounded-2 bg-info-subtle border border-info-subtle text-center">
-              <span class="fw-bold text-info fs-13 font-jost">{{ formPromo.discountValue }}{{ formPromo.discountType === 'percentage' ? '%' : ' Rs.' }} OFF all items</span>
-            </div>
+          <div class="promotion-price-result rounded-2 bg-info-subtle border border-info-subtle text-center">
+            <span class="fw-bold text-info fs-13 font-jost">{{ formPromo.discountValue }}{{ formPromo.discountType ===
+              'percentage' ? '%' : ' Rs.' }} OFF all items</span>
+          </div>
           }
         </div>
       </div>
@@ -729,26 +763,30 @@
           <span>Branch Geolocation Applicability</span>
         </span>
         @if (formPromo.branchSelection === 'specific') {
-          <div class="d-flex align-items-center gap-2">
-            <button type="button" (click)="selectAllBranches(true)" class="btn btn-xs btn-outline-primary py-1 px-3 fs-10 cursor-pointer">
-              Select All
-            </button>
-            <button type="button" (click)="selectAllBranches(false)" class="btn btn-xs btn-outline-secondary py-1 px-3 fs-10 cursor-pointer">
-              Clear All
-            </button>
-          </div>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" (click)="selectAllBranches(true)"
+            class="btn btn-xs btn-outline-primary py-1 px-3 fs-10 cursor-pointer">
+            Select All
+          </button>
+          <button type="button" (click)="selectAllBranches(false)"
+            class="btn btn-xs btn-outline-secondary py-1 px-3 fs-10 cursor-pointer">
+            Clear All
+          </button>
+        </div>
         }
       </div>
 
       <div class="d-flex flex-wrap gap-3 mb-2">
         <div class="form-check cursor-pointer">
-          <input class="form-check-input cursor-pointer" type="radio" name="branchSelectionType" id="branchAll" value="all" [(ngModel)]="formPromo.branchSelection">
+          <input class="form-check-input cursor-pointer" type="radio" name="branchSelectionType" id="branchAll"
+            value="all" [(ngModel)]="formPromo.branchSelection">
           <label class="form-check-label fs-12 fw-medium text-dark cursor-pointer" for="branchAll">
             Consolidated (All 10 Superstores)
           </label>
         </div>
         <div class="form-check cursor-pointer">
-          <input class="form-check-input cursor-pointer" type="radio" name="branchSelectionType" id="branchSpecific" value="specific" [(ngModel)]="formPromo.branchSelection">
+          <input class="form-check-input cursor-pointer" type="radio" name="branchSelectionType" id="branchSpecific"
+            value="specific" [(ngModel)]="formPromo.branchSelection">
           <label class="form-check-label fs-12 fw-medium text-dark cursor-pointer" for="branchSpecific">
             Specific Branch / Multi-Branch
           </label>
@@ -757,18 +795,19 @@
 
       <!-- Specific Branch Checkboxes -->
       @if (formPromo.branchSelection === 'specific') {
-        <div class="row g-3 mt-1 p-2 bg-white rounded-2 border" style="max-height: 140px; overflow-y: auto;">
-          @for (b of branches; track b.id) {
-            <div class="col-md-6">
-              <div class="form-check cursor-pointer">
-                <input class="form-check-input cursor-pointer" type="checkbox" [id]="'branchCheck_' + b.id" [(ngModel)]="selectedBranchMap[b.id]">
-                <label class="form-check-label fs-11 text-dark cursor-pointer" [for]="'branchCheck_' + b.id">
-                  {{ b.name }}
-                </label>
-              </div>
-            </div>
-          }
+      <div class="row g-3 mt-1 p-2 bg-white rounded-2 border" style="max-height: 140px; overflow-y: auto;">
+        @for (b of branches; track b.id) {
+        <div class="col-md-6">
+          <div class="form-check cursor-pointer">
+            <input class="form-check-input cursor-pointer" type="checkbox" [id]="'branchCheck_' + b.id"
+              [(ngModel)]="selectedBranchMap[b.id]">
+            <label class="form-check-label fs-11 text-dark cursor-pointer" [for]="'branchCheck_' + b.id">
+              {{ b.name }}
+            </label>
+          </div>
         </div>
+        }
+      </div>
       }
     </div>
 
@@ -800,8 +839,7 @@
       Cancel
     </button>
     <button type="button" class="btn btn-sm btn-primary px-3 cursor-pointer shadow-sm d-flex align-items-center gap-2"
-            style="background: #2e3192; border-color: #2e3192;"
-            (click)="savePromotion()">
+      style="background: #0351bd; border-color: #0351bd;" (click)="savePromotion()">
       <iconify-icon icon="solar:check-circle-bold" class="fs-16"></iconify-icon>
       <span>{{ isEditing ? 'Update Promotion' : 'Publish Promotion' }}</span>
     </button>

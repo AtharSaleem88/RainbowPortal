@@ -48,7 +48,7 @@ export interface ThemedSelectOption {
     }
     .themed-select-trigger::after { display: none; }
     .themed-select-trigger:hover, .themed-select-trigger:focus-visible, .themed-select-trigger.show {
-      border-color: #2e3192; box-shadow: 0 0 0 3px rgba(46, 49, 146, .09); outline: 0;
+      border-color: #0351bd; box-shadow: 0 0 0 3px rgba(46, 49, 146, .09); outline: 0;
     }
     .themed-select-trigger:disabled { opacity: .6; cursor: not-allowed; }
     .themed-select-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -66,8 +66,8 @@ export interface ThemedSelectOption {
       background: transparent; color: #475569; font-size: 12px; font-weight: 500;
       white-space: normal; text-align: left;
     }
-    .themed-select-option:hover, .themed-select-option:focus-visible { background: #f3f4fc; color: #2e3192; outline: 0; }
-    .themed-select-option.selected { background: #eef0fb; color: #2e3192; font-weight: 700; }
+    .themed-select-option:hover, .themed-select-option:focus-visible { background: #f3f4fc; color: #0351bd; outline: 0; }
+    .themed-select-option.selected { background: #eef0fb; color: #0351bd; font-weight: 700; }
     .themed-select-option iconify-icon { flex-shrink: 0; font-size: 15px; }
   `],
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => ThemedSelectComponent), multi: true }],

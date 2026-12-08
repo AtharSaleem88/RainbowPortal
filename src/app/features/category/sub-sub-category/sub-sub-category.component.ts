@@ -8,6 +8,12 @@ import { NgbModal, NgbModalModule, NgbPaginationModule, NgbTooltipModule } from 
 import { MASTER_CATEGORIES, SUB_CATEGORIES, SUB_SUB_CATEGORIES, SubSubCategory, SubCategory, MasterCategory } from '../data';
 import { SubSubCategoryMetricsComponent } from './components/sub-sub-category-metrics/sub-sub-category-metrics.component';
 import { ThemedSelectComponent, ThemedSelectOption } from '../../products/themed-select/themed-select.component';
+import {
+  CATEGORY_ORDER_TYPE_OPTIONS,
+  GalleryImageOption,
+  generateCategorySeo,
+  getCategoryGalleryImages,
+} from '../category-form.helpers';
 
 @Component({
   selector: 'app-sub-sub-category',
@@ -37,6 +43,9 @@ export class SubSubCategoryComponent implements OnInit {
   statusOptions: ThemedSelectOption[] = [
     { value: 'Active', label: 'Active' }, { value: 'Inactive', label: 'Inactive' },
   ];
+  orderTypeOptions: ThemedSelectOption[] = CATEGORY_ORDER_TYPE_OPTIONS;
+  galleryImages: GalleryImageOption[] = getCategoryGalleryImages();
+  readonly availableTags = ['Organic', 'Imported', 'Local Farm', 'Pre-Cut & Cleaned', 'Halal Certified'];
   get categoryOptions(): ThemedSelectOption[] {
     return this.masterCategories.map(category => ({ value: category.id, label: category.name }));
   }
@@ -87,10 +96,20 @@ export class SubSubCategoryComponent implements OnInit {
   // Modal Model
   modalMode: 'add' | 'edit' = 'add';
   modalCategoryId: string = 'CAT-01';
-  subSubForm: Partial<SubSubCategory> = {
+  showGallery = false;
+  selectedFileName = '';
+  imageWarning = '';
+  subSubForm: Partial<SubSubCategory> & { tags: string[] } = {
     name: '',
     subCategoryId: 'SUB-01-01',
-    status: 'Active'
+    status: 'Active',
+    metaTitle: '',
+    metaDescription: '',
+    allDiscountedItems: false,
+    priority: 1,
+    orderType: 'Delivery & Take-Away',
+    image: '',
+    tags: [],
   };
 
   ngOnInit(): void {
@@ -254,43 +273,112 @@ export class SubSubCategoryComponent implements OnInit {
   // Modal
   openAddModal(content: any) {
     this.modalMode = 'add';
+    this.showGallery = false;
+    this.selectedFileName = '';
+    this.imageWarning = '';
     if (this.selectedSubCategoryId !== 'all') {
       const sub = this.subCategories.find(s => s.id === this.selectedSubCategoryId);
       this.modalCategoryId = sub?.parentCategoryId || this.masterCategories[0]?.id || 'CAT-01';
       this.subSubForm = {
         name: '',
         subCategoryId: this.selectedSubCategoryId,
-        status: 'Active'
+        status: 'Active',
+        metaTitle: '',
+        metaDescription: '',
+        allDiscountedItems: false,
+        priority: 1,
+        orderType: 'Delivery & Take-Away',
+        image: '',
+        tags: [],
       };
     } else {
       this.modalCategoryId = this.masterCategories[0]?.id || 'CAT-01';
       this.subSubForm = {
         name: '',
         subCategoryId: this.modalSubCategories[0]?.id || '',
-        status: 'Active'
+        status: 'Active',
+        metaTitle: '',
+        metaDescription: '',
+        allDiscountedItems: false,
+        priority: 1,
+        orderType: 'Delivery & Take-Away',
+        image: '',
+        tags: [],
       };
     }
-    this.modalService.open(content, { centered: true });
+    this.modalService.open(content, { size: 'lg', centered: true, scrollable: true, backdrop: 'static' });
   }
 
   openEditModal(item: SubSubCategory, content: any) {
     this.modalMode = 'edit';
+    this.showGallery = false;
+    this.selectedFileName = '';
+    this.imageWarning = '';
     const sub = this.subCategories.find(s => s.id === item.subCategoryId);
     this.modalCategoryId = sub?.parentCategoryId || item.parentCategoryId || this.masterCategories[0]?.id || 'CAT-01';
     this.subSubForm = {
       id: item.id,
       name: item.name,
       subCategoryId: item.subCategoryId,
-      status: item.status
+      status: item.status,
+      metaTitle: item.metaTitle || '',
+      metaDescription: item.metaDescription || '',
+      allDiscountedItems: !!item.allDiscountedItems,
+      priority: item.priority ?? 1,
+      orderType: item.orderType || 'Delivery & Take-Away',
+      image: item.image || '',
+      tags: [...(item.tags || [])],
     };
-    this.modalService.open(content, { centered: true });
+    this.modalService.open(content, { size: 'lg', centered: true, scrollable: true, backdrop: 'static' });
+  }
+
+  toggleFormTag(tag: string): void {
+    const idx = this.subSubForm.tags.indexOf(tag);
+    if (idx === -1) {
+      this.subSubForm.tags = [...this.subSubForm.tags, tag];
+    } else {
+      this.subSubForm.tags = this.subSubForm.tags.filter(t => t !== tag);
+    }
+  }
+
+  generateAiSeo(): void {
+    const seo = generateCategorySeo(this.subSubForm.name);
+    this.subSubForm.metaTitle = seo.metaTitle;
+    this.subSubForm.metaDescription = seo.metaDescription;
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    this.selectedFileName = file.name;
+    this.imageWarning = file.size > 200 * 1024
+      ? 'Selected file exceeds 200 KB. Recommended max size is 200 KB (400x400 px).'
+      : '';
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        this.subSubForm.image = reader.result;
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  selectGalleryImage(item: GalleryImageOption): void {
+    this.subSubForm.image = item.url;
+    this.selectedFileName = `${item.label} (Gallery)`;
+    this.imageWarning = '';
+    this.showGallery = false;
   }
 
   saveSubSub(modal: any) {
-    if (!this.subSubForm.name) {
+    if (!this.subSubForm.name?.trim()) {
       void showSaveValidation('Please enter a sub-sub category name.');
       return;
     }
+    const trimmedName = this.subSubForm.name.trim();
     const parentSub = this.subCategories.find(s => s.id === this.subSubForm.subCategoryId);
     const parentSubName = parentSub ? parentSub.name : 'Subcategory';
     const parentCat = this.masterCategories.find(c => c.id === this.modalCategoryId) ||
@@ -301,15 +389,21 @@ export class SubSubCategoryComponent implements OnInit {
     if (this.modalMode === 'add') {
       const newEntry: SubSubCategory = {
         id: `SSC-${Date.now().toString().slice(-4)}`,
-        name: this.subSubForm.name,
-        slug: this.subSubForm.name.toLowerCase().replace(/[^a-z0-9]/g, '-'),
+        name: trimmedName,
+        slug: trimmedName.toLowerCase().replace(/[^a-z0-9]/g, '-'),
         parentCategoryId: parentCatId,
         parentCategoryName: parentCatName,
         subCategoryId: this.subSubForm.subCategoryId || parentSub?.id || 'SUB-01-01',
         subCategoryName: parentSubName,
-        tags: [],
+        tags: [...this.subSubForm.tags],
         totalProducts: 0,
-        status: (this.subSubForm.status as 'Active' | 'Inactive') || 'Active'
+        status: (this.subSubForm.status as 'Active' | 'Inactive') || 'Active',
+        metaTitle: this.subSubForm.metaTitle || '',
+        metaDescription: this.subSubForm.metaDescription || '',
+        allDiscountedItems: !!this.subSubForm.allDiscountedItems,
+        priority: Number(this.subSubForm.priority) || 1,
+        orderType: this.subSubForm.orderType || 'Delivery & Take-Away',
+        image: this.subSubForm.image || '',
       };
       this.allSubSubCategories.unshift(newEntry);
       void showSaveSuccess(`"${newEntry.name}" created successfully`);
@@ -318,16 +412,22 @@ export class SubSubCategoryComponent implements OnInit {
       if (index !== -1) {
         this.allSubSubCategories[index] = {
           ...this.allSubSubCategories[index],
-          name: this.subSubForm.name,
-          slug: this.subSubForm.name.toLowerCase().replace(/[^a-z0-9]/g, '-'),
+          name: trimmedName,
+          slug: trimmedName.toLowerCase().replace(/[^a-z0-9]/g, '-'),
           subCategoryId: this.subSubForm.subCategoryId || this.allSubSubCategories[index].subCategoryId,
           subCategoryName: parentSubName,
           parentCategoryId: parentCatId,
           parentCategoryName: parentCatName,
-          tags: this.allSubSubCategories[index].tags || [],
-          status: (this.subSubForm.status as 'Active' | 'Inactive') || 'Active'
+          tags: [...this.subSubForm.tags],
+          status: (this.subSubForm.status as 'Active' | 'Inactive') || 'Active',
+          metaTitle: this.subSubForm.metaTitle || '',
+          metaDescription: this.subSubForm.metaDescription || '',
+          allDiscountedItems: !!this.subSubForm.allDiscountedItems,
+          priority: Number(this.subSubForm.priority) || 1,
+          orderType: this.subSubForm.orderType || 'Delivery & Take-Away',
+          image: this.subSubForm.image || '',
         };
-        void showSaveSuccess(`"${this.subSubForm.name}" updated successfully`);
+        void showSaveSuccess(`"${trimmedName}" updated successfully`);
       }
     }
 

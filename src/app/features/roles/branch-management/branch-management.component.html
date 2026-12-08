@@ -3,7 +3,8 @@
      ======================================================== -->
 <div class="d-flex flex-wrap align-items-center justify-content-start gap-2 mb-3">
   @if (isBranchLocked) {
-    <span class="badge bg-primary-subtle text-primary border border-primary-subtle"><iconify-icon icon="solar:lock-keyhole-bold" class="align-middle me-1"></iconify-icon>{{currentBranchDisplayName}}</span>
+  <span class="badge bg-primary-subtle text-primary border border-primary-subtle"><iconify-icon
+      icon="solar:lock-keyhole-bold" class="align-middle me-1"></iconify-icon>{{currentBranchDisplayName}}</span>
   }
 
   <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -18,41 +19,46 @@
         <span>Branches</span>
       </a>
       @if (canEditBranchConfig) {
-        <a routerLink="/role/automation" class="segment-btn text-decoration-none">
-          <iconify-icon icon="solar:settings-minimalistic-bold" class="fs-14"></iconify-icon>
-          <span>Automation</span>
-        </a>
+      <a routerLink="/role/automation" class="segment-btn text-decoration-none">
+        <iconify-icon icon="solar:settings-minimalistic-bold" class="fs-14"></iconify-icon>
+        <span>Automation</span>
+      </a>
       }
       <a routerLink="/role/audit-logs" class="segment-btn text-decoration-none">
         <iconify-icon icon="solar:history-bold" class="fs-14"></iconify-icon>
         <span>Audit Logs</span>
       </a>
       @if (canEditBranchConfig) {
-        <a routerLink="/role/permissions" class="segment-btn text-decoration-none">
-          <iconify-icon icon="solar:shield-keyhole-bold" class="fs-14"></iconify-icon>
-          <span>Permissions</span>
-        </a>
+      <a routerLink="/role/permissions" class="segment-btn text-decoration-none">
+        <iconify-icon icon="solar:shield-keyhole-bold" class="fs-14"></iconify-icon>
+        <span>Permissions</span>
+      </a>
       }
     </div>
 
     <!-- Secondary View Mode Switcher -->
     <div class="filter-segmented-control ms-2">
-      <button type="button" class="segment-btn" [class.active]="selectedStatus === 'all'" (click)="selectedStatus = 'all'">
+      <button type="button" class="segment-btn" [class.active]="selectedStatus === 'all'"
+        (click)="selectedStatus = 'all'">
         <iconify-icon icon="solar:shop-2-bold" class="fs-14"></iconify-icon>
         <span>All Outlets</span>
       </button>
-      <button type="button" class="segment-btn" [class.active]="selectedStatus === 'active'" (click)="selectedStatus = 'active'">
+      <button type="button" class="segment-btn" [class.active]="selectedStatus === 'active'"
+        (click)="selectedStatus = 'active'">
         <iconify-icon icon="solar:check-circle-bold" class="fs-14"></iconify-icon>
         <span>Active Stores</span>
       </button>
-      <button type="button" class="segment-btn" [class.active]="selectedStatus === 'paused'" (click)="selectedStatus = 'paused'">
+      <button type="button" class="segment-btn" [class.active]="selectedStatus === 'paused'"
+        (click)="selectedStatus = 'paused'">
         <iconify-icon icon="solar:pause-circle-bold" class="fs-14"></iconify-icon>
         <span>Paused / Surge</span>
       </button>
     </div>
 
     <!-- Actions -->
-    <button type="button" (click)="resetFilters()" class="btn btn-sm btn-outline-info d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12" title="Reload / Reset Filters">
+    <button type="button" (click)="resetFilters()"
+      class="btn btn-sm btn-outline-info d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12"
+      title="Reload / Reset Filters">
       <iconify-icon icon="solar:restart-linear" class="fs-14"></iconify-icon>
       <span>Reload</span>
     </button>
@@ -61,11 +67,14 @@
 
 <!-- Action Buttons Row (Row 2, Left-Aligned) -->
 <div class="d-flex align-items-center gap-2 flex-wrap mb-3">
-  <button type="button" (click)="exportToCsv()" class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12" title="Export CSV">
+  <button type="button" (click)="exportToCsv()"
+    class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12" title="Export CSV">
     <iconify-icon icon="solar:file-download-bold" class="fs-14"></iconify-icon>
     <span>Export CSV</span>
   </button>
-  <button type="button" *ngIf="canEditBranchConfig" (click)="openCreateModal(branchEditModal)" class="btn btn-sm btn-primary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12" style="background-color: #2e3192; border-color: #2e3192;">
+  <button type="button" *ngIf="canEditBranchConfig" (click)="openCreateModal(branchEditModal)"
+    class="btn btn-sm btn-primary d-inline-flex align-items-center gap-2 py-1.5 px-3 fs-12"
+    style="background-color: #0351bd; border-color: #0351bd;">
     <iconify-icon icon="solar:shop-2-bold" class="fs-14"></iconify-icon>
     <span>Add Branch</span>
   </button>
@@ -120,7 +129,8 @@
           <iconify-icon icon="solar:danger-triangle-bold-duotone"></iconify-icon>
         </div>
       </div>
-      <div class="fs-22 fw-bold font-jost mb-0" [class.text-danger]="metrics.highLoadCount > 0" [class.text-dark]="metrics.highLoadCount === 0">{{ metrics.highLoadCount }}</div>
+      <div class="fs-22 fw-bold font-jost mb-0" [class.text-danger]="metrics.highLoadCount > 0"
+        [class.text-dark]="metrics.highLoadCount === 0">{{ metrics.highLoadCount }}</div>
       <small class="text-muted fs-11">&ge; 80% capacity or paused</small>
     </div>
   </div>
@@ -133,22 +143,25 @@
     <div class="d-flex align-items-center gap-2 flex-wrap">
       <div class="search-box-wrapper">
         <iconify-icon icon="solar:magnifer-linear" class="search-icon"></iconify-icon>
-        <input type="text" [(ngModel)]="searchTerm" class="form-control search-input shadow-none" placeholder="Search branch, code, city, street...">
+        <input type="text" [(ngModel)]="searchTerm" class="form-control search-input shadow-none"
+          placeholder="Search branch, code, city, street...">
       </div>
 
       <div class="d-flex align-items-center gap-1.5" *ngIf="!isBranchLocked">
         <span class="text-muted fs-11 fw-bold text-uppercase">City:</span>
-        <select appThemedDropdown [(ngModel)]="selectedCity" class="form-select form-select-sm shadow-none" style="width: 140px; height: 34px; font-size: 12.5px;">
+        <select appThemedDropdown [(ngModel)]="selectedCity" class="form-select form-select-sm shadow-none"
+          style="width: 140px; height: 34px; font-size: 12.5px;">
           <option value="all">All Cities</option>
           @for (c of cities; track c) {
-            <option [value]="c">{{ c }}</option>
+          <option [value]="c">{{ c }}</option>
           }
         </select>
       </div>
 
       <div class="d-flex align-items-center gap-1.5">
         <span class="text-muted fs-11 fw-bold text-uppercase">Status:</span>
-        <select appThemedDropdown [(ngModel)]="selectedStatus" class="form-select form-select-sm shadow-none" style="width: 130px; height: 34px; font-size: 12.5px;">
+        <select appThemedDropdown [(ngModel)]="selectedStatus" class="form-select form-select-sm shadow-none"
+          style="width: 130px; height: 34px; font-size: 12.5px;">
           <option value="all">All Statuses</option>
           <option value="Active">Active</option>
           <option value="Paused">Paused</option>
@@ -179,21 +192,21 @@
       </thead>
       <tbody>
         @for (b of paginatedBranches; track b.branchCode) {
-          <tr>
+        <tr>
           <!-- Mobile Expand Button -->
           <td class="d-lg-none text-center">
             <button type="button" class="border-0 bg-transparent p-0" (click)="toggleRowExpand(b.branchCode)">
               <iconify-icon [icon]="isRowExpanded(b.branchCode) ? 'solar:minus-circle-bold' : 'solar:add-circle-bold'"
-                            [class.text-danger]="isRowExpanded(b.branchCode)"
-                            [class.text-primary]="!isRowExpanded(b.branchCode)"
-                            class="fs-18"></iconify-icon>
+                [class.text-danger]="isRowExpanded(b.branchCode)" [class.text-primary]="!isRowExpanded(b.branchCode)"
+                class="fs-18"></iconify-icon>
             </button>
           </td>
 
           <!-- Branch Details -->
           <td>
             <div class="d-flex align-items-center gap-2">
-              <span class="badge bg-primary-subtle text-primary border border-primary-subtle font-monospace fs-11">{{ b.branchCode }}</span>
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle font-monospace fs-11">{{
+                b.branchCode }}</span>
               <div>
                 <span class="fw-bold text-dark fs-13 d-block">{{ b.name }}</span>
                 <small class="text-muted fs-11">{{ b.city }} &bull; {{ b.phone }}</small>
@@ -206,7 +219,8 @@
             <div class="text-truncate" style="max-width: 220px;" [title]="b.address">{{ b.address }}</div>
             <small class="text-primary fs-11 fw-medium">
               <iconify-icon icon="solar:point-on-map-bold" class="align-middle me-0.5"></iconify-icon>
-              {{ b.deliveryRadiusKm }} km radius &bull; [{{ b.latitude | number:'1.2-2' }}, {{ b.longitude | number:'1.2-2' }}]
+              {{ b.deliveryRadiusKm }} km radius &bull; [{{ b.latitude | number:'1.2-2' }}, {{ b.longitude |
+              number:'1.2-2' }}]
             </small>
           </td>
 
@@ -220,7 +234,7 @@
             <div class="d-flex align-items-center justify-content-between mb-1">
               <span class="fs-11 fw-bold text-dark font-monospace">{{ b.activeOrders }} active orders</span>
               <span class="badge fs-10 px-1.5 py-0.5"
-                    [ngClass]="b.status === 'Paused' ? 'bg-secondary-subtle text-secondary' : 'bg-success-subtle text-success'">
+                [ngClass]="b.status === 'Paused' ? 'bg-secondary-subtle text-secondary' : 'bg-success-subtle text-success'">
                 {{ b.status }}
               </span>
             </div>
@@ -229,7 +243,8 @@
           <!-- Staff Roster -->
           <td class="d-none d-md-table-cell">
             <div class="d-flex align-items-center gap-1.5 flex-wrap">
-              <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-11" title="Store Dispatchers">
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-11"
+                title="Store Dispatchers">
                 <iconify-icon icon="solar:user-check-bold" class="me-1 align-middle"></iconify-icon>
                 Dispatchers
               </span>
@@ -243,7 +258,7 @@
           <!-- Status -->
           <td class="text-center">
             <span class="badge px-2 py-1 fs-11 fw-semibold"
-                  [ngClass]="b.status === 'Active' ? 'bg-success-subtle text-success border border-success-subtle' : (b.status === 'Paused' ? 'bg-warning-subtle text-warning border border-warning-subtle' : 'bg-danger-subtle text-danger border border-danger-subtle')">
+              [ngClass]="b.status === 'Active' ? 'bg-success-subtle text-success border border-success-subtle' : (b.status === 'Paused' ? 'bg-warning-subtle text-warning border border-warning-subtle' : 'bg-danger-subtle text-danger border border-danger-subtle')">
               {{ b.status }}
             </span>
           </td>
@@ -251,15 +266,17 @@
           <!-- Actions -->
           <td class="text-end">
             <div class="d-flex align-items-center justify-content-end gap-1">
-              <button type="button" class="cat-action-btn" (click)="openEditModal(b, branchEditModal)" ngbTooltip="Edit Branch Configuration">
+              <button type="button" class="cat-action-btn" (click)="openEditModal(b, branchEditModal)"
+                ngbTooltip="Edit Branch Configuration">
                 <iconify-icon icon="solar:pen-linear" class="fs-15"></iconify-icon>
               </button>
 
-              <button type="button" *ngIf="canToggleBranchPause" class="cat-action-btn" (click)="openPauseModal(b, pauseModal)" [ngbTooltip]="b.status === 'Paused' ? 'Resume Influx' : 'Pause Influx'">
+              <button type="button" *ngIf="canToggleBranchPause" class="cat-action-btn"
+                (click)="openPauseModal(b, pauseModal)"
+                [ngbTooltip]="b.status === 'Paused' ? 'Resume Influx' : 'Pause Influx'">
                 <iconify-icon [icon]="b.status === 'Paused' ? 'solar:play-circle-bold' : 'solar:pause-circle-bold'"
-                              [class.text-success]="b.status === 'Paused'"
-                              [class.text-warning]="b.status !== 'Paused'"
-                              class="fs-15"></iconify-icon>
+                  [class.text-success]="b.status === 'Paused'" [class.text-warning]="b.status !== 'Paused'"
+                  class="fs-15"></iconify-icon>
               </button>
             </div>
           </td>
@@ -267,36 +284,39 @@
 
         <!-- Responsive Child Row for Mobile -->
         @if (isRowExpanded(b.branchCode)) {
-          <tr class="bg-light d-lg-none">
-            <td colspan="5" class="p-3">
-              <div class="row g-2 fs-12">
-                <div class="col-12">
-                  <span class="text-muted fw-bold">Address:</span> {{ b.address }}
-                </div>
-                <div class="col-6">
-                  <span class="text-muted fw-bold">Hours:</span> {{ b.operatingHours }}
-                </div>
-                <div class="col-6">
-                  <span class="text-muted fw-bold">Radius:</span> {{ b.deliveryRadiusKm }} km
-                </div>
-                <div class="col-6">
-                  <span class="text-muted fw-bold">COD Max:</span> Rs. {{ b.codMaxLimit | number }}
-                </div>
-                <div class="col-6">
-                  <span class="text-muted fw-bold">Staff:</span> {{ b.pickersOnDuty }} pickers / {{ b.ridersAvailable }} riders
-                </div>
+        <tr class="bg-light d-lg-none">
+          <td colspan="5" class="p-3">
+            <div class="row g-2 fs-12">
+              <div class="col-12">
+                <span class="text-muted fw-bold">Address:</span> {{ b.address }}
               </div>
-            </td>
-          </tr>
+              <div class="col-6">
+                <span class="text-muted fw-bold">Hours:</span> {{ b.operatingHours }}
+              </div>
+              <div class="col-6">
+                <span class="text-muted fw-bold">Radius:</span> {{ b.deliveryRadiusKm }} km
+              </div>
+              <div class="col-6">
+                <span class="text-muted fw-bold">COD Max:</span> Rs. {{ b.codMaxLimit | number }}
+              </div>
+              <div class="col-6">
+                <span class="text-muted fw-bold">Staff:</span> {{ b.pickersOnDuty }} pickers / {{ b.ridersAvailable }}
+                riders
+              </div>
+            </div>
+          </td>
+        </tr>
         }
         }
     </table>
   </div>
 
   <!-- Pagination -->
-  <div class="p-3 border-top bg-white d-flex align-items-center justify-content-between" *ngIf="filteredBranches.length > pageSize">
+  <div class="p-3 border-top bg-white d-flex align-items-center justify-content-between"
+    *ngIf="filteredBranches.length > pageSize">
     <div class="text-muted fs-12">Page {{ currentPage }}</div>
-    <ngb-pagination [(page)]="currentPage" [pageSize]="pageSize" [collectionSize]="filteredBranches.length" [maxSize]="3" class="mb-0 pagination-sm"></ngb-pagination>
+    <ngb-pagination [(page)]="currentPage" [pageSize]="pageSize" [collectionSize]="filteredBranches.length"
+      [maxSize]="3" class="mb-0 pagination-sm"></ngb-pagination>
   </div>
 </div>
 
@@ -316,11 +336,13 @@
     <div class="row g-3">
       <div class="col-md-8">
         <label class="form-label fs-12 fw-bold text-muted text-uppercase mb-1">Branch Name</label>
-        <input type="text" [(ngModel)]="activeModalBranch.name" class="form-control form-control-sm" placeholder="e.g. Rainbow Superstore - DHA Phase 6">
+        <input type="text" [(ngModel)]="activeModalBranch.name" class="form-control form-control-sm"
+          placeholder="e.g. Rainbow Superstore - DHA Phase 6">
       </div>
       <div class="col-md-4">
         <label class="form-label fs-12 fw-bold text-muted text-uppercase mb-1">Branch Code</label>
-        <input type="text" [(ngModel)]="activeModalBranch.branchCode" [disabled]="!isCreating" class="form-control form-control-sm font-monospace" placeholder="e.g. DHA-06">
+        <input type="text" [(ngModel)]="activeModalBranch.branchCode" [disabled]="!isCreating"
+          class="form-control form-control-sm font-monospace" placeholder="e.g. DHA-06">
       </div>
 
       <div class="col-md-4">
@@ -334,34 +356,41 @@
       </div>
       <div class="col-md-4">
         <label class="form-label fs-12 fw-bold text-muted text-uppercase mb-1">Contact Phone</label>
-        <input type="text" [(ngModel)]="activeModalBranch.phone" class="form-control form-control-sm" placeholder="+92...">
+        <input type="text" [(ngModel)]="activeModalBranch.phone" class="form-control form-control-sm"
+          placeholder="+92...">
       </div>
       <div class="col-md-4">
         <label class="form-label fs-12 fw-bold text-muted text-uppercase mb-1">Contact Email</label>
-        <input type="email" [(ngModel)]="activeModalBranch.email" class="form-control form-control-sm" placeholder="branch@rainbowcc.com.pk">
+        <input type="email" [(ngModel)]="activeModalBranch.email" class="form-control form-control-sm"
+          placeholder="branch@rainbowcc.com.pk">
       </div>
 
       <div class="col-12">
         <label class="form-label fs-12 fw-bold text-muted text-uppercase mb-1">Physical Address</label>
-        <input type="text" [(ngModel)]="activeModalBranch.address" class="form-control form-control-sm" placeholder="Full street address and landmark">
+        <input type="text" [(ngModel)]="activeModalBranch.address" class="form-control form-control-sm"
+          placeholder="Full street address and landmark">
       </div>
 
       <div class="col-md-4">
         <label class="form-label fs-12 fw-bold text-muted text-uppercase mb-1">Latitude</label>
-        <input type="number" [(ngModel)]="activeModalBranch.latitude" step="0.0001" class="form-control form-control-sm font-monospace">
+        <input type="number" [(ngModel)]="activeModalBranch.latitude" step="0.0001"
+          class="form-control form-control-sm font-monospace">
       </div>
       <div class="col-md-4">
         <label class="form-label fs-12 fw-bold text-muted text-uppercase mb-1">Longitude</label>
-        <input type="number" [(ngModel)]="activeModalBranch.longitude" step="0.0001" class="form-control form-control-sm font-monospace">
+        <input type="number" [(ngModel)]="activeModalBranch.longitude" step="0.0001"
+          class="form-control form-control-sm font-monospace">
       </div>
       <div class="col-md-4">
         <label class="form-label fs-12 fw-bold text-muted text-uppercase mb-1">Delivery Radius (km)</label>
-        <input type="number" [(ngModel)]="activeModalBranch.deliveryRadiusKm" min="1" max="50" class="form-control form-control-sm">
+        <input type="number" [(ngModel)]="activeModalBranch.deliveryRadiusKm" min="1" max="50"
+          class="form-control form-control-sm">
       </div>
 
       <div class="col-md-8">
         <label class="form-label fs-12 fw-bold text-muted text-uppercase mb-1">Operating Hours</label>
-        <input type="text" [(ngModel)]="activeModalBranch.operatingHours" class="form-control form-control-sm" placeholder="08:00 AM - 11:30 PM">
+        <input type="text" [(ngModel)]="activeModalBranch.operatingHours" class="form-control form-control-sm"
+          placeholder="08:00 AM - 11:30 PM">
       </div>
       <div class="col-md-4">
         <label class="form-label fs-12 fw-bold text-muted text-uppercase mb-1">Status</label>
@@ -374,7 +403,8 @@
 
       <div class="col-12">
         <div class="form-check form-switch mt-2">
-          <input class="form-check-input" type="checkbox" id="instantCheck" [(ngModel)]="activeModalBranch.instantDeliveryEnabled">
+          <input class="form-check-input" type="checkbox" id="instantCheck"
+            [(ngModel)]="activeModalBranch.instantDeliveryEnabled">
           <label class="form-check-label fs-13 fw-medium text-dark" for="instantCheck">
             Enable 30-Minute Instant ASAP Delivery Fulfillment for this Store
           </label>
@@ -385,7 +415,8 @@
 
   <div class="modal-footer border-top py-2.5 px-3 d-flex justify-content-between">
     <button type="button" class="btn btn-sm btn-outline-secondary" (click)="modal.dismiss()">Cancel</button>
-    <button type="button" class="btn btn-sm btn-primary" (click)="saveBranchDetails()" style="background-color: #2e3192; border-color: #2e3192;">
+    <button type="button" class="btn btn-sm btn-primary" (click)="saveBranchDetails()"
+      style="background-color: #0351bd; border-color: #0351bd;">
       <iconify-icon icon="solar:diskette-bold" class="align-middle me-1"></iconify-icon>
       Save Branch Configuration
     </button>
@@ -399,9 +430,8 @@
   <div class="modal-header border-bottom py-2.5 px-3">
     <h5 class="modal-title fw-bold font-jost fs-16 mb-0 text-dark">
       <iconify-icon [icon]="pauseActionType === 'Pause' ? 'solar:pause-circle-bold' : 'solar:play-circle-bold'"
-                    [class.text-warning]="pauseActionType === 'Pause'"
-                    [class.text-success]="pauseActionType !== 'Pause'"
-                    class="align-middle me-1.5"></iconify-icon>
+        [class.text-warning]="pauseActionType === 'Pause'" [class.text-success]="pauseActionType !== 'Pause'"
+        class="align-middle me-1.5"></iconify-icon>
       {{ pauseActionType }} Branch Influx: {{ targetBranchToPause?.name }}
     </h5>
     <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
@@ -410,12 +440,13 @@
   <div class="modal-body p-3">
     <p class="fs-13 text-muted mb-3">
       {{ pauseActionType === 'Pause'
-         ? 'Pausing this branch halts new incoming order assignments. Active orders will still be picked and dispatched.'
-         : 'Resuming will restore regular order influx and algorithm allocation to this store.' }}
+      ? 'Pausing this branch halts new incoming order assignments. Active orders will still be picked and dispatched.'
+      : 'Resuming will restore regular order influx and algorithm allocation to this store.' }}
     </p>
 
     <div class="mb-3">
-      <label class="form-label fs-12 fw-bold text-muted text-uppercase mb-1">Reason for {{ pauseActionType }} (Mandatory Audit Requirement)</label>
+      <label class="form-label fs-12 fw-bold text-muted text-uppercase mb-1">Reason for {{ pauseActionType }} (Mandatory
+        Audit Requirement)</label>
       <select appThemedDropdown [(ngModel)]="pauseReason" class="form-select form-select-sm">
         <option value="Store Capacity Overload (>80%)">Store Capacity Overload (&gt; 80% quota reached)</option>
         <option value="Heavy Rain / Severe Weather Surge">Heavy Rain / Severe Weather Surge</option>
@@ -427,16 +458,17 @@
     </div>
 
     <div>
-      <label class="form-label fs-12 fw-bold text-muted text-uppercase mb-1">Additional Operational Notes (Optional)</label>
-      <textarea [(ngModel)]="pauseCustomNote" rows="2" class="form-control form-control-sm" placeholder="Provide operational context for audit records..."></textarea>
+      <label class="form-label fs-12 fw-bold text-muted text-uppercase mb-1">Additional Operational Notes
+        (Optional)</label>
+      <textarea [(ngModel)]="pauseCustomNote" rows="2" class="form-control form-control-sm"
+        placeholder="Provide operational context for audit records..."></textarea>
     </div>
   </div>
 
   <div class="modal-footer border-top py-2.5 px-3 d-flex justify-content-between">
     <button type="button" class="btn btn-sm btn-outline-secondary" (click)="modal.dismiss()">Cancel</button>
-    <button type="button" class="btn btn-sm"
-            [ngClass]="pauseActionType === 'Pause' ? 'btn-warning' : 'btn-success'"
-            (click)="confirmPauseToggle()">
+    <button type="button" class="btn btn-sm" [ngClass]="pauseActionType === 'Pause' ? 'btn-warning' : 'btn-success'"
+      (click)="confirmPauseToggle()">
       Confirm {{ pauseActionType }}
     </button>
   </div>

@@ -12,6 +12,23 @@ export interface MasterCategory {
   createdBy: string;
   skuPrefix: string;
   description: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  priority?: number;
+  orderType?: string;
+  openingTime?: string;
+  closingTime?: string;
+  globalDeliveryOnly?: boolean;
+}
+
+export interface SubCategoryDays {
+  sunday: boolean;
+  monday: boolean;
+  tuesday: boolean;
+  wednesday: boolean;
+  thursday: boolean;
+  friday: boolean;
+  saturday: boolean;
 }
 
 export interface SubCategory {
@@ -25,6 +42,16 @@ export interface SubCategory {
   subSubCategoryCount: number;
   totalProducts: number;
   status: 'Active' | 'Inactive';
+  description?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  priority?: number;
+  orderType?: string;
+  availableFrom?: string;
+  availableTo?: string;
+  appOnly?: boolean;
+  customLabel?: string;
+  activeDays?: SubCategoryDays;
 }
 
 export interface SubSubCategory {
@@ -38,6 +65,12 @@ export interface SubSubCategory {
   tags: string[];
   totalProducts: number;
   status: 'Active' | 'Inactive';
+  metaTitle?: string;
+  metaDescription?: string;
+  allDiscountedItems?: boolean;
+  priority?: number;
+  orderType?: string;
+  image?: string;
 }
 
 export interface BrandCategoryMapping {

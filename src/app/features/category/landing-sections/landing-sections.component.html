@@ -3,59 +3,74 @@
   @if (error) { <div class="alert alert-danger py-2" role="alert">{{ error }}</div> }
 
   <div class="workspace-grid">
-  <section class="sections-panel" aria-label="Product sections">
-    <div class="panel-heading">
-      <div>
-        <h3>Product sections</h3>
-        <p>Drag a handle or use the arrows to change the order.</p>
+    <section class="sections-panel" aria-label="Product sections">
+      <div class="panel-heading">
+        <div>
+          <h3>Product sections</h3>
+          <p>Drag a handle or use the arrows to change the order.</p>
+        </div>
+        <div class="panel-actions">
+          <span class="section-count"><iconify-icon icon="solar:layers-minimalistic-bold-duotone"
+              aria-hidden="true"></iconify-icon> {{ sections.length }} sections</span>
+          @if (isDirty) { <button type="button" class="btn discard-button" (click)="discardChanges()">Discard</button> }
+          <button type="button" class="btn btn-primary save-button" (click)="save()" [disabled]="!isDirty">
+            <iconify-icon icon="solar:diskette-bold" aria-hidden="true"></iconify-icon>
+            Save changes
+          </button>
+        </div>
       </div>
-      <div class="panel-actions">
-        <span class="section-count"><iconify-icon icon="solar:layers-minimalistic-bold-duotone" aria-hidden="true"></iconify-icon> {{ sections.length }} sections</span>
-        @if (isDirty) { <button type="button" class="btn discard-button" (click)="discardChanges()">Discard</button> }
-        <button type="button" class="btn btn-primary save-button" (click)="save()" [disabled]="!isDirty">
-          <iconify-icon icon="solar:diskette-bold" aria-hidden="true"></iconify-icon>
-          Save changes
-        </button>
-      </div>
-    </div>
 
-    <div class="column-headings" aria-hidden="true">
-      <span>Order</span><span>Product category</span><span>Section heading</span><span>Arrange</span>
-    </div>
-    <div cdkDropList [cdkDropListData]="sections" (cdkDropListDropped)="drop($event)" class="sections-list">
-      @for (section of sections; track section.id; let index = $index) {
+      <div class="column-headings" aria-hidden="true">
+        <span>Order</span><span>Product category</span><span>Section heading</span><span>Arrange</span>
+      </div>
+      <div cdkDropList [cdkDropListData]="sections" (cdkDropListDropped)="drop($event)" class="sections-list">
+        @for (section of sections; track section.id; let index = $index) {
         <div class="section-row" cdkDrag>
           <div class="order-cell">
-            <button type="button" class="drag-handle" cdkDragHandle [attr.aria-label]="'Drag ' + section.displayName + ' to reorder'" title="Drag to reorder">
+            <button type="button" class="drag-handle" cdkDragHandle
+              [attr.aria-label]="'Drag ' + section.displayName + ' to reorder'" title="Drag to reorder">
               <iconify-icon icon="solar:hamburger-menu-linear" aria-hidden="true"></iconify-icon>
             </button>
             <span class="order-number">{{ (index + 1).toString().padStart(2, '0') }}</span>
           </div>
           <label class="mobile-label" [for]="'category-' + section.id">Category</label>
-          <app-themed-select class="section-category-select" [id]="'category-' + section.id" [ariaLabel]="'Category for ' + section.displayName" [options]="categoryOptions" [(ngModel)]="section.categoryId" [name]="'category-' + section.id" />
+          <app-themed-select class="section-category-select" [id]="'category-' + section.id"
+            [ariaLabel]="'Category for ' + section.displayName" [options]="categoryOptions"
+            [(ngModel)]="section.categoryId" [name]="'category-' + section.id" />
           <label class="mobile-label" [for]="'name-' + section.id">Display name</label>
-          <input class="form-control" [id]="'name-' + section.id" [(ngModel)]="section.displayName" [name]="'name-' + section.id" maxlength="80" placeholder="Section heading">
+          <input class="form-control" [id]="'name-' + section.id" [(ngModel)]="section.displayName"
+            [name]="'name-' + section.id" maxlength="80" placeholder="Section heading">
           <div class="row-actions">
-            <button type="button" class="move-button" (click)="moveSection(index, -1)" [disabled]="index === 0" [attr.aria-label]="'Move ' + section.displayName + ' up'" title="Move up"><iconify-icon icon="solar:alt-arrow-up-linear" aria-hidden="true"></iconify-icon></button>
-            <button type="button" class="move-button" (click)="moveSection(index, 1)" [disabled]="index === sections.length - 1" [attr.aria-label]="'Move ' + section.displayName + ' down'" title="Move down"><iconify-icon icon="solar:alt-arrow-down-linear" aria-hidden="true"></iconify-icon></button>
-            <button type="button" class="remove-button" (click)="removeSection(section.id)" [attr.aria-label]="'Remove ' + section.displayName" title="Remove section">
+            <button type="button" class="move-button" (click)="moveSection(index, -1)" [disabled]="index === 0"
+              [attr.aria-label]="'Move ' + section.displayName + ' up'" title="Move up"><iconify-icon
+                icon="solar:alt-arrow-up-linear" aria-hidden="true"></iconify-icon></button>
+            <button type="button" class="move-button" (click)="moveSection(index, 1)"
+              [disabled]="index === sections.length - 1" [attr.aria-label]="'Move ' + section.displayName + ' down'"
+              title="Move down"><iconify-icon icon="solar:alt-arrow-down-linear"
+                aria-hidden="true"></iconify-icon></button>
+            <button type="button" class="remove-button" (click)="removeSection(section.id)"
+              [attr.aria-label]="'Remove ' + section.displayName" title="Remove section">
               <iconify-icon icon="solar:trash-bin-trash-linear" aria-hidden="true"></iconify-icon>
             </button>
           </div>
         </div>
-      } @empty {
+        } @empty {
         <div class="empty-state">No product sections yet. Add one below.</div>
-      }
-    </div>
-  </section>
+        }
+      </div>
+    </section>
 
-  <aside class="preview-panel" aria-label="Section outline preview">
-    <div class="preview-head">
-      <span class="preview-icon"><iconify-icon icon="solar:widget-2-bold-duotone" aria-hidden="true"></iconify-icon></span>
-      <div><h3>Homepage outline</h3><p>Headings and order update as you edit.</p></div>
-    </div>
-    <div class="preview-content">
-      @for (section of sections; track section.id; let index = $index) {
+    <aside class="preview-panel" aria-label="Section outline preview">
+      <div class="preview-head">
+        <span class="preview-icon"><iconify-icon icon="solar:widget-2-bold-duotone"
+            aria-hidden="true"></iconify-icon></span>
+        <div>
+          <h3>Homepage outline</h3>
+          <p>Headings and order update as you edit.</p>
+        </div>
+      </div>
+      <div class="preview-content">
+        @for (section of sections; track section.id; let index = $index) {
         <div class="preview-section">
           <span class="preview-index">{{ (index + 1).toString().padStart(2, '0') }}</span>
           <div class="preview-section-text">
@@ -63,9 +78,9 @@
             <span>{{ getCategoryName(section.categoryId) }}</span>
           </div>
         </div>
-      } @empty { <p class="preview-empty">Add a section to see its place here.</p> }
-    </div>
-  </aside>
+        } @empty { <p class="preview-empty">Add a section to see its place here.</p> }
+      </div>
+    </aside>
   </div>
 
   <section class="sections-panel add-panel" aria-labelledby="add-section-title">
@@ -78,11 +93,14 @@
     <div class="add-fields">
       <div>
         <label for="new-section-category">Category</label>
-        <app-themed-select class="section-category-select" id="new-section-category" ariaLabel="Category for new section" [options]="newCategoryOptions" [(ngModel)]="newCategoryId" (ngModelChange)="onNewCategoryChange()" />
+        <app-themed-select class="section-category-select" id="new-section-category"
+          ariaLabel="Category for new section" [options]="newCategoryOptions" [(ngModel)]="newCategoryId"
+          (ngModelChange)="onNewCategoryChange()" />
       </div>
       <div>
         <label for="new-section-name">Display name</label>
-        <input id="new-section-name" class="form-control" [(ngModel)]="newDisplayName" maxlength="80" placeholder="Heading shown on the landing page">
+        <input id="new-section-name" class="form-control" [(ngModel)]="newDisplayName" maxlength="80"
+          placeholder="Heading shown on the landing page">
       </div>
       <button type="button" class="btn btn-outline-primary add-button" (click)="addSection()">
         <iconify-icon icon="solar:add-circle-linear" aria-hidden="true"></iconify-icon>
@@ -90,4 +108,322 @@
       </button>
     </div>
   </section>
+
+  <!-- ========================================================
+       Home Feature Banners Section
+       ======================================================== -->
+  <section class="sections-panel banners-panel" aria-labelledby="home-banners-title">
+    <div class="panel-heading border-bottom">
+      <div class="d-flex align-items-center gap-2.5">
+        <span class="banner-heading-icon">
+          <iconify-icon icon="solar:gallery-wide-bold-duotone" aria-hidden="true"></iconify-icon>
+        </span>
+        <div>
+          <h3 id="home-banners-title">Home Feature Banners</h3>
+          <p>Manage promotional storefront app &amp; web banners, display priority, and Brand or Category links.</p>
+        </div>
+      </div>
+      <div class="panel-actions">
+        <button type="button" class="btn btn-primary save-button" (click)="openAddBannerModal(bannerModal)">
+          <iconify-icon icon="solar:add-circle-bold" aria-hidden="true"></iconify-icon>
+          Add Banner
+        </button>
+      </div>
+    </div>
+
+    <!-- Toolbar: Show entries & Search -->
+    <div class="banner-toolbar">
+      <div class="banner-entries-control">
+        <span class="fs-12 text-muted fw-medium">Show</span>
+        <div style="width: 78px;">
+          <app-themed-select ariaLabel="Banner entries per page" [options]="bannerPageSizeOptions"
+            [(ngModel)]="bannerPageSize" (ngModelChange)="onBannerPageSizeChange()" />
+        </div>
+        <span class="fs-12 text-muted fw-medium">entries</span>
+      </div>
+
+      <div class="banner-search-control">
+        <span class="fs-12 text-muted fw-medium d-none d-sm-inline">Search:</span>
+        <div class="banner-search-box">
+          <iconify-icon icon="solar:magnifer-linear" class="search-icon"></iconify-icon>
+          <input type="text" [(ngModel)]="bannerSearch" (input)="onBannerSearchChange()"
+            class="form-control form-control-sm shadow-none" placeholder="Search item...">
+          @if (bannerSearch) {
+          <button type="button" class="clear-search-btn" (click)="bannerSearch = ''; onBannerSearchChange()"
+            title="Clear search">
+            <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+          </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Banners Table -->
+    <div class="table-responsive">
+      <table class="table banner-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>APP/WEB BANNER</th>
+            <th>
+              <button type="button" class="priority-sort-hdr" (click)="toggleBannerPrioritySort()"
+                title="Sort by priority">
+                <span>PRIORITY</span>
+                <iconify-icon [icon]="bannerSortAsc ? 'solar:alt-arrow-up-linear' : 'solar:alt-arrow-down-linear'"
+                  class="fs-12"></iconify-icon>
+              </button>
+            </th>
+            <th>LINK TO</th>
+            <th class="text-center">ACTIVE/IN-ACTIVE</th>
+            <th class="text-end">ACTION</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (banner of paginatedBanners; track banner.id) {
+          <tr>
+            <td>
+              <div class="banner-preview-wrap">
+                <img [src]="banner.imageUrl" [alt]="banner.title" class="banner-thumb-img">
+              </div>
+            </td>
+            <td>
+              <span class="priority-pill">
+                <iconify-icon icon="solar:sort-vertical-linear" class="fs-12"></iconify-icon>
+                <span>{{ banner.priority }}</span>
+              </span>
+            </td>
+            <td>
+              @if (banner.linkType !== 'none' && banner.linkTarget) {
+              <div class="d-inline-flex align-items-center gap-2 flex-wrap">
+                <span class="link-type-badge" [class.badge-item]="banner.linkType === 'Item'"
+                  [class.badge-brand]="banner.linkType === 'Brand'"
+                  [class.badge-category]="banner.linkType === 'Category'">
+                  {{ banner.linkType }}
+                </span>
+                <span class="fs-12 fw-medium text-dark">{{ banner.linkTarget }}</span>
+              </div>
+              }
+            </td>
+            <td class="text-center">
+              <div class="form-check form-switch d-inline-flex justify-content-center m-0">
+                <input class="form-check-input banner-switch cursor-pointer" type="checkbox" role="switch"
+                  [checked]="banner.active" (change)="toggleBannerActive(banner)"
+                  [attr.aria-label]="'Toggle banner ' + banner.title">
+              </div>
+            </td>
+            <td class="text-end">
+              <div class="d-inline-flex align-items-center gap-1.5">
+                <button type="button" class="banner-action-btn" (click)="openEditBannerModal(banner, bannerModal)"
+                  title="Edit Banner">
+                  <iconify-icon icon="solar:pen-2-broken" class="fs-15"></iconify-icon>
+                </button>
+                <button type="button" class="banner-action-btn btn-delete" (click)="deleteBanner(banner)"
+                  title="Delete Banner">
+                  <iconify-icon icon="solar:trash-bin-minimalistic-2-broken" class="fs-15"></iconify-icon>
+                </button>
+              </div>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="5" class="text-center py-4 text-muted fs-13">
+              No feature banners found matching your search.
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Footer Pagination -->
+    <div class="banner-footer">
+      <div class="fs-12 text-muted">
+        Showing <span class="fw-semibold text-dark">{{ filteredBanners.length ? ((bannerPage - 1) * bannerPageSize) + 1
+          : 0 }}</span> to
+        <span class="fw-semibold text-dark">{{ bannerEndIndex }}</span> of
+        <span class="fw-semibold text-dark">{{ filteredBanners.length }}</span> entries
+      </div>
+      @if (filteredBanners.length > bannerPageSize) {
+      <ngb-pagination [(page)]="bannerPage" [pageSize]="bannerPageSize" [collectionSize]="filteredBanners.length"
+        [maxSize]="3" [rotate]="true" class="pagination-sm mb-0">
+      </ngb-pagination>
+      }
+    </div>
+  </section>
 </div>
+
+<!-- ========================================================
+     Modal: Add / Edit Home Feature Banner
+     ======================================================== -->
+<ng-template #bannerModal let-modal>
+  <div class="modal-header border-bottom py-2.5 px-3.5 bg-white d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-2">
+      <iconify-icon icon="solar:gallery-wide-bold-duotone" class="text-primary fs-18"></iconify-icon>
+      <h5 class="modal-title fw-bold text-dark mb-0 fs-15">
+        {{ bannerModalMode === 'add' ? 'Add Home Feature Banner' : 'Edit Home Feature Banner' }}
+      </h5>
+    </div>
+    <button type="button" class="btn-close cursor-pointer" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+
+  <div class="modal-body p-3 banner-split-modal-body">
+    <div class="row g-3 align-items-start">
+      <!-- Left Card: Configurations -->
+      <div class="col-lg-8 col-12">
+        <div class="banner-config-card">
+          <div class="banner-config-card-header">
+            <iconify-icon icon="solar:settings-bold-duotone" class="fs-17"></iconify-icon>
+            <span>Configurations</span>
+          </div>
+
+          <div class="p-3">
+            <div class="row g-3">
+              <!-- Priority -->
+              <div class="col-md-6 col-12">
+                <label class="banner-field-cap">Priority</label>
+                <div class="input-group banner-modal-group">
+                  <span class="input-group-text bg-white text-dark fw-bold border-end-0"
+                    style="border-color: #cbd5e1;">#</span>
+                  <input type="number" min="1" [(ngModel)]="bannerForm.priority" class="form-control border-start-0"
+                    placeholder="1">
+                </div>
+              </div>
+
+              <!-- Link With Item (Optional) -->
+              <div class="col-md-6 col-12">
+                <label class="banner-field-cap">LINK WITH ITEM (OPTIONAL)</label>
+                <app-themed-select ariaLabel="Link with item" [options]="bannerLinkItemOptions"
+                  [(ngModel)]="bannerForm.linkItem" />
+              </div>
+
+              <!-- Link With Brand (Optional) -->
+              <div class="col-md-6 col-12">
+                <label class="banner-field-cap">LINK WITH BRAND (OPTIONAL)</label>
+                <app-themed-select ariaLabel="Link with brand" [options]="bannerLinkBrandOptions"
+                  [(ngModel)]="bannerForm.linkBrand" />
+              </div>
+
+              <!-- Link With Category (Optional) (For Website Only) -->
+              <div class="col-md-6 col-12">
+                <label class="banner-field-cap">LINK WITH CATEGORY (OPTIONAL) (FOR WEBSITE ONLY)</label>
+                <app-themed-select ariaLabel="Link with category" [options]="bannerLinkCategoryOptions"
+                  [(ngModel)]="bannerForm.linkCategory" />
+              </div>
+
+              <!-- Branches -->
+              <div class="col-md-6 col-12">
+                <label class="banner-field-cap">BRANCHES</label>
+                <app-themed-select ariaLabel="Select branches" [options]="bannerBranchOptions"
+                  [(ngModel)]="bannerForm.branches" />
+              </div>
+
+              <!-- Search City -->
+              <div class="col-md-6 col-12">
+                <label class="banner-field-cap">SEARCH CITY</label>
+                <app-themed-select ariaLabel="Search city" [options]="bannerCityOptions"
+                  [(ngModel)]="bannerForm.city" />
+              </div>
+
+              <!-- Languages -->
+              <div class="col-md-6 col-12">
+                <label class="banner-field-cap">LANGUAGES</label>
+                <app-themed-select ariaLabel="Select languages" [options]="bannerLanguageOptions"
+                  [(ngModel)]="bannerForm.language" />
+              </div>
+
+              <!-- Status Toggle -->
+              <div class="col-md-6 col-12">
+                <label class="banner-field-cap">ACTIVE / IN-ACTIVE</label>
+                <div class="banner-toggle-box">
+                  <span class="fs-12 fw-semibold text-dark">{{ bannerForm.active ? 'Active' : 'Inactive' }}</span>
+                  <div class="form-check form-switch mb-0">
+                    <input class="form-check-input banner-switch cursor-pointer" type="checkbox" role="switch"
+                      id="bannerActiveSwitch" [(ngModel)]="bannerForm.active">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Card: Media Configuration -->
+      <div class="col-lg-4 col-12">
+        <div class="banner-config-card">
+          <div class="banner-config-card-header">
+            <iconify-icon icon="solar:diskette-bold-duotone" class="fs-17"></iconify-icon>
+            <span>Media Configuration</span>
+          </div>
+
+          <div class="p-3">
+            <div class="banner-media-box">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <label class="fs-12 fw-bold text-primary mb-0 d-inline-flex align-items-center gap-1.5">
+                  <iconify-icon icon="solar:smartphone-2-linear" class="fs-15"></iconify-icon>
+                  <span>App/Web Banner Image* <span class="text-danger">(Required)</span></span>
+                </label>
+              </div>
+
+              <div class="input-group banner-modal-group">
+                <label class="btn choose-file-btn d-inline-flex align-items-center mb-0 cursor-pointer">
+                  <span>Choose File</span>
+                  <input type="file" accept="image/*" class="d-none" (change)="onBannerFileSelected($event)">
+                </label>
+                <input type="text" class="form-control bg-white" [value]="selectedBannerFileName || 'No file chosen'"
+                  readonly>
+              </div>
+
+              <small class="text-danger fs-11 d-flex align-items-start gap-1.5 mt-2 lh-sm">
+                <iconify-icon icon="solar:info-circle-linear" class="fs-14 flex-shrink-0 mt-0.5"></iconify-icon>
+                <span>Recommended size should be less than and equal to 300 KB.</span>
+              </small>
+
+              @if (bannerImageWarning) {
+              <small class="text-warning-emphasis fs-11 d-block mt-1.5 fw-medium">{{ bannerImageWarning }}</small>
+              }
+
+              <div class="mt-2.5 d-flex justify-content-end">
+                <button type="button" class="btn btn-xs gallery-select-btn px-2.5 py-1 fs-11"
+                  (click)="showBannerGallery = !showBannerGallery">
+                  Select From Gallery
+                </button>
+              </div>
+
+              @if (showBannerGallery) {
+              <div class="banner-gallery-grid mt-2">
+                @for (g of bannerGalleryOptions; track g.url) {
+                <button type="button" class="banner-gallery-thumb" [class.selected]="bannerForm.imageUrl === g.url"
+                  (click)="selectBannerGalleryImage(g.url, g.label)">
+                  <img [src]="g.url" [alt]="g.label">
+                  <small class="d-block text-truncate fs-10 text-muted mt-1">{{ g.label }}</small>
+                </button>
+                }
+              </div>
+              }
+
+              @if (bannerForm.imageUrl) {
+              <div class="mt-2.5 p-2 border rounded-2 bg-white">
+                <img [src]="bannerForm.imageUrl" alt="Banner preview" class="banner-modal-preview mb-1.5">
+                <input type="text" class="form-control form-control-sm fs-11"
+                  style="height: 30px; border-color: #cbd5e1;" [(ngModel)]="bannerForm.imageUrl"
+                  placeholder="Or paste banner image URL">
+              </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer border-top py-2.5 px-3.5 bg-light d-flex justify-content-end gap-2">
+    <button type="button" class="btn btn-sm btn-outline-secondary fs-12 cursor-pointer px-3" (click)="modal.dismiss()">
+      Close
+    </button>
+    <button type="button"
+      class="btn btn-sm btn-primary fs-12 cursor-pointer px-3 d-inline-flex align-items-center gap-1.5"
+      style="background: #0351bd; border-color: #0351bd;" (click)="saveBanner(modal)">
+      <iconify-icon icon="solar:diskette-bold" class="fs-15"></iconify-icon>
+      <span>{{ bannerModalMode === 'add' ? 'Save Banner' : 'Save Changes' }}</span>
+    </button>
+  </div>
+</ng-template>

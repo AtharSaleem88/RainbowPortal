@@ -3,7 +3,7 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA, OnInit, ElementRef, ViewChild, injec
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import type { ChartOptions } from '@common/apexchart.model';
-import { NgbDropdownModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDropdownModule, NgbModal, NgbModalModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgApexchartsModule } from 'ng-apexcharts';
 import { Branch, RAINBOW_BRANCHES } from './data';
 import { MASTER_CATEGORIES } from '../category/data';
@@ -12,6 +12,11 @@ import { AuthenticationService } from '@core/services/auth.service';
 import { WorkflowConfigService } from '@core/services/workflow-config.service';
 import { OrdersWorkflowService } from '@core/services/orders-workflow.service';
 import { StoreCapacity } from '@core/models/workflow.model';
+import { OrderTrendsComponent } from './components/order-trends/order-trends.component';
+import { AbandonedTrendingInsightsComponent } from './components/abandoned-trending-insights/abandoned-trending-insights.component';
+import { DeliveryModesComponent } from './components/delivery-modes/delivery-modes.component';
+import { NewCustomerChartComponent } from './components/new-customer-chart/new-customer-chart.component';
+import { OrderDetailsModalComponent } from './components/order-details-modal/order-details-modal.component';
 
 @Component({
   selector: 'app-dashboard',
@@ -23,7 +28,12 @@ import { StoreCapacity } from '@core/models/workflow.model';
     RouterModule,
     NgApexchartsModule,
     NgbDropdownModule,
+    NgbModalModule,
     NgbTooltipModule,
+    OrderTrendsComponent,
+    AbandonedTrendingInsightsComponent,
+    DeliveryModesComponent,
+    NewCustomerChartComponent,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './dashboard.component.html',
@@ -70,7 +80,7 @@ import { StoreCapacity } from '@core/models/workflow.model';
     .dashboard-range-field { order: 3; }
     .dashboard-periods { min-height: 46px; padding: 4px !important; background: #f3f5f9 !important; border: 0 !important; border-radius: 10px !important; }
     .dashboard-periods .period-pill { min-height: 38px; padding: 7px 11px; background: transparent; color: #62718a; }
-    .dashboard-periods .period-pill.active { background: #fff; color: #2e3192; box-shadow: 0 1px 5px rgba(30, 40, 90, .12); }
+    .dashboard-periods .period-pill.active { background: #fff; color: #0351bd; box-shadow: 0 1px 5px rgba(30, 40, 90, .12); }
     .dashboard-controls .date-range-capsule { height: 46px !important; border-color: #dfe4ed !important; border-radius: 10px !important; }
     .dashboard-refresh-top {
       order: 4;
@@ -86,9 +96,9 @@ import { StoreCapacity } from '@core/models/workflow.model';
       border: 1px solid #dfe4ed;
       border-radius: 10px;
       background: #fff;
-      color: #2e3192;
+      color: #0351bd;
     }
-    .dashboard-refresh-top:hover { border-color: #2e3192; background: #f7f7fc; color: #2e3192; }
+    .dashboard-refresh-top:hover { border-color: #0351bd; background: #f7f7fc; color: #0351bd; }
 
     .dashboard-filter-bar { min-width: 0; }
 
@@ -160,7 +170,7 @@ import { StoreCapacity } from '@core/models/workflow.model';
       }
 
       &:focus-within {
-        border-color: #2e3192;
+        border-color: #0351bd;
         box-shadow: 0 0 0 3px rgba(46, 49, 146, 0.1);
         background: #ffffff;
       }
@@ -213,15 +223,15 @@ import { StoreCapacity } from '@core/models/workflow.model';
 
     .refresh-btn {
       border: 1px solid #cbd5e1;
-      color: #2e3192;
+      color: #0351bd;
       background: #ffffff;
       font-weight: 600;
       transition: all 0.2s ease;
 
       &:hover {
         background: #eef2ff;
-        border-color: #2e3192;
-        color: #2e3192;
+        border-color: #0351bd;
+        color: #0351bd;
       }
     }
 
@@ -254,7 +264,7 @@ import { StoreCapacity } from '@core/models/workflow.model';
 
       &:focus, &.show {
         background: #ffffff;
-        border-color: #2e3192;
+        border-color: #0351bd;
         box-shadow: 0 0 0 3px rgba(46, 49, 146, 0.1);
       }
 
@@ -285,7 +295,7 @@ import { StoreCapacity } from '@core/models/workflow.model';
 
         &.active-branch {
           background: rgba(46, 49, 146, 0.08);
-          color: #2e3192;
+          color: #0351bd;
           font-weight: 600;
         }
       }
@@ -314,6 +324,10 @@ import { StoreCapacity } from '@core/models/workflow.model';
     }
 
     .dashboard-overview-grid .kpi-card { min-height: 140px; }
+
+    .dashboard-order-summary-grid .kpi-value h2 {
+      font-size: clamp(18px, 1.45vw, 24px) !important;
+    }
 
     .kpi-heading {
       gap: 12px;
@@ -374,13 +388,13 @@ import { StoreCapacity } from '@core/models/workflow.model';
       cursor: pointer;
 
       &.active {
-        background: #2e3192;
+        background: #0351bd;
         color: #ffffff;
-        border-color: #2e3192;
+        border-color: #0351bd;
       }
 
       &:hover:not(.active) {
-        color: #2e3192;
+        color: #0351bd;
         background: #f8fafc;
       }
     }
@@ -429,6 +443,7 @@ export class DashboardComponent implements OnInit {
   currentUser = this.authService.user;
   workflowConfigService = inject(WorkflowConfigService);
   ordersWorkflowService = inject(OrdersWorkflowService);
+  modalService = inject(NgbModal);
 
   priorityStats = {
     urgentOrders: 18,
@@ -477,6 +492,17 @@ export class DashboardComponent implements OnInit {
     activeRiders: 46
   };
 
+  // Order & Sales Summary (Today & Last 30 Days)
+  orderSummaryStats = {
+    todayOrders: 248,
+    todaySales: 842500,
+    last30DaysOrders: 7316,
+    last30DaysSales: 24853750,
+    last30DaysAvgOrder: 3397.18,
+    last30DaysNewOrderPercent: 25.8,
+    last30DaysRepeatOrderPercent: 74.2
+  };
+
   // Operational Exceptions & Customer Health
   exceptionStats = {
     newCustomers: 68,
@@ -506,12 +532,12 @@ export class DashboardComponent implements OnInit {
   // Channel & Payment Breakdowns
   deviceStats = [
     { name: 'Android App', percentage: 70.4, count: 175, color: '#25aae1', icon: 'solar:smartphone-bold' },
-    { name: 'iOS App', percentage: 18.2, count: 45, color: '#2e3192', icon: 'solar:iphone-bold' },
+    { name: 'iOS App', percentage: 18.2, count: 45, color: '#0351bd', icon: 'solar:iphone-bold' },
     { name: 'Web Portal', percentage: 11.4, count: 28, color: '#64748b', icon: 'solar:laptop-minimalistic-bold' }
   ];
 
   paymentStats = [
-    { name: 'Cash on Delivery (COD)', percentage: 57.4, amount: 483595, color: '#2e3192', badge: 'Standard' },
+    { name: 'Cash on Delivery (COD)', percentage: 57.4, amount: 483595, color: '#0351bd', badge: 'Standard' },
     { name: 'Card on Delivery', percentage: 28.2, amount: 237585, color: '#25aae1', badge: 'POS Rider' },
     { name: 'Online Paid (Card / JazzCash)', percentage: 14.4, amount: 121320, color: '#10b981', badge: 'Pre-Paid' }
   ];
@@ -537,6 +563,7 @@ export class DashboardComponent implements OnInit {
   recentOrders: RainbowOrder[] = RAINBOW_ORDERS.slice(0, 6);
 
   isRefreshing = false;
+  refreshCounter = 0;
 
   @ViewChild('startDateInput') startDateInputRef?: ElementRef<HTMLInputElement>;
   @ViewChild('endDateInput') endDateInputRef?: ElementRef<HTMLInputElement>;
@@ -570,6 +597,15 @@ export class DashboardComponent implements OnInit {
 
   isRowExpanded(id: string | number): boolean {
     return this.expandedRowIds.has(id);
+  }
+
+  openOrderDetails(order: RainbowOrder): void {
+    const modalRef = this.modalService.open(OrderDetailsModalComponent, {
+      size: 'xl',
+      centered: true,
+      scrollable: true,
+    });
+    modalRef.componentInstance.order = order;
   }
 
   // ApexCharts
@@ -705,6 +741,24 @@ export class DashboardComponent implements OnInit {
     this.kpiStats.avgOrderValue = isSingleBranch ? 3210 : 3397;
     this.kpiStats.activeRiders = isSingleBranch ? 8 : 46;
 
+    // Order & Sales Summary (Today & Last 30 Days)
+    const todayOrders = Math.round(248 * branchMultiplier);
+    const todaySales = Math.round(842500 * branchMultiplier);
+    const last30DaysOrders = Math.round(248 * branchMultiplier * 29.5);
+    const last30DaysSales = Math.round(842500 * branchMultiplier * 29.5);
+    const last30DaysAvgOrder = last30DaysOrders > 0 ? +(last30DaysSales / last30DaysOrders).toFixed(2) : 0;
+    const repeatPercent = isSingleBranch ? 71.4 : 74.2;
+    const newPercent = +(100 - repeatPercent).toFixed(2);
+    this.orderSummaryStats = {
+      todayOrders,
+      todaySales,
+      last30DaysOrders,
+      last30DaysSales,
+      last30DaysAvgOrder,
+      last30DaysNewOrderPercent: newPercent,
+      last30DaysRepeatOrderPercent: repeatPercent
+    };
+
     // Exception Stats
     this.exceptionStats.newCustomers = Math.round(68 * branchMultiplier * (dateMultiplier > 1 ? dateMultiplier * 0.8 : dateMultiplier));
     this.exceptionStats.rejectedOrders = Math.round(24 * branchMultiplier * dateMultiplier);
@@ -814,7 +868,7 @@ export class DashboardComponent implements OnInit {
           stops: [0, 95, 100]
         }
       },
-      colors: ['#2e3192', '#25aae1'],
+      colors: ['#0351bd', '#25aae1'],
       xaxis: {
         categories: categories,
         labels: { style: { colors: '#64748b', fontSize: '11px' } },
@@ -823,7 +877,7 @@ export class DashboardComponent implements OnInit {
       },
       yaxis: [
         {
-          title: { text: 'Revenue (PKR)', style: { color: '#2e3192', fontSize: '11px', fontWeight: 600 } },
+          title: { text: 'Revenue (PKR)', style: { color: '#0351bd', fontSize: '11px', fontWeight: 600 } },
           labels: {
             formatter: (val: number) => 'Rs ' + (val >= 1000000 ? (val / 1000000).toFixed(1) + 'M' : (val / 1000).toFixed(0) + 'k'),
             style: { colors: '#64748b', fontSize: '11px' }
@@ -852,7 +906,7 @@ export class DashboardComponent implements OnInit {
           },
           yaxis: [
             {
-              title: { text: 'Revenue (PKR)', offsetX: 18, style: { color: '#2e3192', fontSize: '8px', fontWeight: 600 } },
+              title: { text: 'Revenue (PKR)', offsetX: 18, style: { color: '#0351bd', fontSize: '8px', fontWeight: 600 } },
               labels: {
                 formatter: (val: number) => 'Rs ' + (val >= 1000000 ? (val / 1000000).toFixed(1) + 'M' : (val / 1000).toFixed(0) + 'k'),
                 minWidth: 24,
@@ -901,7 +955,7 @@ export class DashboardComponent implements OnInit {
         fontFamily: 'Poppins, sans-serif'
       },
       dataLabels: { enabled: false },
-      colors: ['#2e3192'],
+      colors: ['#0351bd'],
       plotOptions: {
         heatmap: {
           shadeIntensity: 0.65,
@@ -911,7 +965,7 @@ export class DashboardComponent implements OnInit {
               { from: 0, to: 20, color: '#e0f2fe', name: 'Low (0-20)' },
               { from: 21, to: 50, color: '#7dd3fc', name: 'Moderate (21-50)' },
               { from: 51, to: 75, color: '#25aae1', name: 'Busy (51-75)' },
-              { from: 76, to: 100, color: '#2e3192', name: 'Peak Rush (76+)' }
+              { from: 76, to: 100, color: '#0351bd', name: 'Peak Rush (76+)' }
             ]
           }
         }
@@ -939,7 +993,7 @@ export class DashboardComponent implements OnInit {
         toolbar: { show: false }
       },
       labels: ['Android App', 'iOS App', 'Web Browser'],
-      colors: ['#25aae1', '#2e3192', '#94a3b8'],
+      colors: ['#25aae1', '#0351bd', '#94a3b8'],
       legend: { show: false },
       dataLabels: { enabled: false },
       plotOptions: {
@@ -975,7 +1029,7 @@ export class DashboardComponent implements OnInit {
         toolbar: { show: false }
       },
       labels: ['Cash on Delivery', 'Card on Delivery', 'Online Pre-Paid'],
-      colors: ['#2e3192', '#25aae1', '#10b981'],
+      colors: ['#0351bd', '#25aae1', '#10b981'],
       legend: { show: false },
       dataLabels: { enabled: false },
       plotOptions: {
@@ -988,7 +1042,7 @@ export class DashboardComponent implements OnInit {
                 show: true,
                 label: 'COD Share',
                 formatter: () => '57.4%',
-                color: '#2e3192',
+                color: '#0351bd',
                 fontSize: '14px',
                 fontWeight: 700
               }
@@ -1004,6 +1058,7 @@ export class DashboardComponent implements OnInit {
 
   refreshStats(): void {
     this.isRefreshing = true;
+    this.refreshCounter++;
     this.updateStats();
     this.initAllCharts();
     setTimeout(() => {

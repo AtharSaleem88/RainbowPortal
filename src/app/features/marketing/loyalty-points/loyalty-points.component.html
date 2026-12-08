@@ -25,11 +25,12 @@
      Operational Feedback Toast Alert
      ======================================================== -->
 @if (actionFeedback) {
-  <div class="alert alert-dismissible fade show d-flex align-items-center gap-2 py-2 px-3 mb-3 border fs-12 shadow-sm alert-success border-success-subtle bg-success-subtle text-success">
-    <iconify-icon icon="solar:check-circle-bold" class="fs-16 flex-shrink-0"></iconify-icon>
-    <div class="flex-grow-1 fw-medium">{{ actionFeedback }}</div>
-    <button type="button" class="btn-close p-2 fs-10" (click)="actionFeedback = null"></button>
-  </div>
+<div
+  class="alert alert-dismissible fade show d-flex align-items-center gap-2 py-2 px-3 mb-3 border fs-12 shadow-sm alert-success border-success-subtle bg-success-subtle text-success">
+  <iconify-icon icon="solar:check-circle-bold" class="fs-16 flex-shrink-0"></iconify-icon>
+  <div class="flex-grow-1 fw-medium">{{ actionFeedback }}</div>
+  <button type="button" class="btn-close p-2 fs-10" (click)="actionFeedback = null"></button>
+</div>
 }
 
 <!-- ========================================================
@@ -59,7 +60,8 @@
           <iconify-icon icon="solar:cart-check-bold-duotone"></iconify-icon>
         </div>
       </div>
-      <div class="fs-22 fw-bold text-dark font-jost mb-0">890,400 <span class="fs-13 text-muted fw-normal">pts</span></div>
+      <div class="fs-22 fw-bold text-dark font-jost mb-0">890,400 <span class="fs-13 text-muted fw-normal">pts</span>
+      </div>
       <small class="text-muted fs-11">Rs. 890,400 checkout discount</small>
     </div>
   </div>
@@ -73,7 +75,8 @@
           <iconify-icon icon="solar:wallet-money-bold-duotone"></iconify-icon>
         </div>
       </div>
-      <div class="fs-22 fw-bold text-dark font-jost mb-0">594,800 <span class="fs-13 text-muted fw-normal">pts</span></div>
+      <div class="fs-22 fw-bold text-dark font-jost mb-0">594,800 <span class="fs-13 text-muted fw-normal">pts</span>
+      </div>
       <small class="text-muted fs-11">Available across app accounts</small>
     </div>
   </div>
@@ -102,7 +105,8 @@
     <div class="cat-main-card">
       <div class="p-3 border-bottom bg-white d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center gap-2">
-          <div class="cat-metric-icon bg-primary-subtle text-primary" style="width: 34px; height: 34px; font-size: 17px;">
+          <div class="cat-metric-icon bg-primary-subtle text-primary"
+            style="width: 34px; height: 34px; font-size: 17px;">
             <iconify-icon icon="solar:settings-bold"></iconify-icon>
           </div>
           <div>
@@ -121,7 +125,8 @@
             </label>
             <div class="input-group input-group-sm">
               <span class="input-group-text bg-light fs-11">Spend Rs.</span>
-              <input type="number" class="form-control form-control-sleek fw-bold" [(ngModel)]="config.earnPointsPerSpend" min="10">
+              <input type="number" class="form-control form-control-sleek fw-bold"
+                [(ngModel)]="config.earnPointsPerSpend" min="10">
               <span class="input-group-text bg-light fs-11">= 1 Point</span>
             </div>
             <div class="text-muted fs-10 mt-1">1 point rewarded per Rs. {{ config.earnPointsPerSpend }} spent.</div>
@@ -134,7 +139,8 @@
             </label>
             <div class="input-group input-group-sm">
               <span class="input-group-text bg-light fs-11">1 Point =</span>
-              <input type="number" class="form-control form-control-sleek fw-bold text-success" [(ngModel)]="config.redeemValueInPkr" step="0.1" min="0.1">
+              <input type="number" class="form-control form-control-sleek fw-bold text-success"
+                [(ngModel)]="config.redeemValueInPkr" step="0.1" min="0.1">
               <span class="input-group-text bg-light fs-11">PKR</span>
             </div>
             <div class="text-muted fs-10 mt-1">Discount value per point at checkout.</div>
@@ -148,7 +154,8 @@
               Minimum Points to Redeem <span class="text-danger">*</span>
             </label>
             <div class="input-group input-group-sm">
-              <input type="number" class="form-control form-control-sleek" [(ngModel)]="config.minPointsToRedeem" min="1">
+              <input type="number" class="form-control form-control-sleek" [(ngModel)]="config.minPointsToRedeem"
+                min="1">
               <span class="input-group-text bg-light fs-11">Points</span>
             </div>
             <div class="text-muted fs-10 mt-1">Minimum threshold required to apply points.</div>
@@ -160,10 +167,12 @@
               Max Bill Coverage per Order
             </label>
             <div class="input-group input-group-sm">
-              <input type="number" class="form-control form-control-sleek" [(ngModel)]="config.maxOrderRedemptionPercentage" min="10" max="100">
+              <input type="number" class="form-control form-control-sleek"
+                [(ngModel)]="config.maxOrderRedemptionPercentage" min="10" max="100">
               <span class="input-group-text bg-light fs-11">% of Total Bill</span>
             </div>
-            <div class="text-muted fs-10 mt-1">Caps point deduction to {{ config.maxOrderRedemptionPercentage }}% of order total.</div>
+            <div class="text-muted fs-10 mt-1">Caps point deduction to {{ config.maxOrderRedemptionPercentage }}% of
+              order total.</div>
           </div>
         </div>
 
@@ -190,15 +199,16 @@
           <div class="col-md-6">
             <label class="form-label fw-semibold fs-12 text-dark mb-1">Points Validity Period</label>
             <div class="input-group input-group-sm">
-              <input type="number" class="form-control form-control-sleek" [(ngModel)]="config.pointsValidityMonths" min="1">
+              <input type="number" class="form-control form-control-sleek" [(ngModel)]="config.pointsValidityMonths"
+                min="1">
               <span class="input-group-text bg-light fs-11">Months</span>
             </div>
           </div>
           <div class="col-md-6">
             <button type="button" class="btn btn-sm btn-primary w-100 py-1.5 fw-semibold shadow-sm"
-                    style="background: #2e3192; border-color: #2e3192;"
-                    (click)="saveRules()">
-              <iconify-icon icon="solar:check-circle-bold" class="align-middle me-1 fs-15"></iconify-icon> Save Loyalty Rules
+              style="background: #0351bd; border-color: #0351bd;" (click)="saveRules()">
+              <iconify-icon icon="solar:check-circle-bold" class="align-middle me-1 fs-15"></iconify-icon> Save Loyalty
+              Rules
             </button>
           </div>
         </div>
@@ -223,7 +233,8 @@
           <label class="form-label fs-11 text-muted mb-1">Customer Cart Total (PKR)</label>
           <div class="input-group input-group-sm">
             <span class="input-group-text bg-white fw-semibold fs-11">Rs.</span>
-            <input type="number" class="form-control form-control-sleek bg-white fw-bold" [(ngModel)]="simCartTotal" min="100" step="500">
+            <input type="number" class="form-control form-control-sleek bg-white fw-bold" [(ngModel)]="simCartTotal"
+              min="100" step="500">
           </div>
         </div>
 
@@ -231,8 +242,10 @@
         <div class="mb-3">
           <label class="form-label fs-11 text-muted mb-1">Customer Available Points Balance</label>
           <div class="input-group input-group-sm">
-            <input type="number" class="form-control form-control-sleek bg-white fw-bold text-warning-emphasis" [(ngModel)]="simCustomerPoints" min="0" step="100">
-            <span class="input-group-text bg-white fs-11">pts (= Rs. {{ (simCustomerPoints * config.redeemValueInPkr) | number }})</span>
+            <input type="number" class="form-control form-control-sleek bg-white fw-bold text-warning-emphasis"
+              [(ngModel)]="simCustomerPoints" min="0" step="100">
+            <span class="input-group-text bg-white fs-11">pts (= Rs. {{ (simCustomerPoints * config.redeemValueInPkr) |
+              number }})</span>
           </div>
         </div>
 
@@ -240,16 +253,19 @@
         <div class="mb-3">
           <div class="d-flex justify-content-between align-items-center fs-11 mb-1.5">
             <span class="fw-semibold text-dark">Slide to Adjust Points to Redeem:</span>
-            <span class="badge rounded-pill px-2.5 py-1 text-white font-jost fs-12 fw-bold" style="background-color: #2e3192;">
+            <span class="badge rounded-pill px-2.5 py-1 text-white font-jost fs-12 fw-bold"
+              style="background-color: #0351bd;">
               {{ simPointsToRedeem }} Points
             </span>
           </div>
           <div class="range-slider-wrapper">
-            <input type="range" class="custom-prominent-range" [(ngModel)]="simPointsToRedeem" [min]="0" [max]="maxRedeemablePoints" step="50">
+            <input type="range" class="custom-prominent-range" [(ngModel)]="simPointsToRedeem" [min]="0"
+              [max]="maxRedeemablePoints" step="50">
           </div>
           <div class="d-flex justify-content-between text-muted fs-10 mt-1">
             <span>0 pts</span>
-            <span>Max Capped: <strong>{{ maxRedeemablePoints }} pts</strong> ({{ config.maxOrderRedemptionPercentage }}% of bill)</span>
+            <span>Max Capped: <strong>{{ maxRedeemablePoints }} pts</strong> ({{ config.maxOrderRedemptionPercentage }}%
+              of bill)</span>
           </div>
         </div>
 
@@ -269,7 +285,8 @@
           <hr class="my-1.5 border-light">
           <div class="d-flex align-items-center justify-content-between mb-2">
             <span class="fw-bold text-dark fs-12">Customer Final Payable:</span>
-            <h5 class="fw-bold text-primary font-jost mb-0" style="color: #2e3192 !important;">Rs. {{ simFinalPayable | number:'1.2-2' }}</h5>
+            <h5 class="fw-bold text-primary font-jost mb-0" style="color: #0351bd !important;">Rs. {{ simFinalPayable |
+              number:'1.2-2' }}</h5>
           </div>
           <div class="p-1.5 bg-success-subtle rounded text-center fs-11 text-success fw-medium">
             <iconify-icon icon="solar:stars-minimalistic-bold" class="align-middle me-1"></iconify-icon>
@@ -312,7 +329,8 @@
           <td><span class="badge bg-success-subtle text-success fw-bold fs-10">{{ bm.multiplier }}x Points</span></td>
           <td class="text-center">
             <div class="form-check form-switch d-inline-block mb-0">
-              <input class="form-check-input cursor-pointer" type="checkbox" [checked]="bm.isActive" (change)="toggleBranchMultiplier(bm)">
+              <input class="form-check-input cursor-pointer" type="checkbox" [checked]="bm.isActive"
+                (change)="toggleBranchMultiplier(bm)">
             </div>
           </td>
         </tr>
@@ -343,12 +361,11 @@
         <div class="search-box-wrapper">
           <iconify-icon icon="solar:magnifer-linear" class="search-icon"></iconify-icon>
           <input type="text" [(ngModel)]="searchTerm" (input)="onSearchChange()"
-                 class="form-control search-input shadow-none"
-                 placeholder="Search customer name, email...">
+            class="form-control search-input shadow-none" placeholder="Search customer name, email...">
           @if (searchTerm) {
-            <button class="clear-search-btn" type="button" (click)="clearSearch()" title="Clear search">
-              <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
-            </button>
+          <button class="clear-search-btn" type="button" (click)="clearSearch()" title="Clear search">
+            <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+          </button>
           }
         </div>
       </div>
@@ -379,11 +396,12 @@
         Found <strong>{{ filteredCustomers.length }}</strong> customers
       </span>
       @if (searchTerm || selectedBranch !== 'all') {
-        <button type="button" class="btn btn-sm btn-link text-decoration-none p-0 fs-11 text-danger d-inline-flex align-items-center gap-1"
-                (click)="resetFilters()">
-          <iconify-icon icon="solar:trash-bin-minimalistic-linear"></iconify-icon>
-          <span>Reset</span>
-        </button>
+      <button type="button"
+        class="btn btn-sm btn-link text-decoration-none p-0 fs-11 text-danger d-inline-flex align-items-center gap-1"
+        (click)="resetFilters()">
+        <iconify-icon icon="solar:trash-bin-minimalistic-linear"></iconify-icon>
+        <span>Reset</span>
+      </button>
       }
     </div>
   </div>
@@ -404,132 +422,141 @@
       </thead>
       <tbody>
         @for(cust of paginatedCustomers; track cust.customerId) {
-          <tr>
-            <!-- 0. Mobile expand/collapse control -->
-            <td class="dtr-control-col d-lg-none text-center">
-              <button type="button" 
-                      class="dtr-control-btn border-0 bg-transparent p-0" 
-                      (click)="toggleCustExpand(cust.customerId)" 
-                      [attr.aria-expanded]="isCustExpanded(cust.customerId)"
-                      [title]="isCustExpanded(cust.customerId) ? 'Collapse details' : 'Expand details'">
-                <iconify-icon [icon]="isCustExpanded(cust.customerId) ? 'solar:minus-circle-bold' : 'solar:add-circle-bold'" 
-                              [class.text-danger]="isCustExpanded(cust.customerId)" 
-                              [class.text-primary]="!isCustExpanded(cust.customerId)" 
-                              class="fs-18"></iconify-icon>
+        <tr>
+          <!-- 0. Mobile expand/collapse control -->
+          <td class="dtr-control-col d-lg-none text-center">
+            <button type="button" class="dtr-control-btn border-0 bg-transparent p-0"
+              (click)="toggleCustExpand(cust.customerId)" [attr.aria-expanded]="isCustExpanded(cust.customerId)"
+              [title]="isCustExpanded(cust.customerId) ? 'Collapse details' : 'Expand details'">
+              <iconify-icon
+                [icon]="isCustExpanded(cust.customerId) ? 'solar:minus-circle-bold' : 'solar:add-circle-bold'"
+                [class.text-danger]="isCustExpanded(cust.customerId)"
+                [class.text-primary]="!isCustExpanded(cust.customerId)" class="fs-18"></iconify-icon>
+            </button>
+          </td>
+
+          <!-- Customer (Name and Email only) -->
+          <td>
+            <div class="fw-bold text-dark fs-13">{{ cust.customerName }}</div>
+            <div class="text-muted fs-11">{{ cust.email }}</div>
+          </td>
+
+          <!-- Branch -->
+          <td class="d-none d-lg-table-cell">
+            <div class="fs-12 fw-medium text-dark">{{ cust.preferredBranch }}</div>
+          </td>
+
+          <!-- Current Points Balance -->
+          <td class="d-none d-lg-table-cell">
+            <span class="badge rounded-pill fw-bold px-2.5 py-1 fs-12 border"
+              style="background-color: #ede7f6; color: #5e35b1; border-color: #d1c4e9 !important;">
+              <iconify-icon icon="solar:stars-minimalistic-bold" class="align-middle me-1"></iconify-icon>
+              {{ cust.currentPoints | number }} pts
+            </span>
+          </td>
+
+          <!-- Equivalent PKR Value -->
+          <td class="d-none d-lg-table-cell">
+            <strong class="text-success fs-13 font-jost">Rs {{ cust.pointsValueInPkr | number:'1.2-2' }}</strong>
+          </td>
+
+          <!-- Lifetime Activity -->
+          <td class="d-none d-lg-table-cell">
+            <div class="fs-11 text-muted">
+              Earned: <strong class="text-dark">+{{ cust.totalPointsEarned | number }}</strong>
+            </div>
+            <div class="fs-11 text-muted">
+              Redeemed: <span class="text-danger">-{{ cust.totalPointsRedeemed | number }}</span>
+            </div>
+          </td>
+
+          <!-- Actions -->
+          <td class="d-none d-lg-table-cell text-end">
+            <div class="d-flex gap-1 justify-content-end">
+              <button type="button" class="cat-action-btn" (click)="openAdjustPointsModal(cust, adjustModal)"
+                ngbTooltip="Award or Deduct Points">
+                <iconify-icon icon="solar:pen-new-square-linear" class="fs-15"></iconify-icon>
               </button>
-            </td>
+              <button type="button" class="cat-action-btn" (click)="openHistoryModal(cust, historyModal)"
+                ngbTooltip="View Transaction Ledger">
+                <iconify-icon icon="solar:history-linear" class="fs-15"></iconify-icon>
+              </button>
+            </div>
+          </td>
+        </tr>
 
-            <!-- Customer (Name and Email only) -->
-            <td>
-              <div class="fw-bold text-dark fs-13">{{ cust.customerName }}</div>
-              <div class="text-muted fs-11">{{ cust.email }}</div>
-            </td>
-
-            <!-- Branch -->
-            <td class="d-none d-lg-table-cell">
-              <div class="fs-12 fw-medium text-dark">{{ cust.preferredBranch }}</div>
-            </td>
-
-            <!-- Current Points Balance -->
-            <td class="d-none d-lg-table-cell">
-              <span class="badge rounded-pill fw-bold px-2.5 py-1 fs-12 border" style="background-color: #ede7f6; color: #5e35b1; border-color: #d1c4e9 !important;">
-                <iconify-icon icon="solar:stars-minimalistic-bold" class="align-middle me-1"></iconify-icon>
-                {{ cust.currentPoints | number }} pts
-              </span>
-            </td>
-
-            <!-- Equivalent PKR Value -->
-            <td class="d-none d-lg-table-cell">
-              <strong class="text-success fs-13 font-jost">Rs {{ cust.pointsValueInPkr | number:'1.2-2' }}</strong>
-            </td>
-
-            <!-- Lifetime Activity -->
-            <td class="d-none d-lg-table-cell">
-              <div class="fs-11 text-muted">
-                Earned: <strong class="text-dark">+{{ cust.totalPointsEarned | number }}</strong>
-              </div>
-              <div class="fs-11 text-muted">
-                Redeemed: <span class="text-danger">-{{ cust.totalPointsRedeemed | number }}</span>
-              </div>
-            </td>
-
-            <!-- Actions -->
-            <td class="d-none d-lg-table-cell text-end">
-              <div class="d-flex gap-1 justify-content-end">
-                <button type="button" class="cat-action-btn" (click)="openAdjustPointsModal(cust, adjustModal)" ngbTooltip="Award or Deduct Points">
-                  <iconify-icon icon="solar:pen-new-square-linear" class="fs-15"></iconify-icon>
-                </button>
-                <button type="button" class="cat-action-btn" (click)="openHistoryModal(cust, historyModal)" ngbTooltip="View Transaction Ledger">
-                  <iconify-icon icon="solar:history-linear" class="fs-15"></iconify-icon>
-                </button>
-              </div>
-            </td>
-          </tr>
-
-          <!-- Mobile Child Row -->
-          @if (isCustExpanded(cust.customerId)) {
-            <tr class="dtr-child-row d-lg-none">
-              <td colspan="100%" class="p-0 border-0">
-                <div class="dtr-child-box">
-                  <table class="table dtr-child-table mb-0">
-                    <tbody>
-                      <tr>
-                        <th class="dtr-child-title">Branch</th>
-                        <td class="dtr-child-data">
-                          <span class="fw-medium text-dark fs-12">{{ cust.preferredBranch }}</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Points Balance</th>
-                        <td class="dtr-child-data">
-                          <span class="badge rounded-pill fw-bold px-2.5 py-1 fs-12 border" style="background-color: #ede7f6; color: #5e35b1; border-color: #d1c4e9 !important;">
-                            <iconify-icon icon="solar:stars-minimalistic-bold" class="align-middle me-1"></iconify-icon>
-                            {{ cust.currentPoints | number }} pts
-                          </span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Value (PKR)</th>
-                        <td class="dtr-child-data">
-                          <strong class="text-success fs-13 font-jost">Rs {{ cust.pointsValueInPkr | number:'1.2-2' }}</strong>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Lifetime Activity</th>
-                        <td class="dtr-child-data">
-                          <span class="text-muted fs-11 me-2">Earned: <strong class="text-dark">+{{ cust.totalPointsEarned | number }}</strong></span>
-                          <span class="text-muted fs-11">Redeemed: <span class="text-danger">-{{ cust.totalPointsRedeemed | number }}</span></span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th class="dtr-child-title">Actions</th>
-                        <td class="dtr-child-data">
-                          <div class="d-flex gap-2">
-                            <button type="button" class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1 text-primary" (click)="openAdjustPointsModal(cust, adjustModal)">
-                              <iconify-icon icon="solar:pen-new-square-linear" class="fs-14"></iconify-icon>
-                              <span>Adjust</span>
-                            </button>
-                            <button type="button" class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1" (click)="openHistoryModal(cust, historyModal)">
-                              <iconify-icon icon="solar:history-linear" class="fs-14"></iconify-icon>
-                              <span>History</span>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </td>
-            </tr>
-          }
+        <!-- Mobile Child Row -->
+        @if (isCustExpanded(cust.customerId)) {
+        <tr class="dtr-child-row d-lg-none">
+          <td colspan="100%" class="p-0 border-0">
+            <div class="dtr-child-box">
+              <table class="table dtr-child-table mb-0">
+                <tbody>
+                  <tr>
+                    <th class="dtr-child-title">Branch</th>
+                    <td class="dtr-child-data">
+                      <span class="fw-medium text-dark fs-12">{{ cust.preferredBranch }}</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Points Balance</th>
+                    <td class="dtr-child-data">
+                      <span class="badge rounded-pill fw-bold px-2.5 py-1 fs-12 border"
+                        style="background-color: #ede7f6; color: #5e35b1; border-color: #d1c4e9 !important;">
+                        <iconify-icon icon="solar:stars-minimalistic-bold" class="align-middle me-1"></iconify-icon>
+                        {{ cust.currentPoints | number }} pts
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Value (PKR)</th>
+                    <td class="dtr-child-data">
+                      <strong class="text-success fs-13 font-jost">Rs {{ cust.pointsValueInPkr | number:'1.2-2'
+                        }}</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Lifetime Activity</th>
+                    <td class="dtr-child-data">
+                      <span class="text-muted fs-11 me-2">Earned: <strong class="text-dark">+{{ cust.totalPointsEarned |
+                          number }}</strong></span>
+                      <span class="text-muted fs-11">Redeemed: <span class="text-danger">-{{ cust.totalPointsRedeemed |
+                          number }}</span></span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th class="dtr-child-title">Actions</th>
+                    <td class="dtr-child-data">
+                      <div class="d-flex gap-2">
+                        <button type="button"
+                          class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1 text-primary"
+                          (click)="openAdjustPointsModal(cust, adjustModal)">
+                          <iconify-icon icon="solar:pen-new-square-linear" class="fs-14"></iconify-icon>
+                          <span>Adjust</span>
+                        </button>
+                        <button type="button"
+                          class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1 fs-12 px-2 py-1"
+                          (click)="openHistoryModal(cust, historyModal)">
+                          <iconify-icon icon="solar:history-linear" class="fs-14"></iconify-icon>
+                          <span>History</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </td>
+        </tr>
+        }
         } @empty {
-          <tr>
-            <td colspan="7" class="text-center py-5">
-              <iconify-icon icon="solar:medal-star-bold" class="fs-36 text-muted mb-2"></iconify-icon>
-              <h6 class="text-dark font-jost fs-14 fw-bold">No customers match criteria</h6>
-              <p class="text-muted fs-12 mb-0">Try clearing your search keyword or relaxing branch filter.</p>
-            </td>
-          </tr>
+        <tr>
+          <td colspan="7" class="text-center py-5">
+            <iconify-icon icon="solar:medal-star-bold" class="fs-36 text-muted mb-2"></iconify-icon>
+            <h6 class="text-dark font-jost fs-14 fw-bold">No customers match criteria</h6>
+            <p class="text-muted fs-12 mb-0">Try clearing your search keyword or relaxing branch filter.</p>
+          </td>
+        </tr>
         }
       </tbody>
     </table>
@@ -543,8 +570,9 @@
       <span class="fw-semibold text-dark">{{ filteredCustomers.length }}</span>
     </div>
     @if (filteredCustomers.length > pageSize) {
-      <ngb-pagination [collectionSize]="filteredCustomers.length" [(page)]="currentPage" [pageSize]="pageSize" [maxSize]="3" [rotate]="true" [boundaryLinks]="false" class="pagination-sm mb-0 cursor-pointer">
-      </ngb-pagination>
+    <ngb-pagination [collectionSize]="filteredCustomers.length" [(page)]="currentPage" [pageSize]="pageSize"
+      [maxSize]="3" [rotate]="true" [boundaryLinks]="false" class="pagination-sm mb-0 cursor-pointer">
+    </ngb-pagination>
     }
   </div>
 </div>
@@ -565,30 +593,34 @@
     <div class="p-3 bg-light rounded-3 border text-center mb-3">
       <div class="text-muted fs-11 text-uppercase fw-semibold mb-1">Current Points Balance</div>
       <h3 class="fw-bold text-dark font-jost mb-0">{{ selectedCustomer.currentPoints | number }} pts</h3>
-      <div class="text-success fs-11 fw-medium mt-1">Cash Value: Rs. {{ selectedCustomer.pointsValueInPkr | number:'1.2-2' }}</div>
+      <div class="text-success fs-11 fw-medium mt-1">Cash Value: Rs. {{ selectedCustomer.pointsValueInPkr |
+        number:'1.2-2' }}</div>
     </div>
 
     <!-- Action Type: Award vs Deduct -->
     <div class="mb-3">
-      <label class="form-label fw-semibold fs-12 text-dark mb-1">Select Action <span class="text-danger">*</span></label>
+      <label class="form-label fw-semibold fs-12 text-dark mb-1">Select Action <span
+          class="text-danger">*</span></label>
       <div class="d-flex gap-2">
-        <div class="p-2 border rounded-3 flex-grow-1 cursor-pointer"
-             [class.border-success]="adjustAction === 'Award'" [class.bg-success-subtle]="adjustAction === 'Award'"
-             (click)="adjustAction = 'Award'" role="button">
+        <div class="p-2 border rounded-3 flex-grow-1 cursor-pointer" [class.border-success]="adjustAction === 'Award'"
+          [class.bg-success-subtle]="adjustAction === 'Award'" (click)="adjustAction = 'Award'" role="button">
           <div class="form-check mb-0">
-            <input class="form-check-input" type="radio" name="adjustAction" id="actionAward" value="Award" [(ngModel)]="adjustAction">
+            <input class="form-check-input" type="radio" name="adjustAction" id="actionAward" value="Award"
+              [(ngModel)]="adjustAction">
             <label class="form-check-label fw-semibold text-dark fs-12 cursor-pointer ms-1" for="actionAward">
-              <iconify-icon icon="solar:add-circle-bold" class="text-success me-1 align-middle"></iconify-icon> Award (+) Points
+              <iconify-icon icon="solar:add-circle-bold" class="text-success me-1 align-middle"></iconify-icon> Award
+              (+) Points
             </label>
           </div>
         </div>
-        <div class="p-2 border rounded-3 flex-grow-1 cursor-pointer"
-             [class.border-danger]="adjustAction === 'Deduct'" [class.bg-danger-subtle]="adjustAction === 'Deduct'"
-             (click)="adjustAction = 'Deduct'" role="button">
+        <div class="p-2 border rounded-3 flex-grow-1 cursor-pointer" [class.border-danger]="adjustAction === 'Deduct'"
+          [class.bg-danger-subtle]="adjustAction === 'Deduct'" (click)="adjustAction = 'Deduct'" role="button">
           <div class="form-check mb-0">
-            <input class="form-check-input" type="radio" name="adjustAction" id="actionDeduct" value="Deduct" [(ngModel)]="adjustAction">
+            <input class="form-check-input" type="radio" name="adjustAction" id="actionDeduct" value="Deduct"
+              [(ngModel)]="adjustAction">
             <label class="form-check-label fw-semibold text-dark fs-12 cursor-pointer ms-1" for="actionDeduct">
-              <iconify-icon icon="solar:minus-circle-bold" class="text-danger me-1 align-middle"></iconify-icon> Deduct (-) Points
+              <iconify-icon icon="solar:minus-circle-bold" class="text-danger me-1 align-middle"></iconify-icon> Deduct
+              (-) Points
             </label>
           </div>
         </div>
@@ -597,16 +629,20 @@
 
     <!-- Points Count -->
     <div class="mb-3">
-      <label class="form-label fw-semibold fs-12 text-dark mb-1">Number of Points <span class="text-danger">*</span></label>
+      <label class="form-label fw-semibold fs-12 text-dark mb-1">Number of Points <span
+          class="text-danger">*</span></label>
       <div class="input-group input-group-sm">
-        <input type="number" class="form-control form-control-sleek fw-bold" [(ngModel)]="adjustPointsCount" min="1" step="50">
-        <span class="input-group-text bg-light fs-11">pts (= Rs. {{ (adjustPointsCount * config.redeemValueInPkr) | number }})</span>
+        <input type="number" class="form-control form-control-sleek fw-bold" [(ngModel)]="adjustPointsCount" min="1"
+          step="50">
+        <span class="input-group-text bg-light fs-11">pts (= Rs. {{ (adjustPointsCount * config.redeemValueInPkr) |
+          number }})</span>
       </div>
     </div>
 
     <!-- Reason -->
     <div class="mb-3">
-      <label class="form-label fw-semibold fs-12 text-dark mb-1">Reason / Description <span class="text-danger">*</span></label>
+      <label class="form-label fw-semibold fs-12 text-dark mb-1">Reason / Description <span
+          class="text-danger">*</span></label>
       <select appThemedDropdown class="form-select form-control-sleek" [(ngModel)]="adjustReason">
         <option value="Supermarket Promotion Bonus">Supermarket Promotion Bonus</option>
         <option value="Special Store Visit Goodwill Reward">Special Store Visit Goodwill Reward</option>
@@ -618,12 +654,15 @@
     </div>
 
     <!-- Projected Balance Preview -->
-    <div class="p-2.5 rounded-3 border fs-11" [ngClass]="adjustAction === 'Award' ? 'bg-success-subtle border-success-subtle' : 'bg-danger-subtle border-danger-subtle'">
+    <div class="p-2.5 rounded-3 border fs-11"
+      [ngClass]="adjustAction === 'Award' ? 'bg-success-subtle border-success-subtle' : 'bg-danger-subtle border-danger-subtle'">
       <div class="d-flex justify-content-between align-items-center">
         <span class="fw-semibold">Resulting Balance:</span>
         <strong class="fs-13">
-          {{ (adjustAction === 'Award' ? (selectedCustomer.currentPoints + (+adjustPointsCount || 0)) : (selectedCustomer.currentPoints - (+adjustPointsCount || 0))) | number }} pts
-          (Rs. {{ ((adjustAction === 'Award' ? (selectedCustomer.currentPoints + (+adjustPointsCount || 0)) : (selectedCustomer.currentPoints - (+adjustPointsCount || 0))) * config.redeemValueInPkr) | number:'1.2-2' }})
+          {{ (adjustAction === 'Award' ? (selectedCustomer.currentPoints + (+adjustPointsCount || 0)) :
+          (selectedCustomer.currentPoints - (+adjustPointsCount || 0))) | number }} pts
+          (Rs. {{ ((adjustAction === 'Award' ? (selectedCustomer.currentPoints + (+adjustPointsCount || 0)) :
+          (selectedCustomer.currentPoints - (+adjustPointsCount || 0))) * config.redeemValueInPkr) | number:'1.2-2' }})
         </strong>
       </div>
     </div>
@@ -633,9 +672,8 @@
     <button type="button" class="btn btn-sm btn-outline-secondary fs-12 cursor-pointer px-3" (click)="modal.close()">
       Cancel
     </button>
-    <button type="button" class="btn btn-sm btn-primary fs-12 cursor-pointer px-3" 
-            style="background: #2e3192; border-color: #2e3192;"
-            (click)="applyPointsAdjustment(modal)">
+    <button type="button" class="btn btn-sm btn-primary fs-12 cursor-pointer px-3"
+      style="background: #0351bd; border-color: #0351bd;" (click)="applyPointsAdjustment(modal)">
       <iconify-icon icon="solar:check-circle-bold" class="fs-15 align-middle me-1"></iconify-icon>
       Confirm {{ adjustAction }} Points
     </button>
@@ -673,7 +711,8 @@
               <td class="font-monospace fs-11">{{ h.id }}</td>
               <td class="fs-11">{{ h.date }}</td>
               <td>
-                <span class="badge fs-10" [ngClass]="h.type === 'Earned' || h.type === 'Admin Bonus' ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning-emphasis'">
+                <span class="badge fs-10"
+                  [ngClass]="h.type === 'Earned' || h.type === 'Admin Bonus' ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning-emphasis'">
                   {{ h.type }}
                 </span>
               </td>
